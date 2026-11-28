@@ -53,6 +53,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.royal-gradient-text {
+  background: linear-gradient(135deg, #162774 0%, #1D3189 60%, #0066FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Hardware Acceleration & Rendering Performance Optimizations */
 header, nav, .gpu-layer {
   transform: translateZ(0);

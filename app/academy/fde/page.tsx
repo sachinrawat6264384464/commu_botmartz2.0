@@ -389,7 +389,7 @@ export default async function FdeFlagshipPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#F8FCFE] text-[#062B49]">
+    <div className="min-h-screen bg-white text-slate-900">
       {/* ─── STRUCTURED DATA SCRIPT INJECTIONS ─── */}
       <script
         type="application/ld+json"
@@ -405,43 +405,43 @@ export default async function FdeFlagshipPage() {
       />
 
       {/* ─── HERO INTRO WITH MARCH 2027 & GLOBAL TIMEZONE ─── */}
-      <section className="relative pt-28 pb-16 overflow-hidden border-b border-[#D8EEF7] bg-gradient-to-b from-white to-[#F5FBFE]">
+      <section className="relative pt-28 pb-16 overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white to-[#F4F6FB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EAF7FD] text-[#0088CC] border border-[#D8EEF7]">
+          <div className="flex flex-wrap items-center gap-2.5 mb-6">
+            <span className="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#162774] text-[#D9F83B]">
               March 2027 Founding Online Cohort · Strictly 20 Seats
             </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#D9F83B] text-[#162774]">
               Early Bird: ₹60,000 INR / $1,000 USD (First 10 Seats)
             </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-sky-50 text-sky-800 border border-sky-200">
+            <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-[#162774] border border-slate-200">
               100% Python-Native Core
             </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+            <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
               UI Templates &bull; Docker Deployed
             </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#FBF8EE] text-[#997316] border border-[#D4AF37]/30">
+            <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-[#162774] border border-blue-200">
               0% No-Cost EMI: ₹5,000/mo
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#062B49] leading-[1.08] mb-6 max-w-5xl">
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#162774] leading-[1.08] mb-6 max-w-5xl">
             From Silicon Valley to Enterprise Production: <br />
             <span className="royal-gradient-text">Forward Deployed AI Engineer (FDE) Foundry.</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#475569] max-w-3xl leading-relaxed mb-8">
+          <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed mb-8">
             Move past brittle prompt wrappers. Master deterministic multi-agent state machines, Neo4j GraphRAG, and air-gapped private VPC software appliances in <strong>100% Python</strong>. Live online weekend residency strictly capped at 20 engineers.
           </p>
 
           {/* Global Golden Hour Callout */}
-          <div className="mb-8 p-4 rounded-2xl bg-[#EAF7FD]/60 border border-[#D8EEF7] max-w-3xl flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-8 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs max-w-3xl flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#D8EEF7] flex items-center justify-center text-[#0088CC] shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#162774] flex items-center justify-center text-[#D9F83B] shadow-xs">
                 <Globe2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC]">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#162774]">
                   Global Weekend Golden Hour
                 </p>
                 <p className="text-xs font-bold text-[#062B49] mt-0.5">
