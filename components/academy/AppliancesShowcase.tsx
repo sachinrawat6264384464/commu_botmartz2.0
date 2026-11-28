@@ -463,17 +463,17 @@ export default function AppliancesShowcase() {
               whileTap={{ scale: 0.98 }}
               className={`relative text-left p-3.5 sm:p-4 rounded-xl border transition-all flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-[#0F172A] border-[#0F172A] text-white shadow-md'
-                  : 'bg-white border-[#E2E8F0] text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+                  ? 'bg-[#162774] border-[#162774] text-white shadow-md'
+                  : 'bg-white border-slate-200 text-slate-900 hover:border-[#162774]/40 hover:bg-[#F4F6FB]'
               }`}
             >
               {/* Header inside tab */}
               <div className="flex items-center justify-between w-full mb-2">
                 <span
-                  className={`font-mono font-bold text-xs px-2 py-0.5 rounded ${
+                  className={`font-sans font-extrabold text-xs px-2 py-0.5 rounded ${
                     isSelected
-                      ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
-                      : 'bg-slate-100 text-slate-700'
+                      ? 'bg-[#D9F83B] text-[#162774]'
+                      : 'bg-slate-100 text-[#162774]'
                   }`}
                 >
                   {appliance.number}
@@ -481,7 +481,7 @@ export default function AppliancesShowcase() {
                 {isSelected && (
                   <motion.span
                     layoutId="activeTabDot"
-                    className="w-2 h-2 rounded-full bg-sky-400 animate-pulse"
+                    className="w-2 h-2 rounded-full bg-[#D9F83B] animate-pulse"
                   />
                 )}
               </div>
@@ -490,14 +490,14 @@ export default function AppliancesShowcase() {
               <div className="space-y-1">
                 <div
                   className={`font-bold text-xs sm:text-[13px] leading-tight line-clamp-2 ${
-                    isSelected ? 'text-white' : 'text-[#0F172A]'
+                    isSelected ? 'text-white' : 'text-slate-900'
                   }`}
                 >
                   {appliance.title}
                 </div>
                 <div
-                  className={`text-[10px] font-mono truncate ${
-                    isSelected ? 'text-sky-300' : 'text-[#64748B]'
+                  className={`text-[11px] font-sans truncate ${
+                    isSelected ? 'text-blue-200' : 'text-slate-500'
                   }`}
                 >
                   {appliance.category}
@@ -521,57 +521,55 @@ export default function AppliancesShowcase() {
           className="rounded-2xl bg-white border border-[#CBD5E1] shadow-lg overflow-hidden"
         >
           {/* Header Banner */}
-          <div className="p-6 sm:p-8 bg-[#0F172A] text-white border-b border-slate-800">
+          <div className="p-6 sm:p-8 bg-[#162774] text-white border-b border-white/10">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                  <span className="font-sans text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#D9F83B] text-[#162774]">
                     APPLIANCE {activeAppliance.number} OF 05
                   </span>
-                  <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-xs font-sans font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/20">
                     PRODUCTION AUDITED
                   </span>
-                  <span className="text-xs font-mono text-slate-400 hidden sm:inline">
+                  <span className="text-xs font-sans text-blue-200 hidden sm:inline">
                     {activeAppliance.category}
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
                   {activeAppliance.title}
                 </h3>
-                <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                <p className="text-sm text-blue-100/90 max-w-3xl leading-relaxed">
                   {activeAppliance.tagline}
                 </p>
               </div>
 
               {/* Badges strip */}
               <div className="flex flex-wrap lg:flex-col items-start lg:items-end gap-2 shrink-0">
-                <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-md bg-white/10 text-white border border-white/15">
+                <span className="text-[11px] font-sans font-bold px-3 py-1 rounded-md bg-white/15 text-white border border-white/20">
                   {activeAppliance.badge}
                 </span>
-                <div className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                  <Activity size={13} className="text-sky-400 animate-spin" />
-                  <span>Real-time WAL Checkpointed</span>
+                <div className="text-[11px] font-sans text-blue-200">
+                  Real-time WAL Checkpointed
                 </div>
               </div>
             </div>
 
             {/* Live Metrics Row */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-800/80">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/15">
               {activeAppliance.metrics.map((metric, i) => (
                 <div
                   key={i}
-                  className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between"
+                  className="p-3 rounded-xl bg-white/10 border border-white/15 flex flex-col justify-between"
                 >
-                  <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-sans font-bold text-blue-200 uppercase tracking-wider block mb-1">
                     {metric.label}
                   </span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-lg sm:text-xl font-bold font-mono text-white">
+                    <span className="text-lg sm:text-xl font-extrabold font-sans text-white">
                       {metric.value}
                     </span>
                   </div>
-                  <span className="text-[10px] text-sky-400 font-mono mt-0.5 block truncate">
+                  <span className="text-[11px] text-[#D9F83B] font-sans font-semibold mt-0.5 block truncate">
                     {metric.sub}
                   </span>
                 </div>
@@ -580,56 +578,51 @@ export default function AppliancesShowcase() {
           </div>
 
           {/* Sub-Navigation Tabs: Simulator vs Architecture vs Code vs Acceptance */}
-          <div className="flex items-center justify-between px-6 sm:px-8 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+          <div className="flex items-center justify-between px-6 sm:px-8 py-3 bg-[#F4F6FB] border-b border-slate-200">
             <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
               <button
                 onClick={() => setActiveTab('simulator')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-sans font-extrabold transition-all shrink-0 cursor-pointer ${
                   activeTab === 'simulator'
-                    ? 'bg-[#0F172A] text-white shadow-xs'
-                    : 'text-[#475569] hover:bg-slate-200/60'
+                    ? 'bg-[#162774] text-white shadow-xs'
+                    : 'text-slate-600 hover:bg-slate-200/60'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Live Interactive Simulator</span>
+                Live Interactive Simulator
               </button>
               <button
                 onClick={() => setActiveTab('architecture')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-sans font-extrabold transition-all shrink-0 cursor-pointer ${
                   activeTab === 'architecture'
-                    ? 'bg-[#0F172A] text-white shadow-xs'
-                    : 'text-[#475569] hover:bg-slate-200/60'
+                    ? 'bg-[#162774] text-white shadow-xs'
+                    : 'text-slate-600 hover:bg-slate-200/60'
                 }`}
               >
-                <Network size={13} />
-                <span>Architecture Flow</span>
+                Architecture Flow
               </button>
               <button
                 onClick={() => setActiveTab('code')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-sans font-extrabold transition-all shrink-0 cursor-pointer ${
                   activeTab === 'code'
-                    ? 'bg-[#0F172A] text-white shadow-xs'
-                    : 'text-[#475569] hover:bg-slate-200/60'
+                    ? 'bg-[#162774] text-white shadow-xs'
+                    : 'text-slate-600 hover:bg-slate-200/60'
                 }`}
               >
-                <Terminal size={13} />
-                <span>Production Code</span>
+                Production Code
               </button>
               <button
                 onClick={() => setActiveTab('acceptance')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-sans font-extrabold transition-all shrink-0 cursor-pointer ${
                   activeTab === 'acceptance'
-                    ? 'bg-[#0F172A] text-white shadow-xs'
-                    : 'text-[#475569] hover:bg-slate-200/60'
+                    ? 'bg-[#162774] text-white shadow-xs'
+                    : 'text-slate-600 hover:bg-slate-200/60'
                 }`}
               >
-                <FileCheck2 size={13} />
-                <span>Acceptance Criteria</span>
+                Acceptance Criteria
               </button>
             </div>
 
-            <div className="hidden lg:flex items-center gap-2 text-xs font-mono text-slate-500">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+            <div className="hidden lg:flex items-center gap-2 text-xs font-sans font-bold text-[#162774]">
               <span>Candidate Portfolio Deliverable</span>
             </div>
           </div>
@@ -692,19 +685,19 @@ export default function AppliancesShowcase() {
                 </div>
 
                 {/* 3D Appliance Architecture Visual Banner */}
-                <div className="relative w-full aspect-[21/8] sm:aspect-[24/8] rounded-xl overflow-hidden border border-[#E2E8F0] bg-slate-950 shadow-sm group">
+                <div className="relative w-full aspect-[21/8] sm:aspect-[24/8] rounded-xl overflow-hidden border border-slate-200 bg-[#F4F6FB] shadow-sm group">
                   <Image
                     src={activeAppliance.image}
                     alt={activeAppliance.title}
                     fill
                     className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-mono pointer-events-none">
-                    <span className="bg-slate-900/80 backdrop-blur-xs px-2.5 py-0.5 rounded border border-slate-700">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#162774]/75 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-sans font-bold pointer-events-none">
+                    <span className="bg-[#162774]/90 backdrop-blur-xs px-2.5 py-0.5 rounded border border-white/20">
                       Appliance {activeAppliance.number} Architecture
                     </span>
-                    <span className="text-emerald-400 font-bold hidden sm:inline">100% Verified Production Topology</span>
+                    <span className="text-[#D9F83B] font-bold hidden sm:inline">100% Verified Production Topology</span>
                   </div>
                 </div>
 
@@ -714,11 +707,11 @@ export default function AppliancesShowcase() {
                     <motion.div
                       key={idx}
                       whileHover={{ y: -3 }}
-                      className="relative p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] shadow-xs flex flex-col justify-between space-y-3 group hover:border-[#0284C7] transition-all"
+                      className="relative p-4 rounded-xl bg-[#F4F6FB] border border-slate-200 shadow-xs flex flex-col justify-between space-y-3 group hover:border-[#162774] transition-all"
                     >
                       {/* Step Indicator Header */}
                       <div className="flex items-center justify-between">
-                        <span className="font-mono font-bold text-[11px] w-6 h-6 rounded-md bg-[#0F172A] text-white flex items-center justify-center">
+                        <span className="font-sans font-extrabold text-[11px] w-6 h-6 rounded-md bg-[#162774] text-[#D9F83B] flex items-center justify-center">
                           0{idx + 1}
                         </span>
                         <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
@@ -809,7 +802,7 @@ export default function AppliancesShowcase() {
                   </button>
                 </div>
 
-                <div className="relative rounded-xl bg-[#0B1120] text-slate-100 p-4 sm:p-5 font-mono text-xs overflow-x-auto border border-slate-800 leading-relaxed max-h-[380px] shadow-inner">
+                <div className="relative rounded-xl bg-[#F4F6FB] text-[#162774] p-4 sm:p-5 font-mono text-xs overflow-x-auto border border-slate-200 border-l-4 border-l-[#162774] leading-relaxed max-h-[380px]">
                   <pre>{activeAppliance.codeSnippet}</pre>
                 </div>
               </motion.div>

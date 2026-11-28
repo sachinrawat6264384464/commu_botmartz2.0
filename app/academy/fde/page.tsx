@@ -478,7 +478,7 @@ export default async function FdeFlagshipPage() {
           </div>
 
           {/* Hero Action Image */}
-          <div className="mt-10 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-xl relative aspect-[21/9] sm:aspect-[24/9] bg-slate-900 group">
+          <div className="mt-10 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-xl relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
             <Image
               src="/courses/fde-hero.jpg"
               alt="Botmartz Forward Deployed AI Engineer Foundry"
@@ -489,7 +489,7 @@ export default async function FdeFlagshipPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
-              <span className="bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 font-semibold">
+              <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
                 March 2027 Founding Cohort · Strictly 20 Seats
               </span>
               <span className="text-emerald-400 font-bold hidden sm:inline">100% Python-Native Core</span>
@@ -519,7 +519,7 @@ export default async function FdeFlagshipPage() {
           </div>
 
           {/* 3D Exploded Architecture Visual Banner */}
-          <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-slate-950 group">
+          <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
             <Image
               src="/images/architecture/system-stack-3d.png"
               alt="6-Layer Enterprise Knowledge Platform Architecture"
@@ -529,7 +529,7 @@ export default async function FdeFlagshipPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
-              <span className="bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 font-semibold">
+              <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
                 6-Layer Production Topological Blueprint
               </span>
               <span className="text-sky-300 font-bold hidden sm:inline">Zero Unsupported Claims</span>
@@ -588,7 +588,7 @@ export default async function FdeFlagshipPage() {
         </div>
 
         {/* 3D Multi-Agent Appliances Visual Banner */}
-        <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-slate-950 group">
+        <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
           <Image
             src="/images/architecture/agent-dag-3d.png"
             alt="5 Enterprise Multi-Agent Software Appliances"
@@ -598,7 +598,7 @@ export default async function FdeFlagshipPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
-            <span className="bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 font-semibold">
+            <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
               Audited GitHub Portfolio Deliverables
             </span>
             <span className="text-emerald-400 font-bold hidden sm:inline">100% Python • Docker Deployed</span>
@@ -668,7 +668,7 @@ export default async function FdeFlagshipPage() {
         </div>
 
         {/* Live Cohort Engineering Action Photo Banner */}
-        <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-slate-900 group">
+        <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
           <Image
             src="/gallery/gallery-2.jpg"
             alt="Live Systems Architecture Defense and Engineering Lab"
@@ -678,7 +678,7 @@ export default async function FdeFlagshipPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
-            <span className="bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 font-semibold">
+            <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
               Foundry Live Code Defense &amp; Architectural Alignment
             </span>
             <span className="text-sky-300 font-bold hidden sm:inline">Direct 1:1 Review with Soham Sharma</span>
