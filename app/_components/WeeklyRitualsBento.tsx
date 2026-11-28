@@ -159,24 +159,24 @@ export default function WeeklyRitualsBento() {
           </Link>
 
           <Link
-            href="/arena/daily-log"
+            href="/arena"
             className="group overflow-hidden rounded-3xl bg-slate-50 hover:bg-white border border-slate-200/90 hover:border-[#1D3189]/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
           >
             <div className="p-6 pb-4">
               <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#1D3189]/10 text-[#1D3189] text-xs font-extrabold uppercase tracking-wider mb-3">
-                Daily &bull; Proof of Work
+                Timed &bull; Proof of Work
               </div>
               <h3 className="text-lg sm:text-xl font-extrabold text-slate-950 tracking-tight group-hover:text-[#1D3189] transition-colors mb-2">
-                Daily Commits &amp; Karma
+                Timed Project Sprints &amp; Karma
               </h3>
               <p className="text-slate-700 text-sm font-medium leading-relaxed">
-                Log daily progress, clear technical bounties, and climb the builder leaderboard.
+                Pick a project tier (2d to 18d), submit your GitHub &amp; live deploy link on time, and earn Karma Coins.
               </p>
             </div>
             <div className="relative overflow-hidden px-6 py-4 mt-2 border-t border-slate-200/70 group-hover:border-[#1D3189] flex items-center justify-between text-xs sm:text-sm font-extrabold text-[#1D3189] group-hover:text-white transition-colors duration-500">
               {/* Slow-Motion Sliding Indigo Fill Layer */}
               <div className="absolute inset-0 bg-gradient-to-r from-[#1D3189] to-[#070E54] -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out pointer-events-none" />
-              <span className="relative z-10">Submit Daily Log</span>
+              <span className="relative z-10">Explore Playground</span>
               <span className="relative z-10 w-8 h-8 rounded-full bg-white border border-slate-200 group-hover:bg-white group-hover:border-white text-[#162774] flex items-center justify-center transition-all duration-500">
                 <ArrowRight size={14} className="transition-transform duration-500 group-hover:-rotate-45" />
               </span>

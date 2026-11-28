@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 interface GalleryShowcaseItem {
   id: string;
   num: string;
-  category: "Training" | "Workshops" | "Hackathons" | "Jobs & Internships" | "Live Sessions";
+  category: "Training" | "Workshops" | "Hackathons" | "Jobs & Sprints" | "Live Sessions";
   mode: string;
   title: string;
   subtitle: string;
@@ -30,7 +30,7 @@ const GALLERY_ITEMS: GalleryShowcaseItem[] = [
     image: "/gallery/event-3.png",
     href: "/arena",
     ctaLabel: "Explore 59+ Systems",
-    meta: "Online • 45-Day Structured Track",
+    meta: "Online • Timed Tiered Sprints",
   },
   {
     id: "workshops",
@@ -59,13 +59,13 @@ const GALLERY_ITEMS: GalleryShowcaseItem[] = [
   {
     id: "jobs-internships",
     num: "04",
-    category: "Jobs & Internships",
+    category: "Jobs & Sprints",
     mode: "Online",
-    title: "Jobs & Virtual AI Internships",
-    subtitle: "Convert daily GitHub proof-of-work and online demo days into verified internship & job screening.",
+    title: "Jobs & Timed Project Sprints",
+    subtitle: "Convert deployed GitHub proof-of-work and timed project completions into verified job screening.",
     image: "/gallery/online-internship.jpg",
-    href: "/virtual-ai-internship",
-    ctaLabel: "Apply for Internship",
+    href: "/arena",
+    ctaLabel: "Explore Projects",
     meta: "Online • Direct Job Screening",
   },
   {

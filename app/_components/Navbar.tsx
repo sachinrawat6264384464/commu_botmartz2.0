@@ -31,6 +31,7 @@ import {
   Globe,
   BookOpen,
   Code2,
+  Cpu,
   Home,
   ArrowRight
 } from "lucide-react";
@@ -94,9 +95,8 @@ export default function CommunityNavbar() {
   }, [pathname]);
 
   const INTERNSHIP_ITEMS = [
-    { name: "45-Day Virtual AI Internship", href: "/virtual-ai-internship", icon: Sparkles, desc: "Curriculum, daily commit tracker & founder reviews", locked: false, requiresAuth: false },
-    { name: "Internship Playground", href: "/arena", icon: Layers, desc: "Explore production engineering systems", locked: false, requiresAuth: false },
-    { name: "Submit Daily Log", href: "/arena/daily-log", icon: Terminal, desc: "Submit daily PoW & earn Karma Coins", locked: false, requiresAuth: true },
+    { name: "Engineering Playground", href: "/arena", icon: Layers, desc: "Explore production engineering systems", locked: false, requiresAuth: false },
+    { name: "Helpers & Karma Hub", href: "/helpers", icon: Coins, desc: "Spend Karma Coins for 1-on-1 expert help & top-ups", locked: false, requiresAuth: true },
     { name: "20 Career Roadmaps", href: "/arena/roadmaps", icon: Compass, desc: "Progressive career paths for all roles", locked: false, requiresAuth: false },
     { name: "Career & LinkedIn Checklist", href: "/arena/career-checklist", icon: Briefcase, desc: "Profile checklist, templates & UGC composer", locked: false, requiresAuth: true },
     { name: "Propose Custom Project", href: "/arena/custom-project", icon: Edit3, desc: "Submit domain ideas for founder review", locked: false, requiresAuth: true }
@@ -113,19 +113,29 @@ export default function CommunityNavbar() {
   ];
 
   const RESOURCE_ITEMS = [
+    { name: "Botmartz Academy", href: "/academy", icon: Award, desc: "AI engineering academy, cohorts & admissions", locked: false, requiresAuth: false },
+    { name: "FDE Engineering Track", href: "/academy/fde", icon: Cpu, desc: "Forward Deployed AI Engineer flagship track", locked: false, requiresAuth: false },
+    { name: "Academy Programs", href: "/academy/programs", icon: Layers, desc: "Explore all Academy courses & tracks", locked: false, requiresAuth: false },
+    { name: "Corporate & GCC Training", href: "/academy/corporate-training", icon: Briefcase, desc: "Hire-Train-Deploy & enterprise AI upskilling", locked: false, requiresAuth: false },
+    { name: "Academy Learn Guides", href: "/academy/learn", icon: BookOpen, desc: "Free FDE roadmaps, Hybrid RAG & LangGraph guides", locked: false, requiresAuth: false },
+    { name: "Apply to Academy", href: "/academy/apply", icon: Sparkles, desc: "Start your Academy cohort application", locked: false, requiresAuth: false },
+    { name: "Every Sunday Meetups", href: "/sunday-meetups", icon: Calendar, desc: "Online & Offline Sunday meetups (10–15 seats)", locked: false, requiresAuth: false },
+    { name: "Industry Expert Events", href: "/expert-events", icon: Sparkles, desc: "Online & Offline expert sessions (15–20 seats)", locked: false, requiresAuth: false },
     { name: "Platform Guide & Tour", href: "/product-tour", icon: BookOpen, desc: "Explore all 14 community engineering tools", locked: false, requiresAuth: false },
     { name: "Verified Certificates", href: "/certificates", icon: ShieldCheck, desc: "Cryptographically verifiable credentials", locked: false, requiresAuth: false },
     { name: "Magazine & Research", href: "/magazine", icon: Presentation, desc: "Deep engineering teardowns & whitepapers", locked: false, requiresAuth: false }
   ];
 
   const isInternshipActive =
-    pathname.startsWith("/virtual-ai-internship") ||
+    pathname.startsWith("/helpers") ||
     pathname.startsWith("/arena/roadmaps") ||
-    pathname.startsWith("/arena/daily-log") ||
     pathname.startsWith("/arena/career-checklist") ||
     pathname.startsWith("/arena/custom-project");
 
   const isResourcesActive =
+    pathname.startsWith("/academy") ||
+    pathname.startsWith("/sunday-meetups") ||
+    pathname.startsWith("/expert-events") ||
     pathname.startsWith("/product-tour") ||
     pathname.startsWith("/certificates") ||
     pathname.startsWith("/magazine");
@@ -191,7 +201,7 @@ export default function CommunityNavbar() {
               : "text-blue-100 hover:text-white hover:bg-white/10"
               }`}
           >
-            <span>Internship Playground</span>
+            <span>Engineering Playground</span>
           </Link>
 
           {/* 2. Online Hackathons */}
@@ -257,7 +267,7 @@ export default function CommunityNavbar() {
                   : "text-blue-100 hover:text-white hover:bg-white/10"
                 }`}
             >
-              <span>Internship</span>
+              <span>Playground</span>
               <ChevronDown
                 size={13}
                 className={`transition-transform duration-200 ${internshipOpen ? "rotate-180" : ""
@@ -266,10 +276,10 @@ export default function CommunityNavbar() {
             </button>
 
             {internshipOpen && (
-              <div className="absolute top-full left-0 mt-3 w-[340px] bg-white/98 backdrop-blur-2xl border border-[#1D3189]/15 rounded-2xl shadow-2xl shadow-[#070E54]/15 p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-3 w-[340px] max-h-[75vh] overflow-y-auto bg-white/98 backdrop-blur-2xl border border-[#1D3189]/15 rounded-2xl shadow-2xl shadow-[#070E54]/15 p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                 <div className="text-[10px] font-sans text-[#1D3189] uppercase font-extrabold tracking-widest px-3.5 py-2 border-b border-slate-100 mb-1.5 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D9F83B] ring-1 ring-[#1D3189]/30" />
-                  <span>Virtual Internship Playground</span>
+                  <span>AI Engineering Playground</span>
                 </div>
                 <div className="space-y-1">
                   {INTERNSHIP_ITEMS.filter(
@@ -351,7 +361,7 @@ export default function CommunityNavbar() {
             </button>
 
             {resourcesOpen && (
-              <div className="absolute top-full left-0 mt-3 w-[340px] bg-white/98 backdrop-blur-2xl border border-[#1D3189]/15 rounded-2xl shadow-2xl shadow-[#070E54]/15 p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-3 w-[340px] max-h-[75vh] overflow-y-auto bg-white/98 backdrop-blur-2xl border border-[#1D3189]/15 rounded-2xl shadow-2xl shadow-[#070E54]/15 p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                 <div className="text-[10px] font-sans text-[#1D3189] uppercase font-extrabold tracking-widest px-3.5 py-2 border-b border-slate-100 mb-1.5 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D9F83B] ring-1 ring-[#1D3189]/30" />
                   <span>Developer Resources &amp; Credentials</span>
@@ -459,11 +469,10 @@ export default function CommunityNavbar() {
                     <Link
                       href="/arena/my-learning"
                       onClick={() => setUserDropdownOpen(false)}
-                      className={`block px-3.5 py-2.5 rounded-xl transition-colors text-sm font-bold ${
-                        pathname?.startsWith("/arena/my-learning")
-                          ? "bg-[#162774] text-white hover:bg-[#1e3494]"
-                          : "text-[#162774] hover:bg-[#F4F6FB]"
-                      }`}
+                      className={`block px-3.5 py-2.5 rounded-xl transition-colors text-sm font-bold ${pathname?.startsWith("/arena/my-learning")
+                        ? "bg-[#162774] text-white hover:bg-[#1e3494]"
+                        : "text-[#162774] hover:bg-[#F4F6FB]"
+                        }`}
                     >
                       My Learning &amp; Projects
                     </Link>
@@ -471,11 +480,10 @@ export default function CommunityNavbar() {
                     <Link
                       href="/profile"
                       onClick={() => setUserDropdownOpen(false)}
-                      className={`block px-3.5 py-2.5 rounded-xl transition-colors text-sm font-bold ${
-                        pathname?.startsWith("/profile")
-                          ? "bg-[#162774] text-white hover:bg-[#1e3494]"
-                          : "text-[#162774] hover:bg-[#F4F6FB]"
-                      }`}
+                      className={`block px-3.5 py-2.5 rounded-xl transition-colors text-sm font-bold ${pathname?.startsWith("/profile")
+                        ? "bg-[#162774] text-white hover:bg-[#1e3494]"
+                        : "text-[#162774] hover:bg-[#F4F6FB]"
+                        }`}
                     >
                       My Profile &amp; Passes
                     </Link>
@@ -484,11 +492,10 @@ export default function CommunityNavbar() {
                       <Link
                         href="/admin"
                         onClick={() => setUserDropdownOpen(false)}
-                        className={`block px-3.5 py-2.5 rounded-xl transition-colors text-sm font-bold ${
-                          pathname?.startsWith("/admin")
-                            ? "bg-[#162774] text-white hover:bg-[#1e3494]"
-                            : "text-[#162774] hover:bg-[#F4F6FB]"
-                        }`}
+                        className={`block px-3.5 py-2.5 rounded-xl transition-colors text-sm font-bold ${pathname?.startsWith("/admin")
+                          ? "bg-[#162774] text-white hover:bg-[#1e3494]"
+                          : "text-[#162774] hover:bg-[#F4F6FB]"
+                          }`}
                       >
                         Super Admin CMS
                       </Link>
@@ -542,7 +549,7 @@ export default function CommunityNavbar() {
           <div className="grid grid-cols-2 gap-2">
             {[
               { href: "/", label: "Home", icon: <Home size={14} /> },
-              { href: "/arena", label: "Internship Playground", icon: <Layers size={14} /> },
+              { href: "/arena", label: "Engineering Playground", icon: <Layers size={14} /> },
               { href: "/hackathons", label: "Hackathons", icon: <Award size={14} /> },
               { href: "/workshops", label: "Workshops", icon: <Calendar size={14} /> },
               { href: "/about", label: "About Us", icon: <Globe size={14} /> },
@@ -586,7 +593,7 @@ export default function CommunityNavbar() {
           <div className="bg-white rounded-2xl border border-slate-200/90 p-3 space-y-1.5">
             <div className="text-[10px] font-sans text-[#162774] uppercase font-extrabold tracking-widest px-1.5 py-1 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D9F83B] ring-1 ring-[#162774]/30" />
-              <span>Virtual AI Internship &amp; Arena</span>
+              <span>AI Engineering Playground &amp; Arena</span>
             </div>
             <div className="grid grid-cols-1 gap-1">
               {INTERNSHIP_ITEMS.filter(

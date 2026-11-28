@@ -11,12 +11,12 @@ const FOOTER_LINK_CLASS =
 
 const FOOTER_COLUMNS = [
   {
-    title: "Virtual Internship",
+    title: "Engineering Playground",
     links: [
-      { label: "Virtual AI Internship", href: "/virtual-ai-internship" },
       { label: "59+ System PRD Catalog", href: "/arena" },
-      { label: "Daily Standup & Proof-of-Work", href: "/arena/daily-log" },
-      { label: "Platform & Product Tour", href: "/product-tour" },
+      { label: "Helpers & Experts Hub", href: "/helpers" },
+      { label: "Every Sunday Meetups", href: "/sunday-meetups" },
+      { label: "Industry Expert Events", href: "/expert-events" },
       { label: "Propose Custom Blueprint", href: "/arena/custom-project" },
       { label: "Stage-by-Stage Roadmaps", href: "/arena/roadmaps" },
     ],

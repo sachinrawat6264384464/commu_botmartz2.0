@@ -58,6 +58,7 @@ export function isPathAllowed(role: UserRole, pathname: string): boolean {
   if (pathname === '/admin' || pathname === '/admin/login') return true;
   if (role === 'super-admin') return true;
   if (pathname.startsWith('/admin/workshops')) return perms.canManageEvents;
+  if (pathname.startsWith('/admin/meetups-events')) return perms.canManageEvents;
   if (pathname.startsWith('/admin/partners')) return perms.canManageEvents;
   if (pathname.startsWith('/admin/services')) return perms.canManageEvents;
   if (pathname.startsWith('/admin/hackathons')) return perms.canManageEvents;
@@ -65,6 +66,9 @@ export function isPathAllowed(role: UserRole, pathname: string): boolean {
   if (pathname.startsWith('/admin/page-locks')) return perms.canManageFinance;
   if (pathname.startsWith('/admin/events')) return perms.canManageEvents;
   if (pathname.startsWith('/admin/arena')) return perms.canManageEvents;
+  if (pathname.startsWith('/admin/academy')) return perms.canManageEvents || perms.canViewAnalytics;
+  if (pathname.startsWith('/admin/helper-bookings')) return perms.canManageEvents;
+  if (pathname.startsWith('/admin/project-submissions')) return perms.canManageEvents;
   if (pathname.startsWith('/admin/challenges')) return perms.canManageEvents;
   if (pathname.startsWith('/admin/bootcamps')) return perms.canManageBootcamps;
   if (pathname.startsWith('/admin/payments')) return perms.canManageFinance;

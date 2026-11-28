@@ -221,8 +221,8 @@ export default function HeroAuthForm() {
               <Flame size={13} className="text-rose-400" />
               <span>Sprint Clock</span>
             </div>
-            <div className="text-lg font-black text-white font-sans">45-Day Cohort</div>
-            <div className="text-[10px] text-cyan-300 font-medium">Daily Git Tracker</div>
+            <div className="text-lg font-black text-white font-sans">2d–18d Sprints</div>
+            <div className="text-[10px] text-cyan-300 font-medium">Timed Project Runs</div>
           </div>
         </div>
 

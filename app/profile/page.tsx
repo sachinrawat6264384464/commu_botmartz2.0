@@ -46,6 +46,11 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { TOTAL_SYSTEMS_COUNT } from "@/lib/arena-projects";
+import {
+  LATE_SUBMISSION_PENALTY,
+  NO_DEPLOYED_LINK_PENALTY,
+  ProjectSubmissionRecord,
+} from "@/lib/project-tiers";
 import { useToast } from "@/lib/toast-context";
 import { UNIVERSITIES_DIRECTORY } from "@/lib/universities-directory";
 import { COMPANIES_DIRECTORY } from "@/lib/companies-directory";
@@ -166,6 +171,68 @@ export default function StudentProfilePortal() {
   const [unenrollingId, setUnenrollingId] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
+  // Timed Project Runs & Submission Modal
+  const [projectRuns, setProjectRuns] = useState<ProjectSubmissionRecord[]>([]);
+  const [loadingRuns, setLoadingRuns] = useState(false);
+  const [submitModalRun, setSubmitModalRun] = useState<ProjectSubmissionRecord | null>(null);
+  const [submitGithubUrl, setSubmitGithubUrl] = useState("");
+  const [submitDeployedUrl, setSubmitDeployedUrl] = useState("");
+  const [submitCategory, setSubmitCategory] = useState("");
+  const [submittingRun, setSubmittingRun] = useState(false);
+
+  const loadProjectRuns = async (emailStr: string) => {
+    setLoadingRuns(true);
+    try {
+      const res = await fetch(`/api/project-runs?email=${encodeURIComponent(emailStr)}`, { cache: "no-store" });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.runs)) {
+        setProjectRuns(data.runs);
+      }
+    } catch {
+    } finally {
+      setLoadingRuns(false);
+    }
+  };
+
+  const formatTimeRemaining = (deadlineAt: number) => {
+    const diff = Number(deadlineAt || 0) - Date.now();
+    if (diff <= 0) return "Deadline Passed (Late Penalty Applies)";
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    return `${days}d ${hours}h left to submit`;
+  };
+
+  const handleProjectRunSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!submitModalRun || !user?.email) return;
+    setSubmittingRun(true);
+    try {
+      const res = await fetch("/api/project-runs", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: submitModalRun.id,
+          userEmail: user.email,
+          githubUrl: submitGithubUrl.trim(),
+          deployedUrl: submitDeployedUrl.trim(),
+          selectedCategory: submitCategory.trim() || submitModalRun.domain,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast("Project submitted! Status: Awaiting Approval.", "success");
+        setSubmitModalRun(null);
+        await loadProjectRuns(user.email);
+      } else {
+        showToast(data.error || "Failed to submit project.", "error");
+      }
+    } catch (err: any) {
+      showToast(err?.message || "Failed to submit project.", "error");
+    } finally {
+      setSubmittingRun(false);
+    }
+  };
+
   useEffect(() => {
     setIsMounted(true);
     try {
@@ -250,7 +317,7 @@ export default function StudentProfilePortal() {
             if (Array.isArray(data.workshopRegistrations)) setWorkshopRegistrations(data.workshopRegistrations);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
 
       fetch(`/api/arena/wallet?email=${encodeURIComponent(user.email)}`)
         .then((res) => res.json())
@@ -262,7 +329,7 @@ export default function StudentProfilePortal() {
             setWalletTransactions(data.transactions);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }
   }, [user?.email]);
 
@@ -300,6 +367,7 @@ export default function StudentProfilePortal() {
 
   useEffect(() => {
     if (user?.email) {
+      loadProjectRuns(user.email);
       fetch(`/api/profile/notifications?email=${encodeURIComponent(user.email)}`)
         .then((res) => res.json())
         .then((data) => {
@@ -814,7 +882,7 @@ export default function StudentProfilePortal() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
               {[
                 { id: "completeness", num: "01", label: "Profile Completeness" },
-                { id: "countdown", num: "02", label: "45-Day Sprint" },
+                { id: "countdown", num: "02", label: "Sprint Deadlines" },
                 { id: "projects", num: "03", label: `Enrolled (${enrolledProjects.length})` },
                 { id: "badges", num: "04", label: "Badges & Streaks" },
                 { id: "certificates", num: "05", label: "Certificates" },
@@ -954,7 +1022,7 @@ export default function StudentProfilePortal() {
                         <span className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-white text-[10px] font-extrabold uppercase tracking-wider">Interactive Walkthrough</span>
                       </div>
                       <p className="text-xs sm:text-sm text-blue-100/90 font-medium">
-                        Discover what each page does (Internship Playground, daily logs, agile workspaces, karma wallet, squad matchmaking, conferences) and how to ship faster.
+                        Discover what each page does (Engineering Playground, timed project sprints, helpers hub, karma wallet, squad matchmaking, events) and how to ship faster.
                       </p>
                     </div>
 
@@ -979,13 +1047,13 @@ export default function StudentProfilePortal() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                       <div>
                         <span className="inline-block px-3.5 py-1 rounded-full bg-[#162774] text-[#D9F83B] font-extrabold text-[10px] uppercase tracking-wider mb-2">
-                          Rolling 45-Day Internship Sprint
+                          Timed Project Sprints
                         </span>
                         <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950 font-sans">
-                          Personal 45-Day Progress &amp; Milestone Timer
+                          Personal Project Progress &amp; Milestone Timer
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
-                          Every builder operates on their own 45-day window from the day of first enrollment.
+                          Each project tier has its own deadline (2d Baby Step up to 18d Go To Hell) from the moment you click Start Project Now.
                         </p>
                       </div>
 
@@ -1073,17 +1141,17 @@ export default function StudentProfilePortal() {
 
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
                       <div className="text-xs text-slate-600 font-medium">
-                        Submit daily GitHub commits to keep your streak unbroken and earn +20 to +70 Karma Coins every day.
+                        Start a project from Engineering Playground and submit your GitHub &amp; live deploy link before your tier deadline to earn full Karma Coins.
                       </div>
                       <Link
-                        href="/arena/daily-log"
+                        href="/arena"
                         className="group relative overflow-hidden px-5 py-2.5 rounded-full bg-[#D9F83B] text-slate-950 font-extrabold text-xs transition-all flex items-center gap-2 shadow-sm"
                       >
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-[#162774] -translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out"
                         />
-                        <span className="relative z-10 group-hover:text-white transition-colors duration-500">Log Daily Commit</span>
+                        <span className="relative z-10 group-hover:text-white transition-colors duration-500">Browse Projects</span>
                         <span className="relative z-10 w-6 h-6 rounded-full bg-slate-950 text-[#D9F83B] group-hover:bg-[#D9F83B] group-hover:text-slate-950 flex items-center justify-center transition-all duration-300 group-hover:rotate-[60deg]">
                           <ArrowRight size={11} />
                         </span>
@@ -1120,6 +1188,170 @@ export default function StudentProfilePortal() {
                         Browse {TOTAL_SYSTEMS_COUNT} Systems
                       </Link>
                     </div>
+
+                    {/* Started & Timed Projects (New Project Runs System) */}
+                    {loadingRuns ? (
+                      <div className="py-8 text-center text-slate-500 font-sans text-xs font-semibold">
+                        Loading your started projects...
+                      </div>
+                    ) : projectRuns.length > 0 && (
+                      <div className="space-y-3">
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-[#162774]">
+                          Started Projects &amp; Submissions ({projectRuns.length})
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 font-sans text-xs">
+                          {projectRuns.map((run) => {
+                            const statusBadge =
+                              run.status === "APPROVED"
+                                ? "bg-emerald-100 text-emerald-700"
+                                : run.status === "WAITING_FOR_APPROVAL"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : "bg-blue-100 text-[#162774]";
+                            const statusText =
+                              run.status === "APPROVED"
+                                ? `Approved (+${run.coinsAwarded} Coins)`
+                                : run.status === "WAITING_FOR_APPROVAL"
+                                  ? "Awaiting Approval"
+                                  : "In Progress";
+
+                            return (
+                              <div
+                                key={run.id}
+                                className="p-5 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#162774] shadow-xs flex flex-col justify-between gap-4"
+                              >
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                                    <span className="px-2.5 py-0.5 rounded-full bg-[#D9F83B] text-slate-950 font-extrabold text-[10px]">
+                                      {run.difficulty} ({run.timeLimitDays}d)
+                                    </span>
+                                    <span className={`px-2.5 py-0.5 rounded-full font-extrabold text-[10px] ${statusBadge}`}>
+                                      {statusText}
+                                    </span>
+                                  </div>
+
+                                  <h4 className="text-sm font-extrabold text-slate-950 leading-snug">
+                                    {run.projectTitle}
+                                  </h4>
+                                  <div className="text-[11px] text-slate-600 font-semibold">
+                                    Category: {run.selectedCategory || run.domain} • Reward: {run.baseCoins} Coins
+                                  </div>
+
+                                  {run.status === "IN_PROGRESS" && (
+                                    <div className="p-2.5 rounded-xl bg-[#F4F6FB] border border-slate-200 text-[11px] font-bold text-[#162774]">
+                                      ⏱ {formatTimeRemaining(run.deadlineAt)}
+                                    </div>
+                                  )}
+
+                                  {run.githubUrl && (
+                                    <div className="text-[11px] space-y-1 pt-1">
+                                      <a href={run.githubUrl} target="_blank" rel="noreferrer" className="block text-[#162774] underline truncate">
+                                        GitHub: {run.githubUrl}
+                                      </a>
+                                      {run.deployedUrl ? (
+                                        <a href={run.deployedUrl} target="_blank" rel="noreferrer" className="block text-emerald-700 underline truncate">
+                                          Live: {run.deployedUrl}
+                                        </a>
+                                      ) : (
+                                        <span className="text-rose-600 font-semibold">No deployed link (-{NO_DEPLOYED_LINK_PENALTY} coins)</span>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+
+                                <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
+                                  <Link
+                                    href={`/arena/${run.projectId}`}
+                                    className="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-center"
+                                  >
+                                    Open PRD
+                                  </Link>
+                                  {run.status !== "APPROVED" && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setSubmitModalRun(run);
+                                        setSubmitGithubUrl(run.githubUrl || "");
+                                        setSubmitDeployedUrl(run.deployedUrl || "");
+                                        setSubmitCategory(run.selectedCategory || run.domain || "");
+                                      }}
+                                      className="flex-1 py-2 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold cursor-pointer"
+                                    >
+                                      {run.status === "WAITING_FOR_APPROVAL" ? "Update Links" : "Submit Project"}
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Submit Project Modal */}
+                    {submitModalRun && (
+                      <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+                        <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative space-y-4">
+                          <button
+                            type="button"
+                            onClick={() => setSubmitModalRun(null)}
+                            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer"
+                          >
+                            <X size={16} />
+                          </button>
+                          <div>
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#D9F83B] text-slate-950 text-[10px] font-extrabold uppercase">
+                              {submitModalRun.difficulty} • {submitModalRun.baseCoins} Base Coins
+                            </span>
+                            <h3 className="text-lg font-extrabold text-slate-950 mt-2">{submitModalRun.projectTitle}</h3>
+                            <p className="text-[11px] text-slate-600 mt-1">
+                              Missing deployed link deducts -{NO_DEPLOYED_LINK_PENALTY} coins; late submission deducts -{LATE_SUBMISSION_PENALTY} coins.
+                            </p>
+                          </div>
+                          <form onSubmit={handleProjectRunSubmit} className="space-y-3 text-xs">
+                            <div>
+                              <label className="block font-bold text-slate-700 mb-1">Project Category *</label>
+                              <input
+                                type="text"
+                                required
+                                value={submitCategory}
+                                onChange={(e) => setSubmitCategory(e.target.value)}
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200"
+                              />
+                            </div>
+                            <div>
+                              <label className="block font-bold text-slate-700 mb-1">GitHub Repository URL *</label>
+                              <input
+                                type="url"
+                                required
+                                value={submitGithubUrl}
+                                onChange={(e) => setSubmitGithubUrl(e.target.value)}
+                                placeholder="https://github.com/username/repo"
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200"
+                              />
+                            </div>
+                            <div>
+                              <label className="block font-bold text-slate-700 mb-1">
+                                Live Deployed URL (Optional, -{NO_DEPLOYED_LINK_PENALTY} coins if skipped)
+                              </label>
+                              <input
+                                type="url"
+                                value={submitDeployedUrl}
+                                onChange={(e) => setSubmitDeployedUrl(e.target.value)}
+                                placeholder="https://your-app.vercel.app"
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200"
+                              />
+                            </div>
+                            <button
+                              type="submit"
+                              disabled={submittingRun}
+                              className="w-full py-3 rounded-xl bg-[#162774] text-white font-bold text-sm cursor-pointer disabled:opacity-50"
+                            >
+                              {submittingRun ? "Submitting..." : "Submit for Admin Approval →"}
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                    )}
 
                     {loadingEnrollments ? (
                       <div className="py-12 text-center text-slate-500 font-sans text-xs font-semibold">
@@ -1198,13 +1430,7 @@ export default function StudentProfilePortal() {
                                     href={`/arena/${ep.projectId}`}
                                     className="flex-1 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-center hover:bg-slate-100 transition-colors"
                                   >
-                                    Open PRD
-                                  </Link>
-                                  <Link
-                                    href={`/arena/daily-log?projectId=${ep.projectId}`}
-                                    className="flex-1 py-2 rounded-xl bg-[#0066FF] text-white font-bold text-center hover:bg-blue-600 transition-colors"
-                                  >
-                                    Log Commit
+                                    Open PRD &amp; Start
                                   </Link>
                                   <button
                                     type="button"
@@ -1674,13 +1900,13 @@ export default function StudentProfilePortal() {
 
                     <div className="mt-5 p-4 rounded-2xl bg-[#162774] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="text-sm font-medium text-white/90">
-                        <strong className="text-[#D9F83B] font-extrabold">Tip:</strong> Submitting your live LinkedIn post URL on the Daily Log awards an instant <strong className="text-white font-bold">+50 Karma Coins</strong>!
+                        <strong className="text-[#D9F83B] font-extrabold">Tip:</strong> Need help with mock interviews, project doubts, or deployment? Book an expert helper using your Karma Coins!
                       </div>
                       <Link
-                        href="/arena/daily-log"
+                        href="/helpers"
                         className="group inline-flex items-center gap-3 pl-4 pr-1.5 py-1.5 rounded-full bg-[#D9F83B] text-[#162774] font-extrabold text-xs sm:text-sm shrink-0 hover:bg-[#cff227] transition-all"
                       >
-                        <span>Submit Post Link (+50)</span>
+                        <span>Open Helpers Hub</span>
                         <span className="w-7 h-7 rounded-full bg-[#162774] text-[#D9F83B] flex items-center justify-center">
                           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-[60deg]" />
                         </span>
@@ -1824,11 +2050,11 @@ export default function StudentProfilePortal() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                       {[
-                        { title: "Internship Playground", desc: "Production system blueprints with SLA gates.", href: "/arena" },
-                        { title: "Daily PoW Logger", desc: "Submit daily GitHub commits & maintain streaks.", href: "/arena/daily-log" },
-                        { title: "Virtual AI Fellowship", desc: "45-day structured milestone cohort.", href: "/virtual-ai-internship" },
-                        { title: "Builder Karma Wallet", desc: "Redeem coins for clinics, swag & credits.", href: "/arena/wallet" },
-                        { title: "Saturday Office Hours", desc: "Weekly live architecture clinics with founder.", href: "/arena/calendar" },
+                        { title: "Engineering Playground", desc: "Production system blueprints with timed sprints.", href: "/arena" },
+                        { title: "Helpers & Experts Hub", desc: "Spend Karma Coins for 1-on-1 interviews & doubts.", href: "/helpers" },
+                        { title: "Every Sunday Meetups", desc: "Weekly online & offline community sessions.", href: "/sunday-meetups" },
+                        { title: "Builder Karma Wallet", desc: "Earn coins from projects or top-up your wallet.", href: "/helpers#topup" },
+                        { title: "Industry Expert Events", desc: "Live engineering events with industry leads.", href: "/expert-events" },
                         { title: "Discussion Channels", desc: "Community forum for code reviews & blockers.", href: "/discussions" }
                       ].map((card, ci) => (
                         <Link
@@ -2158,11 +2384,10 @@ export default function StudentProfilePortal() {
                               type="button"
                               disabled={redeemingPerkId === perk.id}
                               onClick={() => handleRedeemPerk(perk)}
-                              className={`group pl-4 pr-2 py-2 rounded-full font-extrabold text-xs sm:text-sm transition-all cursor-pointer shrink-0 inline-flex items-center gap-2.5 ${
-                                canAfford
+                              className={`group pl-4 pr-2 py-2 rounded-full font-extrabold text-xs sm:text-sm transition-all cursor-pointer shrink-0 inline-flex items-center gap-2.5 ${canAfford
                                   ? "bg-[#162774] text-[#D9F83B] hover:bg-[#0d1952]"
                                   : "bg-white text-[#162774] border border-slate-200 hover:bg-[#162774] hover:text-white"
-                              }`}
+                                }`}
                             >
                               <span>{redeemingPerkId === perk.id ? "Redeeming..." : `Redeem ${perk.cost} Coins`}</span>
                               <span className="w-7 h-7 rounded-full bg-[#D9F83B] text-[#162774] flex items-center justify-center">
@@ -2182,11 +2407,11 @@ export default function StudentProfilePortal() {
                     </h3>
                     {walletTransactions.length === 0 ? (
                       <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200 text-sm font-medium text-slate-600">
-                        Your welcome +100 Karma Coins are active. Log daily GitHub commits at{" "}
-                        <Link href="/arena/daily-log" className="text-[#162774] font-extrabold underline">
-                          Daily PoW Log
+                        Your welcome +100 Karma Coins are active. Start a timed project in{" "}
+                        <Link href="/arena" className="text-[#162774] font-extrabold underline">
+                          Engineering Playground
                         </Link>{" "}
-                        to earn +20 to +70 Coins every day!
+                        to earn up to +1,500 Coins per system!
                       </div>
                     ) : (
                       <div className="space-y-2.5">
@@ -2202,11 +2427,10 @@ export default function StudentProfilePortal() {
                               </div>
                             </div>
                             <span
-                              className={`px-3 py-1 rounded-full text-xs font-extrabold ${
-                                tx.type === "SPEND"
+                              className={`px-3 py-1 rounded-full text-xs font-extrabold ${tx.type === "SPEND"
                                   ? "bg-rose-100 text-rose-700"
                                   : "bg-[#162774] text-[#D9F83B]"
-                              }`}
+                                }`}
                             >
                               {tx.type === "SPEND" ? `-${tx.amount}` : `+${tx.amount}`} Coins
                             </span>

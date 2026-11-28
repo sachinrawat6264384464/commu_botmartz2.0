@@ -55,8 +55,8 @@ const ECOSYSTEM_OFFERINGS = [
     title: "Mentorship",
     subtitle: "Get technical guidance",
     desc: "Receive direct architecture teardowns, debugging help, and live office-hour feedback from engineers and founders.",
-    href: "/virtual-ai-internship",
-    cta: "Explore Internship",
+    href: "/helpers",
+    cta: "Explore Helpers",
   },
   {
     num: "06",

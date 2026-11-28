@@ -238,7 +238,7 @@ export default function PricingTierCards() {
             </h3>
             <div className="flex items-baseline gap-2 mb-5">
               <span className="text-4xl sm:text-5xl font-black text-white font-sans">₹1,999</span>
-              <span className="text-white/85 text-sm font-bold">/ 45-Day Cohort</span>
+              <span className="text-white/85 text-sm font-bold">/ Career Pass</span>
             </div>
             <p className="text-white/90 font-medium leading-relaxed mb-6 text-sm sm:text-[15px]">
               Direct mentorship with Founder Soham Sharma, 1-on-1 code reviews, and job referral assistance under strict criteria.
@@ -280,7 +280,7 @@ export default function PricingTierCards() {
 
           <button
             type="button"
-            onClick={() => handleOpenCheckout(1999, "Founder Placement Track (45-Day Internship + Placement Referral)")}
+            onClick={() => handleOpenCheckout(1999, "Founder Placement Track (Career Pass + Placement Referral)")}
             className="relative z-10 w-full py-2.5 pl-6 pr-3 rounded-full bg-[#D9F83B] hover:bg-[#e5ff59] text-slate-950 font-extrabold text-sm text-center transition-all shadow-lg shadow-lime-400/20 flex items-center justify-between gap-2 cursor-pointer"
           >
             <span>Join Founder Track (₹1,999)</span>
@@ -299,7 +299,7 @@ export default function PricingTierCards() {
         amount={modalState.amount}
         itemName={modalState.itemName}
         itemCategory="FELLOWSHIP_PASS"
-        description="Botmartz 45-Day Virtual AI Internship & Builder Pass"
+        description="Botmartz Engineering Playground & Builder Pass"
       />
     </>
   );

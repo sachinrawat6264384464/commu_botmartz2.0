@@ -86,7 +86,7 @@ export default function ThreeStepPathGrid({ totalSystemsCount }: { totalSystemsC
 
       {/* Step 2 (Center Anchor) */}
       <Link
-        href="/arena/daily-log"
+        href="/arena"
         style={{
           transform: `scale(${scaleVal})`,
           filter: blurPx > 0.1 ? `blur(${blurPx.toFixed(1)}px)` : "none",
@@ -105,15 +105,15 @@ export default function ThreeStepPathGrid({ totalSystemsCount }: { totalSystemsC
             Step 02
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight mb-3 font-sans">
-            Conquer the &quot;Insane&quot; Project
+            Ship Within Tier Deadlines
           </h3>
           <p className="text-slate-700 text-sm sm:text-[15px] font-medium font-sans leading-relaxed">
-            Build one of the high-difficulty systems (Satellite AI, 3D MRI, Rust Order Book, LangGraph Swarm) and pass automated SLA benchmarks with daily GitHub commit logs.
+            Start a project with a clear 2-day to 18-day countdown, build &amp; deploy your live system, and submit your GitHub + live URL for Karma Coins.
           </p>
         </div>
 
         <div className="relative z-10 pt-5 mt-7 border-t border-slate-100 flex items-center justify-between text-[#1D3189] font-sans text-sm font-extrabold">
-          <span>Daily Proof-of-Work Log</span>
+          <span>Start Timed Project</span>
           <span className="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-[#D9F83B] text-slate-900 flex items-center justify-center transition-all duration-300">
             <ArrowRight size={15} className="transition-transform duration-300 group-hover:-rotate-45" />
           </span>
@@ -122,7 +122,7 @@ export default function ThreeStepPathGrid({ totalSystemsCount }: { totalSystemsC
 
       {/* Step 3 */}
       <Link
-        href="/virtual-ai-internship#pricing"
+        href="/helpers"
         style={{
           transform: `translate3d(${step3X}%, 0, 0) scale(${scaleVal})`,
           filter: blurPx > 0.1 ? `blur(${blurPx.toFixed(1)}px)` : "none",

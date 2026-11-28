@@ -39,7 +39,7 @@ export default function AuthGate({
             <div className="lg:col-span-7 relative overflow-hidden rounded-3xl bg-[#162774] p-6 sm:p-8 border border-white/15 shadow-2xl flex flex-col justify-between gap-6 text-white">
               <div className="space-y-4">
                 <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 text-white border border-white/25 text-[11px] font-extrabold uppercase tracking-wider">
-                  45-Day Virtual AI Internship &amp; Builder Network
+                  Engineering Playground &amp; Builder Network
                 </div>
 
                 <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
@@ -48,7 +48,7 @@ export default function AuthGate({
                 </h1>
 
                 <p className="text-xs sm:text-sm text-blue-100/85 leading-relaxed max-w-2xl">
-                  Sign in to access your student Karma Wallet, daily Git commit standup log, Agile sprint workspaces, and founder architecture teardowns.
+                  Sign in to access your Karma Wallet, timed project sprints, expert helpers, Agile workspaces, and founder architecture teardowns.
                 </p>
 
                 {/* 4 Compact Feature Cards (No Icons, 01-04 Circles) */}
@@ -56,8 +56,8 @@ export default function AuthGate({
                   {[
                     {
                       num: "01",
-                      title: "Daily Git Commit Logger",
-                      sub: "+20 to +70 Coins Every Day",
+                      title: "Timed Project Sprints",
+                      sub: "2d–18d Deadlines & Karma Coins",
                     },
                     {
                       num: "02",

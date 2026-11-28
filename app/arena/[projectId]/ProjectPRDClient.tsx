@@ -40,6 +40,12 @@ import {
 import { ArenaProject } from "@/lib/arena-projects";
 import { useAuth } from "@/lib/auth-context";
 import BuilderProfileGateModal from "@/app/_components/BuilderProfileGateModal";
+import {
+  getTierConfig,
+  LATE_SUBMISSION_PENALTY,
+  NO_DEPLOYED_LINK_PENALTY,
+  ProjectSubmissionRecord,
+} from "@/lib/project-tiers";
 
 interface Props {
   project: ArenaProject;
@@ -55,6 +61,12 @@ export default function ProjectPRDClient({ project }: Props) {
   const [unlockingHint, setUnlockingHint] = useState(false);
   const [hintError, setHintError] = useState("");
 
+  // Timed Project Challenge State
+  const tierCfg = getTierConfig(project.difficulty);
+  const [startedRun, setStartedRun] = useState<ProjectSubmissionRecord | null>(null);
+  const [startingProject, setStartingProject] = useState(false);
+  const [startError, setStartError] = useState("");
+
   // Determine hint coin cost: 1000 coins for Baby Step / Easy, 300 for others
   const isIntro = project.difficulty === "Baby Step" || project.difficulty === "Easy";
   const hintCost = isIntro ? 1000 : 300;
@@ -68,7 +80,7 @@ export default function ProjectPRDClient({ project }: Props) {
             setUserEnrollments(data.enrollments);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
 
       fetch(`/api/arena/unlock-hint?email=${encodeURIComponent(user.email)}&projectId=${encodeURIComponent(project.id)}`)
         .then((res) => res.json())
@@ -78,9 +90,52 @@ export default function ProjectPRDClient({ project }: Props) {
             setUnlockedHintText(data.hint || project.hint || project.architectureNotes);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
+
+      fetch(`/api/project-runs?email=${encodeURIComponent(user.email)}`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success && Array.isArray(data.runs)) {
+            const match = data.runs.find((r: ProjectSubmissionRecord) => r.projectId === project.id);
+            if (match) setStartedRun(match);
+          }
+        })
+        .catch(() => { });
     }
   }, [user, project]);
+
+  const handleStartProjectNow = async () => {
+    if (!user?.email) {
+      window.location.href = `/login?mode=signin&redirect=/arena/${project.id}`;
+      return;
+    }
+    setStartingProject(true);
+    setStartError("");
+    try {
+      const res = await fetch("/api/project-runs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userEmail: user.email,
+          userName: studentProfile?.displayName || user.displayName || "Builder",
+          projectId: project.id,
+          projectTitle: project.title,
+          domain: project.domain,
+          difficulty: project.difficulty,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.run) {
+        setStartedRun(data.run);
+      } else {
+        setStartError(data.error || "Unable to start project.");
+      }
+    } catch (e: any) {
+      setStartError(e?.message || "Failed to start project.");
+    } finally {
+      setStartingProject(false);
+    }
+  };
 
   const activeEnrollments = userEnrollments.filter(
     (e) => e.status !== "Completed" && e.status !== "Finished" && e.status !== "Cancelled" && e.status !== "Unenrolled"
@@ -379,72 +434,64 @@ export default function ProjectPRDClient({ project }: Props) {
   return (
     <div className="bg-[#FAFCFF] min-h-screen text-slate-900 selection:bg-[#0066FF] selection:text-white pt-24 pb-28 font-sans">
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        
+
         {/* Back Link */}
         <Link
           href="/arena"
-          className="inline-flex items-center gap-2 text-xs font-mono font-bold text-slate-500 hover:text-[#0066FF] transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#162774] transition-colors mb-6"
         >
-          <ArrowLeft size={14} /> Back to Internship Playground
+          <ArrowLeft size={14} /> Back to Engineering Playground
         </Link>
 
-        {/* Hero Header Card */}
+        {/* Hero Header Card (Clean White + Royal Blue Theme) */}
         <div
-          className={`rounded-3xl p-8 sm:p-12 mb-10 relative overflow-hidden border shadow-2xl ${
-            isGTH
-              ? "bg-slate-950 text-white border-rose-600/80 shadow-rose-950/40"
-              : "bg-gradient-to-r from-slate-950 via-[#0B1528] to-slate-950 text-white border-slate-800/80"
-          }`}
+          className={`rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden border shadow-md bg-white text-slate-900 ${isGTH ? "border-rose-300" : "border-slate-200"
+            }`}
         >
-          {/* Ambient Lighting Orbs */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#162774]" />
 
           <div className="relative z-10">
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span
-                className={`px-3 py-1 rounded-full text-xs font-mono font-bold uppercase ${
-                  isGTH
-                    ? "bg-rose-500/20 text-rose-400 border border-rose-500/40"
+                className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase ${isGTH
+                    ? "bg-rose-100 text-rose-800 border border-rose-200"
                     : project.difficulty === "Insane"
-                    ? "bg-purple-500/20 text-purple-300 border border-purple-500/40"
-                    : project.difficulty === "Baby Step"
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-                    : project.difficulty === "Easy"
-                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                    : "bg-blue-500/20 text-cyan-300 border border-cyan-500/40"
-                }`}
+                      ? "bg-purple-100 text-purple-800 border border-purple-200"
+                      : project.difficulty === "Baby Step"
+                        ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                        : "bg-[#162774] text-white"
+                  }`}
               >
                 {project.difficulty === "Expert Tier" ? "Go To Hell" : project.difficulty} Track
               </span>
-              <span className="px-3 py-1 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-200 text-xs font-mono font-bold">
+              <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold">
                 {project.domain}
               </span>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold flex items-center gap-1.5">
-                <CheckCircle2 size={13} /> Cohort 1 Flagship System
+              <span className="px-3 py-1 rounded-full bg-[#D9F83B] text-[#162774] text-xs font-extrabold flex items-center gap-1.5">
+                <CheckCircle2 size={13} /> {tierCfg.days} Days Limit &bull; +{tierCfg.baseCoins} Karma Coins
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-cyan-400 tracking-tight mb-4 font-sans">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#162774] tracking-tight mb-3 font-sans">
               {project.title}
             </h1>
-            <p className="text-slate-300 text-xs sm:text-base leading-relaxed mb-6 max-w-4xl font-mono">
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5 max-w-4xl">
               {project.overview}
             </p>
 
             {project.prizePool && (
-              <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-mono font-bold flex items-center gap-2">
-                <Trophy size={18} className="text-amber-400" />
+              <div className="mb-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold flex items-center gap-2">
+                <Trophy size={18} className="text-amber-600" />
                 <span>Finalist Prize Pool: {project.prizePool}</span>
               </div>
             )}
 
             {/* Tech Stack Chips */}
-            <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80">
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
               {project.techStack.map((t) => (
                 <span
                   key={t}
-                  className="px-3 py-1 rounded-xl bg-slate-900/90 text-cyan-300 text-xs font-mono font-bold border border-slate-700/70 shadow-xs"
+                  className="px-3 py-1 rounded-xl bg-slate-100 text-[#162774] text-xs font-bold border border-slate-200"
                 >
                   {t}
                 </span>
@@ -472,43 +519,126 @@ export default function ProjectPRDClient({ project }: Props) {
               </div>
             )}
 
-            {/* Quick Actions & 45-Day Progress Bar */}
-            {isEnrolledInThisProject && !isCompletedInThisProject && (() => {
-              const completedDays = Math.min(45, Math.max(thisProjectEnrollment?.lastDayLogged || 0, thisProjectEnrollment?.streak || 0));
-              const progressPct = Math.min(100, Math.round((completedDays / 45) * 100));
-              const canMarkComplete = completedDays >= 45;
+            {/* Karma Coins & Expert Help Intro Guide */}
+            <div className="mt-6 p-5 rounded-2xl bg-[#162774] text-white space-y-4 font-sans shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9F83B] text-[#162774] text-[10px] font-extrabold uppercase tracking-wider">
+                    Karma Coins Benefit &amp; Helpers
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-white mt-1">
+                    {user
+                      ? `Your Wallet: ${studentProfile?.karmaCoins ?? 0} Karma Coins — Spend Coins to Get 1-on-1 Expert Help`
+                      : `Complete This Project (+${tierCfg.baseCoins} Coins) & Unlock 1-on-1 Expert Help`}
+                  </h3>
+                  <p className="text-xs text-blue-100/85 mt-0.5">
+                    Earn Karma Coins by shipping projects on time, or top-up anytime, and redeem them for:
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    href="/helpers"
+                    className="px-4 py-2.5 rounded-xl bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-extrabold text-xs transition-all"
+                  >
+                    Open Helpers Hub &rarr;
+                  </Link>
+                  <Link
+                    href="/helpers#topup"
+                    className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition-all border border-white/20"
+                  >
+                    Get Coins
+                  </Link>
+                </div>
+              </div>
 
-              return (
-                <div className="mt-6 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 font-mono text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-200 flex items-center gap-1.5 font-sans">
-                      <Calendar size={14} className="text-[#0066FF]" />
-                      <span>45-Day Internship Progress: Day {completedDays} / 45 Logged</span>
-                    </span>
-                    <span className="font-bold text-cyan-400">{progressPct}%</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                {[
+                  { title: "Profile & PRD Help", cost: "50 Coins", desc: "Profile review, GitHub setup & PRD walkthrough" },
+                  { title: "Project Doubt Solving", cost: "60 Coins", desc: "1-on-1 live debugging & API/code blocker help" },
+                  { title: "Mock Interview Prep", cost: "120 Coins", desc: "1-on-1 technical & project defense interview" },
+                  { title: "Project Review & Deploy", cost: "150 Coins", desc: "Full code review & live deployment assistance" },
+                ].map((item) => (
+                  <div key={item.title} className="p-3 rounded-xl bg-white text-slate-900 border border-white/20">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-extrabold text-[#162774]">{item.title}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#D9F83B] text-[#162774] font-extrabold text-[10px]">
+                        {item.cost}
+                      </span>
+                    </div>
+                    <div className="text-slate-600 text-[11px] mt-1">{item.desc}</div>
                   </div>
+                ))}
+              </div>
+            </div>
 
-                  <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full transition-all duration-500 rounded-full ${
-                        canMarkComplete
-                          ? "bg-gradient-to-r from-emerald-500 to-teal-400"
-                          : "bg-gradient-to-r from-[#0066FF] via-blue-500 to-cyan-400"
-                      }`}
-                      style={{ width: `${progressPct}%` }}
-                    />
-                  </div>
+            {/* Timed Project Execution & Requirements Card */}
+            <div className="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 font-sans text-xs text-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="px-3 py-1 rounded-full bg-[#162774] text-[#D9F83B] font-extrabold uppercase tracking-wider text-[11px]">
+                  ⏱ {tierCfg.days} Days Time Limit &bull; 🪙 {tierCfg.baseCoins} Base Coins
+                </span>
+                <span className="text-xs font-extrabold text-[#162774]">
+                  Tier: {tierCfg.tier}
+                </span>
+              </div>
 
-                  <div className="text-[11px] text-slate-400 flex items-center justify-between pt-0.5">
-                    <span>
-                      {canMarkComplete
-                        ? "🎉 45 Days Proof-of-Work Completed! You can now claim your +500 Karma Coins!"
-                        : `${45 - completedDays} more daily commit logs required to unlock completion & +500 Coins.`}
-                    </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12px]">
+                <div className="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div className="font-extrabold text-[#162774] mb-1">Tech Stack Required</div>
+                  <div className="text-slate-600">{project.techStack.join(", ")}</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div className="font-extrabold text-[#162774] mb-1">Needed at Submission</div>
+                  <div className="text-slate-600">
+                    GitHub Repository Link (Required) + Live Deployed URL (Optional) + Category
                   </div>
                 </div>
-              );
-            })()}
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold">
+                <strong>Reward &amp; Deduction Rules:</strong> Complete &amp; submit within{" "}
+                <strong>{tierCfg.days} days</strong> with a live deployed link to earn full{" "}
+                <strong>{tierCfg.baseCoins} Coins</strong>. Late submission deducts{" "}
+                <strong>-{LATE_SUBMISSION_PENALTY} Coins</strong>; missing deployed link deducts{" "}
+                <strong>-{NO_DEPLOYED_LINK_PENALTY} Coins</strong>.
+              </div>
+
+              {startError && (
+                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                  {startError}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3">
+                {startedRun ? (
+                  <Link
+                    href="/profile?tab=projects"
+                    className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition-all"
+                  >
+                    <CheckCircle2 size={15} />
+                    <span>
+                      Started ({startedRun.status.replace(/_/g, " ")}) — Open Profile to Submit &rarr;
+                    </span>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={startingProject}
+                    onClick={handleStartProjectNow}
+                    className="px-6 py-3 rounded-xl bg-[#D9F83B] hover:bg-[#e5ff59] text-[#162774] font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all disabled:opacity-50 shadow-xs"
+                  >
+                    {startingProject ? (
+                      <>
+                        <Loader2 size={15} className="animate-spin" />
+                        <span>Starting Project...</span>
+                      </>
+                    ) : (
+                      <span>Start Project Now ({tierCfg.days}d Timer) &rarr;</span>
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs">
               {isCompletedInThisProject ? (
@@ -544,47 +674,22 @@ export default function ProjectPRDClient({ project }: Props) {
                       <span>✓ Currently Enrolled</span>
                     </div>
 
-                    {!canMarkComplete ? (
-                      <div className="relative group">
-                        <button
-                          disabled
-                          className="px-6 py-3.5 rounded-2xl bg-slate-900/90 text-slate-400 font-bold uppercase tracking-wider border border-slate-800 cursor-not-allowed flex items-center gap-2 opacity-80"
-                        >
-                          <Lock size={15} className="text-slate-400" />
-                          <span>Mark Project Completed (Locked: Day {completedDays}/45)</span>
-                        </button>
-                        <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block w-80 p-3 bg-slate-900 text-white text-[11px] font-sans rounded-xl border border-slate-700 shadow-xl z-30 leading-relaxed">
-                          🔒 Lock Protection: You must log all 45 days of GitHub commit proof-of-work at /arena/daily-log before marking this project as completed.
-                        </div>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={handleMarkCompleted}
-                        disabled={completingProject}
-                        className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold uppercase tracking-wider transition-all shadow-lg shadow-emerald-600/30 cursor-pointer flex items-center gap-2 disabled:opacity-50"
-                      >
-                        {completingProject ? (
-                          <>
-                            <Loader2 size={15} className="animate-spin" />
-                            <span>Submitting Completion...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Trophy size={15} className="text-amber-300" />
-                            <span>Mark Project Completed (+500 Coins) &rarr;</span>
-                          </>
-                        )}
-                      </button>
-                    )}
+                    <Link
+                      href="/profile?tab=projects"
+                      className="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-wider transition-all shadow-sm flex items-center gap-2"
+                    >
+                      <CheckCircle2 size={15} />
+                      <span>Submit Project in Profile &rarr;</span>
+                    </Link>
                   </>
                 );
               })() : isLockedForUser ? (
                 <div className="relative group">
                   <button
                     disabled
-                    className="px-6 py-3.5 rounded-2xl bg-slate-900/90 text-amber-400/90 font-bold uppercase tracking-wider cursor-not-allowed flex items-center gap-2 border border-amber-500/30 opacity-90"
+                    className="px-6 py-3.5 rounded-2xl bg-slate-100 text-amber-700 font-bold uppercase tracking-wider cursor-not-allowed flex items-center gap-2 border border-amber-200 opacity-90"
                   >
-                    <Lock size={15} className="text-amber-400" />
+                    <Lock size={15} className="text-amber-600" />
                     <span>🔒 Track Locked</span>
                   </button>
                   <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block w-80 p-3 bg-slate-900 text-white text-[11px] font-sans rounded-xl border border-slate-700 shadow-xl z-30 leading-relaxed">
@@ -600,7 +705,7 @@ export default function ProjectPRDClient({ project }: Props) {
                       setShowEnrollModal(true);
                     }
                   }}
-                  className="px-6 py-3.5 rounded-2xl bg-[#0066FF] hover:bg-blue-600 text-white font-bold uppercase tracking-wider transition-all shadow-lg shadow-blue-500/20 cursor-pointer flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-2xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer flex items-center gap-2"
                 >
                   <UserPlus size={15} />
                   <span>Enroll in this Project</span>
@@ -608,17 +713,17 @@ export default function ProjectPRDClient({ project }: Props) {
               )}
               <Link
                 href={`/arena/${project.slug || project.id}/workspace`}
-                className="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold uppercase tracking-wider transition-all shadow-lg shadow-indigo-600/20 flex items-center gap-2"
+                className="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#162774] font-bold uppercase tracking-wider transition-all border border-slate-200 flex items-center gap-2"
               >
                 <KanbanSquare size={15} />
                 <span>Agile Workspace &amp; QA Suite &rarr;</span>
               </Link>
               <Link
-                href={`/arena/daily-log?projectId=${project.id}`}
-                className="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold uppercase tracking-wider transition-all border border-slate-700/80 flex items-center gap-2 shadow-xs"
+                href="/helpers"
+                className="px-6 py-3.5 rounded-2xl bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shadow-xs"
               >
-                <Terminal size={15} />
-                <span>Log Day Proof-of-Work &rarr;</span>
+                <Sparkles size={15} />
+                <span>Get Expert Help (Coins) &rarr;</span>
               </Link>
             </div>
           </div>
@@ -695,34 +800,34 @@ export default function ProjectPRDClient({ project }: Props) {
         {/* =========================================================================
             HIGH-LEVEL DESIGN (HLD) & LOW-LEVEL DESIGN (LLD)
         ========================================================================= */}
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 mb-8 shadow-xs font-mono text-xs">
-          <div className="flex items-center gap-2.5 text-xs font-mono font-bold text-indigo-700 uppercase mb-2">
-            <Compass size={16} /> System Design Blueprint
+        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-8 shadow-xs font-sans">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#162774] uppercase tracking-wider mb-1.5">
+            <Compass size={15} /> System Design Blueprint
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2 font-sans">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 mb-2">
             High-Level Design (HLD) &amp; Low-Level Design (LLD)
           </h2>
-          <p className="text-slate-600 text-xs font-mono mb-6 leading-relaxed">
-            Every production system in the Arena requires comprehensive design documentation before writing code:
+          <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+            Every production system in Engineering Playground requires clear architecture documentation before writing code:
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div className="flex items-center justify-between font-bold text-slate-900 font-sans text-sm pb-2 border-b border-slate-200">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200 space-y-2.5">
+              <div className="flex items-center justify-between font-extrabold text-[#162774] text-sm pb-2 border-b border-slate-200">
                 <span>1. High-Level Design (HLD)</span>
-                <span className="text-[10px] text-indigo-600 font-mono">Topology</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white text-[#162774] border border-slate-200 text-[11px] font-bold">Topology</span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed font-mono">
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {project.highLevelDesign || project.architectureNotes || "Client Ingress -> API Gateway -> Distributed Worker Pool -> PostgreSQL / Vector Store -> Cache / Telemetry Layer."}
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div className="flex items-center justify-between font-bold text-slate-900 font-sans text-sm pb-2 border-b border-slate-200">
+            <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200 space-y-2.5">
+              <div className="flex items-center justify-between font-extrabold text-[#162774] text-sm pb-2 border-b border-slate-200">
                 <span>2. Low-Level Design (LLD)</span>
-                <span className="text-[10px] text-purple-600 font-mono">Class &amp; Data Contract</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white text-[#162774] border border-slate-200 text-[11px] font-bold">Class &amp; Data Contract</span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed font-mono">
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {project.lowLevelDesign || "Atomic database transactions, strict Pydantic/Zod schemas, mutex locks for concurrent buffer writes, and structured error responses with HTTP standard error codes."}
               </p>
             </div>
@@ -732,33 +837,33 @@ export default function ProjectPRDClient({ project }: Props) {
         {/* =========================================================================
             SECTION 1: WHERE IS THIS PRODUCT USED & TARGET BUYERS
         ========================================================================= */}
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 mb-8 shadow-xs">
-          <div className="flex items-center gap-2.5 text-xs font-mono font-bold text-emerald-700 uppercase mb-2">
-            <Briefcase size={16} /> Product Application &amp; Target Market
+        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-8 shadow-xs font-sans">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#162774] uppercase tracking-wider mb-1.5">
+            <Briefcase size={15} /> Product Application &amp; Target Market
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 font-sans">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 mb-2">
             Where Can This Product Be Used?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-mono leading-relaxed mb-6">
-            Understanding who uses and buys your engineering system is essential for your pitch deck and recruiter screens:
+          <p className="text-sm text-slate-600 leading-relaxed mb-6">
+            Understanding who uses and buys your engineering system helps you explain it clearly in interviews and pitch decks:
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div className="font-bold text-slate-900 mb-1 font-sans text-sm">1. Target Ecosystem</div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                Deployed across {project.domain} teams at enterprises, research labs, and defence agencies.
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200">
+              <div className="font-extrabold text-[#162774] mb-1.5 text-sm">1. Target Ecosystem</div>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Deployed across {project.domain} teams at enterprises, research labs, and product engineering orgs.
               </p>
             </div>
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div className="font-bold text-slate-900 mb-1 font-sans text-sm">2. Primary Buyer / User</div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                VP of Engineering, Operations Chiefs, Quantitative Hedge Funds, or Disaster Response Wings.
+            <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200">
+              <div className="font-extrabold text-[#162774] mb-1.5 text-sm">2. Primary Buyer / User</div>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                VP of Engineering, Operations Chiefs, Quantitative Teams, or Platform Architects.
               </p>
             </div>
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div className="font-bold text-slate-900 mb-1 font-sans text-sm">3. Commercial Value</div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+            <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200">
+              <div className="font-extrabold text-[#162774] mb-1.5 text-sm">3. Commercial Value</div>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 Replaces high-latency manual workflows with real-time autonomous pipelines, cutting costs by 60%+.
               </p>
             </div>
@@ -768,94 +873,93 @@ export default function ProjectPRDClient({ project }: Props) {
         {/* =========================================================================
             SECTION 2: TECHNICAL ARCHITECTURE & COMPONENT TOPOLOGY
         ========================================================================= */}
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 mb-8 shadow-xs">
-          <div className="flex items-center gap-2.5 text-xs font-mono font-bold text-[#0066FF] uppercase mb-2">
-            <Cpu size={16} /> Technical Architecture Breakdown
+        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-8 shadow-xs font-sans">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#162774] uppercase tracking-wider mb-1.5">
+            <Cpu size={15} /> Technical Architecture Breakdown
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-4 font-sans">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 mb-4">
             System Topology &amp; Component Pipeline
           </h2>
-          <div className="bg-slate-950 text-slate-200 p-6 rounded-2xl font-mono text-xs leading-relaxed mb-6 border border-slate-800 shadow-inner">
+          <div className="bg-[#F4F6FB] text-[#162774] p-5 rounded-2xl font-mono text-xs sm:text-sm font-semibold leading-relaxed mb-6 border border-slate-200 border-l-4 border-l-[#162774]">
             {project.architectureNotes}
           </div>
 
-          <h3 className="text-sm font-bold font-mono uppercase text-slate-800 mb-3 flex items-center gap-2">
-            <Database size={15} className="text-[#0066FF]" /> Database Schema &amp; Storage DDL
+          <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#162774] mb-3 flex items-center gap-2">
+            <Database size={15} /> Database Schema &amp; Storage DDL
           </h3>
-          <div className="space-y-3 mb-8">
+          <div className="space-y-2.5 mb-8">
             {project.databaseSchema.map((schema, idx) => (
               <div
                 key={idx}
-                className="bg-slate-950 border border-slate-800 p-4 rounded-2xl font-mono text-xs text-cyan-300 shadow-inner overflow-x-auto"
+                className="bg-[#F4F6FB] border border-slate-200 border-l-4 border-l-[#162774] p-4 rounded-2xl font-mono text-xs text-slate-800 overflow-x-auto"
               >
                 <code>{schema}</code>
               </div>
             ))}
           </div>
 
-          <h3 className="text-sm font-bold font-mono uppercase text-slate-800 mb-3 flex items-center gap-2">
-            <Terminal size={15} className="text-purple-600" /> Core API Endpoints
+          <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#162774] mb-3 flex items-center gap-2">
+            <Terminal size={15} /> Core API Endpoints
           </h3>
           <div className="space-y-2.5">
             {project.apiEndpoints.map((ep, idx) => (
               <div
                 key={idx}
-                className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200/90 font-mono text-xs gap-2"
+                className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-[#F4F6FB] border border-slate-200 text-xs gap-2"
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2.5 font-mono">
                   <span
-                    className={`px-2.5 py-1 rounded-lg font-bold text-[10px] uppercase ${
-                      ep.method === "GET"
-                        ? "bg-blue-100 text-blue-800 border border-blue-200"
-                        : ep.method === "POST"
+                    className={`px-2.5 py-1 rounded-lg font-extrabold text-[10px] uppercase ${ep.method === "GET"
+                      ? "bg-blue-100 text-[#162774] border border-blue-200"
+                      : ep.method === "POST"
                         ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
                         : "bg-amber-100 text-amber-800 border border-amber-200"
-                    }`}
+                      }`}
                   >
                     {ep.method}
                   </span>
                   <span className="font-bold text-slate-900">{ep.path}</span>
                 </div>
-                <span className="text-slate-600 text-[11px] font-sans">{ep.description}</span>
+                <span className="text-slate-600 text-xs font-sans">{ep.description}</span>
               </div>
             ))}
           </div>
         </section>
 
         {/* =========================================================================
-            SECTION 3: 5-POINT PROOF-OF-WORK DELIVERABLE REQUIREMENTS
+            SECTION 3: 5-POINT SUBMISSION DELIVERABLES
         ========================================================================= */}
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 mb-8 shadow-xs font-mono text-xs">
-          <div className="flex items-center gap-2 text-purple-700 font-bold uppercase mb-2">
+        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-8 shadow-xs font-sans">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#162774] uppercase tracking-wider mb-1.5">
             <Presentation size={15} /> Final Submission Deliverables
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2 font-sans">
-            5-Point Proof-of-Work Required for Referral Unlock
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 mb-2">
+            5-Point Submission Deliverables
           </h2>
-          <p className="text-slate-600 text-xs font-mono mb-6 leading-relaxed">
-            To pass the final engineering audit by Soham Sharma &amp; squad, students must submit:
+          <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+            When submitting your completed project from your Profile, make sure your build includes:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-              <div className="font-bold text-slate-900 font-sans text-xs mb-1">1. Clean GitHub Repo</div>
-              <p className="text-slate-500 text-[10px]">Passing tests, Dockerfile, &amp; arch diagram</p>
+            <div className="p-4 rounded-2xl bg-[#F4F6FB] border border-slate-200 flex flex-col justify-between">
+              <div className="font-extrabold text-[#162774] text-xs mb-1">1. Clean GitHub Repo</div>
+              <p className="text-slate-600 text-xs">Passing tests, Dockerfile, &amp; arch diagram</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-              <div className="font-bold text-slate-900 font-sans text-xs mb-1">2. Live Production URL</div>
-              <p className="text-slate-500 text-[10px]">Deployed on AWS / Vercel with SSL</p>
+            <div className="p-4 rounded-2xl bg-[#F4F6FB] border border-slate-200 flex flex-col justify-between">
+              <div className="font-extrabold text-[#162774] text-xs mb-1">2. Live Production URL</div>
+              <p className="text-slate-600 text-xs">Deployed on AWS / Vercel with SSL</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-              <div className="font-bold text-slate-900 font-sans text-xs mb-1">3. Pitch Deck</div>
-              <p className="text-slate-500 text-[10px]">5-Slide deck on market, topology &amp; KPIs</p>
+            <div className="p-4 rounded-2xl bg-[#F4F6FB] border border-slate-200 flex flex-col justify-between">
+              <div className="font-extrabold text-[#162774] text-xs mb-1">3. Pitch Deck</div>
+              <p className="text-slate-600 text-xs">5-Slide deck on market, topology &amp; KPIs</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-              <div className="font-bold text-slate-900 font-sans text-xs mb-1">4. Loom Demo Video</div>
-              <p className="text-slate-500 text-[10px]">2-Min code walkthrough &amp; live requests</p>
+            <div className="p-4 rounded-2xl bg-[#F4F6FB] border border-slate-200 flex flex-col justify-between">
+              <div className="font-extrabold text-[#162774] text-xs mb-1">4. Loom Demo Video</div>
+              <p className="text-slate-600 text-xs">2-Min code walkthrough &amp; live requests</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-              <div className="font-bold text-slate-900 font-sans text-xs mb-1">5. Benchmark Report</div>
-              <p className="text-slate-500 text-[10px]">k6 load test report showing p95 SLA</p>
+            <div className="p-4 rounded-2xl bg-[#F4F6FB] border border-slate-200 flex flex-col justify-between">
+              <div className="font-extrabold text-[#162774] text-xs mb-1">5. Benchmark Report</div>
+              <p className="text-slate-600 text-xs">k6 load test report showing p95 SLA</p>
             </div>
           </div>
         </section>
@@ -863,37 +967,37 @@ export default function ProjectPRDClient({ project }: Props) {
         {/* =========================================================================
             SECTION 4: STUDENT TESTIMONIALS & REVIEWS
         ========================================================================= */}
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 mb-8 shadow-xs">
+        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-8 shadow-xs font-sans">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 mb-6">
             <div>
-              <div className="text-xs font-mono font-bold text-amber-700 uppercase mb-1">
-                Verified Student Reviews
+              <div className="text-xs font-extrabold text-[#162774] uppercase tracking-wider mb-1">
+                Verified Builder Reviews
               </div>
-              <h2 className="text-xl font-bold text-slate-900 font-sans">
+              <h2 className="text-xl font-extrabold text-slate-950">
                 Builder Testimonials &amp; Project Feedback
               </h2>
             </div>
 
             <button
               onClick={() => setShowReviewModal(true)}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-bold transition-all cursor-pointer shrink-0 flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white text-xs font-extrabold transition-all cursor-pointer shrink-0 flex items-center gap-1.5"
             >
-              <Star size={13} className="text-amber-400 fill-amber-400" />
+              <Star size={13} className="text-[#D9F83B] fill-[#D9F83B]" />
               <span>Add Your Testimonial</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {testimonials.map((t, idx) => (
-              <div key={t.id || idx} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+              <div key={t.id || idx} className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div>
-                      <span className="font-bold text-slate-900 font-sans text-sm block">
+                      <span className="font-extrabold text-slate-950 text-sm block">
                         {t.authorName || t.author}
                       </span>
-                      <span className="text-[10px] text-slate-400">
-                        {t.authorRole || t.role} • {t.authorCollegeOrCompany || t.college}
+                      <span className="text-[11px] text-slate-500">
+                        {t.authorRole || t.role} &bull; {t.authorCollegeOrCompany || t.college}
                       </span>
                     </div>
                     <div className="flex text-amber-400">
@@ -902,12 +1006,12 @@ export default function ProjectPRDClient({ project }: Props) {
                       ))}
                     </div>
                   </div>
-                  <p className="text-slate-700 text-xs font-sans leading-relaxed my-2">
+                  <p className="text-slate-700 text-xs sm:text-sm leading-relaxed my-2">
                     &quot;{t.content || t.text}&quot;
                   </p>
                 </div>
-                <div className="text-[10px] text-slate-400 text-right pt-2 border-t border-slate-200/60">
-                  {t.createdAt ? new Date(t.createdAt).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }) : t.date || "Verified Cohort"}
+                <div className="text-[11px] text-slate-400 text-right pt-2 border-t border-slate-200/70">
+                  {t.createdAt ? new Date(t.createdAt).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }) : t.date || "Verified Builder"}
                 </div>
               </div>
             ))}
@@ -924,276 +1028,274 @@ export default function ProjectPRDClient({ project }: Props) {
         <div className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-md p-4 sm:p-6">
           <div className="min-h-full flex items-center justify-center">
             <div className="relative w-full max-w-xl bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-2xl font-mono text-xs text-slate-900">
-            
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
-              <div>
-                <span className="text-[10px] text-[#0066FF] font-bold uppercase">Direct Project Enrollment</span>
-                <h3 className="text-lg font-bold text-slate-900 font-sans">{project.title}</h3>
-              </div>
-              <button onClick={() => setShowEnrollModal(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
-                <X size={18} />
-              </button>
-            </div>
 
-            {enrolledSuccess ? (
-              <div className="py-6 text-center space-y-5">
-                <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
-                  <CheckCircle2 size={32} />
-                </div>
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                 <div>
-                  <h4 className="text-xl font-bold text-slate-900 font-sans">
-                    Successfully Enrolled in {project.title}!
-                  </h4>
-                  <p className="text-xs text-slate-600 max-w-md mx-auto mt-1 font-mono">
-                    Your slot is locked. Follow this 3-step action plan to complete this production system:
-                  </p>
+                  <span className="text-[10px] text-[#0066FF] font-bold uppercase">Direct Project Enrollment</span>
+                  <h3 className="text-lg font-bold text-slate-900 font-sans">{project.title}</h3>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left font-mono text-xs">
-                  <div className="p-3 rounded-2xl bg-blue-50 border border-blue-200">
-                    <div className="font-bold text-[#0066FF] mb-1">1. Read Specs</div>
-                    <p className="text-[11px] text-slate-600">Review HLD/LLD schemas &amp; architecture hints below.</p>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-purple-50 border border-purple-200">
-                    <div className="font-bold text-purple-700 mb-1">2. Daily PoW</div>
-                    <p className="text-[11px] text-slate-600">Post daily commits on Daily Log to maintain streak.</p>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
-                    <div className="font-bold text-emerald-700 mb-1">3. Complete &amp; Publish</div>
-                    <p className="text-[11px] text-slate-600">Mark complete for +500 Coins &amp; publish to Showcase.</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-3 justify-center pt-2 font-mono text-xs">
-                  <Link
-                    href="/arena/daily-log"
-                    className="px-5 py-2.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold transition-all shadow-xs"
-                  >
-                    Open Daily PoW Standup →
-                  </Link>
-                  <button
-                    onClick={() => setShowEnrollModal(false)}
-                    className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-colors cursor-pointer"
-                  >
-                    Close &amp; View Specs
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleEnrollSubmit} className="space-y-4">
-                
-                {/* Team Type Switch */}
-                <div>
-                  <label className="block text-slate-700 font-bold mb-1.5 uppercase text-[10px]">
-                    Participation Format:
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setTeamType("Solo")}
-                      className={`py-2.5 rounded-xl font-bold border transition-all cursor-pointer ${
-                        teamType === "Solo"
-                          ? "bg-slate-900 text-white border-slate-900"
-                          : "bg-slate-50 text-slate-700 border-slate-200"
-                      }`}
-                    >
-                      Solo Shipper
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTeamType("Squad")}
-                      className={`py-2.5 rounded-xl font-bold border transition-all cursor-pointer ${
-                        teamType === "Squad"
-                          ? "bg-slate-900 text-white border-slate-900"
-                          : "bg-slate-50 text-slate-700 border-slate-200"
-                      }`}
-                    >
-                      Cross-Functional Squad
-                    </button>
-                  </div>
-                </div>
-
-                {teamType === "Squad" && (
-                  <div>
-                    <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">
-                      Squad / Team Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Apex Geospatial Squad"
-                      value={teamName}
-                      onChange={(e) => setTeamName(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
-                    />
-                  </div>
-                )}
-
-                {/* Leader Details */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">Your Full Name *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Rahul Sharma"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">Student Email *</label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="student@college.edu"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">WhatsApp Phone # *</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 98765 43210"
-                      value={whatsapp}
-                      onChange={(e) => setWhatsapp(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">Your Primary Role *</label>
-                    <select
-                      value={role}
-                      onChange={(e) => setRole(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
-                    >
-                      <option value="Backend Dev">Backend Dev (Python/Node/Rust)</option>
-                      <option value="AI Engineer">AI Engineer (PyTorch/LangGraph)</option>
-                      <option value="Frontend Dev">Frontend Dev (Next.js/React)</option>
-                      <option value="QA Tester">QA Automation Engineer</option>
-                      <option value="Pen-tester">Security Pen-tester</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Squad Members Sub-form */}
-                {teamType === "Squad" && (
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-900 uppercase text-[10px]">
-                        Squad Teammates ({squadMembers.length}/3)
-                      </span>
-                      {squadMembers.length < 3 && (
-                        <button
-                          type="button"
-                          onClick={handleAddSquadMember}
-                          className="text-[#0066FF] font-bold text-[11px] hover:underline cursor-pointer"
-                        >
-                          + Add Teammate
-                        </button>
-                      )}
-                    </div>
-
-                    {squadMembers.map((member, idx) => (
-                      <div key={idx} className="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
-                        <div className="flex items-center justify-between text-[10px] text-slate-500 font-bold">
-                          <span>Teammate #{idx + 1}</span>
-                          {squadMembers.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveSquadMember(idx)}
-                              className="text-rose-500 hover:text-rose-700"
-                            >
-                              Remove
-                            </button>
-                          )}
-                        </div>
-                        <div className="grid grid-cols-3 gap-2">
-                          <input
-                            type="text"
-                            placeholder="Full Name"
-                            value={member.name}
-                            onChange={(e) => handleSquadMemberChange(idx, "name", e.target.value)}
-                            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px]"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Email or @handle"
-                            value={member.emailOrHandle}
-                            onChange={(e) => handleSquadMemberChange(idx, "emailOrHandle", e.target.value)}
-                            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px]"
-                          />
-                          <select
-                            value={member.role}
-                            onChange={(e) => handleSquadMemberChange(idx, "role", e.target.value)}
-                            className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-[11px]"
-                          >
-                            <option value="AI Engineer">AI Engineer</option>
-                            <option value="Backend Dev">Backend Dev</option>
-                            <option value="Frontend Dev">Frontend Dev</option>
-                            <option value="QA Tester">QA Tester</option>
-                            <option value="Pen-tester">Pen-tester</option>
-                          </select>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* DPDP Act & Terms Consent */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                  <label className="flex items-start gap-2.5 cursor-pointer text-slate-700 text-[11px] leading-relaxed">
-                    <input
-                      type="checkbox"
-                      checked={dpdpConsent}
-                      onChange={(e) => setDpdpConsent(e.target.checked)}
-                      className="mt-0.5 rounded border-slate-300 text-[#0066FF] focus:ring-blue-500 w-4 h-4 cursor-pointer shrink-0"
-                    />
-                    <span>
-                      <strong className="text-slate-900">DPDP Act 2023 Consent:</strong> I grant explicit consent for Botmartz to store my technical project submissions, commit telemetry, and contact details strictly for evaluation, fellowship matching, and verifiable certification.
-                    </span>
-                  </label>
-
-                  <label className="flex items-start gap-2.5 cursor-pointer text-slate-700 text-[11px] leading-relaxed">
-                    <input
-                      type="checkbox"
-                      checked={termsConsent}
-                      onChange={(e) => setTermsConsent(e.target.checked)}
-                      className="mt-0.5 rounded border-slate-300 text-[#0066FF] focus:ring-blue-500 w-4 h-4 cursor-pointer shrink-0"
-                    />
-                    <span>
-                      <strong className="text-slate-900">Honor Code &amp; Terms:</strong> I agree to the Zero-Plagiarism Honor Code, 45-Day Milestone Standards, and Community Guidelines.
-                    </span>
-                  </label>
-                </div>
-
-                {enrollError && (
-                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
-                    {enrollError}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={enrolling}
-                  className="w-full py-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  {enrolling ? <Loader2 size={15} className="animate-spin" /> : <span>Confirm Enrollment &amp; Lock Slot</span>}
+                <button onClick={() => setShowEnrollModal(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+                  <X size={18} />
                 </button>
-              </form>
-            )}
+              </div>
 
+              {enrolledSuccess ? (
+                <div className="py-6 text-center space-y-5">
+                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
+                    <CheckCircle2 size={32} />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-slate-900 font-sans">
+                      Successfully Enrolled in {project.title}!
+                    </h4>
+                    <p className="text-xs text-slate-600 max-w-md mx-auto mt-1 font-mono">
+                      Your slot is locked. Follow this 3-step action plan to complete this production system:
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left font-mono text-xs">
+                    <div className="p-3 rounded-2xl bg-blue-50 border border-blue-200">
+                      <div className="font-bold text-[#0066FF] mb-1">1. Read Specs</div>
+                      <p className="text-[11px] text-slate-600">Review HLD/LLD schemas &amp; architecture hints below.</p>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-purple-50 border border-purple-200">
+                      <div className="font-bold text-purple-700 mb-1">2. Build &amp; Deploy</div>
+                      <p className="text-[11px] text-slate-600">Ship within your tier time limit &amp; deploy live.</p>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                      <div className="font-bold text-emerald-700 mb-1">3. Submit &amp; Earn</div>
+                      <p className="text-[11px] text-slate-600">Submit GitHub + live URL in Profile to earn Karma Coins.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 justify-center pt-2 font-mono text-xs">
+                    <Link
+                      href="/profile?tab=projects"
+                      className="px-5 py-2.5 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold transition-all shadow-xs"
+                    >
+                      Open Profile Projects →
+                    </Link>
+                    <button
+                      onClick={() => setShowEnrollModal(false)}
+                      className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-colors cursor-pointer"
+                    >
+                      Close &amp; View Specs
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleEnrollSubmit} className="space-y-4">
+
+                  {/* Team Type Switch */}
+                  <div>
+                    <label className="block text-slate-700 font-bold mb-1.5 uppercase text-[10px]">
+                      Participation Format:
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setTeamType("Solo")}
+                        className={`py-2.5 rounded-xl font-bold border transition-all cursor-pointer ${teamType === "Solo"
+                          ? "bg-slate-900 text-white border-slate-900"
+                          : "bg-slate-50 text-slate-700 border-slate-200"
+                          }`}
+                      >
+                        Solo Shipper
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setTeamType("Squad")}
+                        className={`py-2.5 rounded-xl font-bold border transition-all cursor-pointer ${teamType === "Squad"
+                          ? "bg-slate-900 text-white border-slate-900"
+                          : "bg-slate-50 text-slate-700 border-slate-200"
+                          }`}
+                      >
+                        Cross-Functional Squad
+                      </button>
+                    </div>
+                  </div>
+
+                  {teamType === "Squad" && (
+                    <div>
+                      <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">
+                        Squad / Team Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Apex Geospatial Squad"
+                        value={teamName}
+                        onChange={(e) => setTeamName(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                      />
+                    </div>
+                  )}
+
+                  {/* Leader Details */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">Your Full Name *</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Rahul Sharma"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">Student Email *</label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="student@college.edu"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">WhatsApp Phone # *</label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={whatsapp}
+                        onChange={(e) => setWhatsapp(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-bold mb-1 uppercase text-[10px]">Your Primary Role *</label>
+                      <select
+                        value={role}
+                        onChange={(e) => setRole(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                      >
+                        <option value="Backend Dev">Backend Dev (Python/Node/Rust)</option>
+                        <option value="AI Engineer">AI Engineer (PyTorch/LangGraph)</option>
+                        <option value="Frontend Dev">Frontend Dev (Next.js/React)</option>
+                        <option value="QA Tester">QA Automation Engineer</option>
+                        <option value="Pen-tester">Security Pen-tester</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Squad Members Sub-form */}
+                  {teamType === "Squad" && (
+                    <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-slate-900 uppercase text-[10px]">
+                          Squad Teammates ({squadMembers.length}/3)
+                        </span>
+                        {squadMembers.length < 3 && (
+                          <button
+                            type="button"
+                            onClick={handleAddSquadMember}
+                            className="text-[#0066FF] font-bold text-[11px] hover:underline cursor-pointer"
+                          >
+                            + Add Teammate
+                          </button>
+                        )}
+                      </div>
+
+                      {squadMembers.map((member, idx) => (
+                        <div key={idx} className="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+                          <div className="flex items-center justify-between text-[10px] text-slate-500 font-bold">
+                            <span>Teammate #{idx + 1}</span>
+                            {squadMembers.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveSquadMember(idx)}
+                                className="text-rose-500 hover:text-rose-700"
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-3 gap-2">
+                            <input
+                              type="text"
+                              placeholder="Full Name"
+                              value={member.name}
+                              onChange={(e) => handleSquadMemberChange(idx, "name", e.target.value)}
+                              className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px]"
+                            />
+                            <input
+                              type="text"
+                              placeholder="Email or @handle"
+                              value={member.emailOrHandle}
+                              onChange={(e) => handleSquadMemberChange(idx, "emailOrHandle", e.target.value)}
+                              className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px]"
+                            />
+                            <select
+                              value={member.role}
+                              onChange={(e) => handleSquadMemberChange(idx, "role", e.target.value)}
+                              className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-[11px]"
+                            >
+                              <option value="AI Engineer">AI Engineer</option>
+                              <option value="Backend Dev">Backend Dev</option>
+                              <option value="Frontend Dev">Frontend Dev</option>
+                              <option value="QA Tester">QA Tester</option>
+                              <option value="Pen-tester">Pen-tester</option>
+                            </select>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* DPDP Act & Terms Consent */}
+                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <label className="flex items-start gap-2.5 cursor-pointer text-slate-700 text-[11px] leading-relaxed">
+                      <input
+                        type="checkbox"
+                        checked={dpdpConsent}
+                        onChange={(e) => setDpdpConsent(e.target.checked)}
+                        className="mt-0.5 rounded border-slate-300 text-[#0066FF] focus:ring-blue-500 w-4 h-4 cursor-pointer shrink-0"
+                      />
+                      <span>
+                        <strong className="text-slate-900">DPDP Act 2023 Consent:</strong> I grant explicit consent for Botmartz to store my technical project submissions, commit telemetry, and contact details strictly for evaluation, fellowship matching, and verifiable certification.
+                      </span>
+                    </label>
+
+                    <label className="flex items-start gap-2.5 cursor-pointer text-slate-700 text-[11px] leading-relaxed">
+                      <input
+                        type="checkbox"
+                        checked={termsConsent}
+                        onChange={(e) => setTermsConsent(e.target.checked)}
+                        className="mt-0.5 rounded border-slate-300 text-[#0066FF] focus:ring-blue-500 w-4 h-4 cursor-pointer shrink-0"
+                      />
+                      <span>
+                        <strong className="text-slate-900">Honor Code &amp; Terms:</strong> I agree to the Zero-Plagiarism Honor Code, 45-Day Milestone Standards, and Community Guidelines.
+                      </span>
+                    </label>
+                  </div>
+
+                  {enrollError && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                      {enrollError}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={enrolling}
+                    className="w-full py-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    {enrolling ? <Loader2 size={15} className="animate-spin" /> : <span>Confirm Enrollment &amp; Lock Slot</span>}
+                  </button>
+                </form>
+              )}
+
+            </div>
           </div>
         </div>
-      </div>
-    )}
+      )}
 
       {/* =========================================================================
           TESTIMONIAL SUBMISSION MODAL
@@ -1264,9 +1366,8 @@ export default function ProjectPRDClient({ project }: Props) {
                         type="button"
                         key={num}
                         onClick={() => setReviewRating(num)}
-                        className={`p-2 rounded-lg border cursor-pointer ${
-                          reviewRating >= num ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-slate-50 text-slate-400"
-                        }`}
+                        className={`p-2 rounded-lg border cursor-pointer ${reviewRating >= num ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-slate-50 text-slate-400"
+                          }`}
                       >
                         <Star size={16} className={reviewRating >= num ? "fill-amber-400" : ""} />
                       </button>

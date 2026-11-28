@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import { getTierConfig } from "@/lib/project-tiers";
 import {
   Sparkles,
   Flame,
@@ -299,8 +300,8 @@ export default function ArenaPage() {
                     className="pointer-events-none absolute inset-0 bg-white -translate-y-full group-hover/stat:translate-y-0 transition-transform duration-700 ease-in-out"
                   />
                   <span className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-white group-hover/stat:bg-[#162774] text-[#162774] group-hover/stat:text-white font-extrabold text-[10px] flex items-center justify-center shadow-xs select-none transition-colors duration-500">04</span>
-                  <div className="relative z-10 text-white group-hover/stat:text-slate-950 font-extrabold text-base transition-colors duration-500">4-Week</div>
-                  <div className="relative z-10 text-white/80 group-hover/stat:text-slate-600 text-[11px] font-semibold transition-colors duration-500">Virtual Internship</div>
+                  <div className="relative z-10 text-white group-hover/stat:text-slate-950 font-extrabold text-base transition-colors duration-500">2d–18d</div>
+                  <div className="relative z-10 text-white/80 group-hover/stat:text-slate-600 text-[11px] font-semibold transition-colors duration-500">Timed Sprints</div>
                 </div>
               </div>
             </div>
@@ -407,8 +408,8 @@ export default function ArenaPage() {
                 </span>
                 <span
                   className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-in-out ${domainMenuOpen
-                      ? "bg-[#D9F83B] text-slate-950 rotate-180"
-                      : "bg-[#1D3189]/10 text-[#1D3189] group-hover:bg-[#1D3189] group-hover:text-white group-hover:rotate-180"
+                    ? "bg-[#D9F83B] text-slate-950 rotate-180"
+                    : "bg-[#1D3189]/10 text-[#1D3189] group-hover:bg-[#1D3189] group-hover:text-white group-hover:rotate-180"
                     }`}
                 >
                   <ChevronDown size={14} />
@@ -424,8 +425,8 @@ export default function ArenaPage() {
                       setDomainMenuOpen(false);
                     }}
                     className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-between cursor-pointer ${selectedDomain === "All"
-                        ? "bg-[#070E54] text-white"
-                        : "text-slate-700 hover:bg-[#070E54] hover:text-white"
+                      ? "bg-[#070E54] text-white"
+                      : "text-slate-700 hover:bg-[#070E54] hover:text-white"
                       }`}
                   >
                     <span>All Domains ({allProjectsList.length})</span>
@@ -441,8 +442,8 @@ export default function ArenaPage() {
                         setDomainMenuOpen(false);
                       }}
                       className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-between cursor-pointer ${selectedDomain === d
-                          ? "bg-[#070E54] text-white"
-                          : "text-slate-700 hover:bg-[#070E54] hover:text-white"
+                        ? "bg-[#070E54] text-white"
+                        : "text-slate-700 hover:bg-[#070E54] hover:text-white"
                         }`}
                     >
                       <span className="truncate pr-2">{d}</span>
@@ -463,8 +464,8 @@ export default function ArenaPage() {
                   key={tier}
                   onClick={() => setActiveTier(tier)}
                   className={`px-3.5 py-1.5 text-[11px] sm:text-xs rounded-xl font-bold transition-all duration-200 cursor-pointer border ${activeTier === tier
-                      ? "bg-[#1D3189] text-white border-[#1D3189] shadow-sm"
-                      : "bg-slate-100 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-200/70"
+                    ? "bg-[#1D3189] text-white border-[#1D3189] shadow-sm"
+                    : "bg-slate-100 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-200/70"
                     }`}
                 >
                   {tier === "All" ? `All Systems (${filteredProjects.length})` : tier}
@@ -535,15 +536,16 @@ export default function ArenaPage() {
 
               const techList = Array.isArray(project.techStack) ? project.techStack : [];
               const difficultyLabel = project.difficulty === "Expert Tier" ? "Go To Hell" : (project.difficulty || "Intermediate");
+              const tierCfg = getTierConfig(project.difficulty);
 
               return (
                 <div
                   key={project.id}
                   className={`relative overflow-hidden bg-[#F4F6FB] hover:bg-[#FAFBFD] border rounded-3xl shadow-md hover:shadow-xl transition-all duration-500 flex flex-col justify-between group ${isThisEnrolled
-                      ? "border-emerald-500 ring-2 ring-emerald-500/20"
-                      : isCardLocked
-                        ? "border-slate-200 opacity-90"
-                        : "border-slate-200 hover:border-[#1D3189] hover:-translate-y-1"
+                    ? "border-emerald-500 ring-2 ring-emerald-500/20"
+                    : isCardLocked
+                      ? "border-slate-200 opacity-90"
+                      : "border-slate-200 hover:border-[#1D3189] hover:-translate-y-1"
                     }`}
                 >
                   <div className="relative h-36 sm:h-44 w-full overflow-hidden bg-[#162774] border-b border-slate-200/80">
@@ -571,16 +573,16 @@ export default function ArenaPage() {
                         </span>
                       ) : (
                         <span className={`shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full font-sans text-[10px] font-extrabold uppercase tracking-wider border shadow-xs ${project.difficulty === "Go To Hell" || project.difficulty === "Expert Tier"
-                            ? "bg-slate-950 text-purple-300 border-purple-700"
-                            : project.difficulty === "Insane"
-                              ? "bg-rose-600 text-white border-rose-500"
-                              : project.difficulty === "Hard"
-                                ? "bg-[#162774] text-white border-[#162774]"
-                                : project.difficulty === "Intermediate"
-                                  ? "bg-white text-[#162774] border-white"
-                                  : project.difficulty === "Easy"
-                                    ? "bg-cyan-400 text-slate-950 border-cyan-300"
-                                    : "bg-emerald-400 text-slate-950 border-emerald-300"
+                          ? "bg-slate-950 text-purple-300 border-purple-700"
+                          : project.difficulty === "Insane"
+                            ? "bg-rose-600 text-white border-rose-500"
+                            : project.difficulty === "Hard"
+                              ? "bg-[#162774] text-white border-[#162774]"
+                              : project.difficulty === "Intermediate"
+                                ? "bg-white text-[#162774] border-white"
+                                : project.difficulty === "Easy"
+                                  ? "bg-cyan-400 text-slate-950 border-cyan-300"
+                                  : "bg-emerald-400 text-slate-950 border-emerald-300"
                           }`}>
                           {difficultyLabel}
                         </span>
@@ -600,9 +602,18 @@ export default function ArenaPage() {
                     </div>
 
                     {/* Formatted Overview */}
-                    <p className="text-[13px] text-slate-700 font-sans line-clamp-3 leading-relaxed mb-4 font-medium pl-1">
+                    <p className="text-[13px] text-slate-700 font-sans line-clamp-3 leading-relaxed mb-3 font-medium pl-1">
                       {project.overview}
                     </p>
+
+                    <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-[#162774] text-white">
+                        ⏱ {tierCfg.days} Days Limit
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-[#D9F83B] text-slate-950">
+                        🪙 {tierCfg.baseCoins} Coins
+                      </span>
+                    </div>
 
                     {/* Tech Stack Pills (No Hover Color Fill) */}
                     <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
@@ -792,7 +803,7 @@ export default function ArenaPage() {
                   {/* Paid Track Upgrade Box */}
                   <div className="p-5 rounded-2xl bg-[#070E54] text-white text-left border border-white/15 space-y-3 font-sans text-xs">
                     <div className="text-[#D9F83B] font-bold text-[10px] uppercase tracking-wider">
-                      UPGRADE TO 4-WEEK VIRTUAL AI INTERNSHIP
+                      UNLOCK VERIFIED BUILDER PASS
                     </div>
                     <h4 className="text-sm font-bold font-sans text-white">
                       Get Code Audits, QR Certificate &amp; 15 Referrals
@@ -922,7 +933,7 @@ export default function ArenaPage() {
         isOpen={showGateModal}
         onClose={() => setShowGateModal(false)}
         title="Complete Builder Profile to Enroll"
-        description="To track your 45-day commit progress, assign PRD repositories, and verify your university graduation year for company referrals, a completed profile is mandatory."
+        description="To track your timed project sprints, assign PRD repositories, and verify your graduation year for job referrals, a completed profile is mandatory."
         requiredActionName="Arena Project Enrollment"
       />
 
@@ -931,7 +942,7 @@ export default function ArenaPage() {
         isOpen={showRazorpayModal}
         onClose={() => setShowRazorpayModal(false)}
         amount={299}
-        itemName="Verified Student Fellow Track (1-Month Virtual AI Internship)"
+        itemName="Verified Builder Career Pass"
         description="Unlock formal cryptographic QR certificates, weekly architecture reviews, and automated SLA test gates."
         itemCategory="FELLOWSHIP_PASS"
       />
