@@ -9,6 +9,15 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-grid-bg: var(--grid-bg);
+  --color-brand-primary: #162774;
+  --color-brand-navy: #0F1F5C;
+  --color-brand-body: #334155;
+  --color-brand-muted: #64748B;
+  --color-brand-border: #E2E8F0;
+  --color-brand-bgUltra: #F4F6FB;
+  --color-brand-lightBlue: #EFF6FF;
+  --color-brand-cyan: #00B8F0;
+  --color-brand-lime: #D9F83B;
 }
 
 :root {
