@@ -444,12 +444,12 @@ export default async function FdeFlagshipPage() {
                 <p className="text-xs font-extrabold uppercase tracking-wider text-[#162774]">
                   Global Weekend Golden Hour
                 </p>
-                <p className="text-xs font-bold text-[#062B49] mt-0.5">
+                <p className="text-xs font-bold text-[#162774] mt-0.5">
                   Saturdays & Sundays: 07:30 PM – 10:30 PM IST · 02:00 PM – 05:00 PM London · 09:00 AM – 12:00 PM New York
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-white text-[#062B49] border border-[#D8EEF7]">
+            <span className="text-[11px] font-sans font-semibold px-2.5 py-1 rounded-md bg-white text-[#162774] border border-slate-200">
               Zero Work Disruption
             </span>
           </div>
@@ -464,7 +464,7 @@ export default async function FdeFlagshipPage() {
             </Link>
             <Link
               href="/academy/workshops"
-              className="px-6 py-3.5 rounded-xl text-sm font-bold text-[#0088CC] bg-[#EAF7FD] hover:bg-[#D4EEF9] border border-[#D8EEF7] transition-all inline-flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl text-sm font-bold text-[#162774] bg-[#F4F6FB] hover:bg-[#D4EEF9] border border-slate-200 transition-all inline-flex items-center gap-2"
             >
               <CalendarCheck className="w-4 h-4" />
               Attend Weekly ₹999 Masterclass →
@@ -478,7 +478,7 @@ export default async function FdeFlagshipPage() {
           </div>
 
           {/* Hero Action Image */}
-          <div className="mt-10 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-xl relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
+          <div className="mt-10 rounded-2xl overflow-hidden border border-slate-200 shadow-xl relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
             <Image
               src="/courses/fde-hero.jpg"
               alt="Botmartz Forward Deployed AI Engineer Foundry"
@@ -488,7 +488,7 @@ export default async function FdeFlagshipPage() {
               className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-sans">
               <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
                 March 2027 Founding Cohort · Strictly 20 Seats
               </span>
@@ -504,13 +504,13 @@ export default async function FdeFlagshipPage() {
       </section>
 
       {/* ─── THE 6-LAYER ENTERPRISE KNOWLEDGE PLATFORM ARCHITECTURE ─── */}
-      <section id="architecture" className="py-20 bg-white border-b border-[#D8EEF7]">
+      <section id="architecture" className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
               Enterprise Knowledge Intelligence Architecture
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#062B49] tracking-tight mt-4 mb-4">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mt-4 mb-4">
               The 6 Decoupled Subsystems You Will Build
             </h2>
             <p className="text-base sm:text-lg text-[#475569]">
@@ -519,7 +519,7 @@ export default async function FdeFlagshipPage() {
           </div>
 
           {/* 3D Exploded Architecture Visual Banner */}
-          <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
+          <div className="mb-12 rounded-2xl overflow-hidden border border-slate-200 shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
             <Image
               src="/images/architecture/system-stack-3d.png"
               alt="6-Layer Enterprise Knowledge Platform Architecture"
@@ -528,7 +528,7 @@ export default async function FdeFlagshipPage() {
               className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-sans">
               <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
                 6-Layer Production Topological Blueprint
               </span>
@@ -540,23 +540,23 @@ export default async function FdeFlagshipPage() {
             {architectureLayers.map((layer, idx) => (
               <div
                 key={idx}
-                className="bg-[#F8FCFE] rounded-2xl p-7 border border-[#D8EEF7] hover:border-[#0088CC]/40 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
+                className="bg-[#F4F6FB] rounded-2xl p-7 border border-slate-200 hover:border-[#0088CC]/40 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-mono font-extrabold text-[#0088CC] bg-white px-2.5 py-1 rounded-md border border-[#D8EEF7]">
+                    <span className="text-xs font-sans font-extrabold text-[#162774] bg-white px-2.5 py-1 rounded-md border border-slate-200">
                       {layer.layer}
                     </span>
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="text-[11px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
                       {layer.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-extrabold text-lg text-[#062B49] mb-2 leading-snug">
+                  <h3 className="font-extrabold text-lg text-[#162774] mb-2 leading-snug">
                     {layer.title}
                   </h3>
 
-                  <p className="text-xs font-mono font-bold text-[#0088CC] mb-3">
+                  <p className="text-xs font-sans font-bold text-[#162774] mb-3">
                     {layer.tools}
                   </p>
 
@@ -576,10 +576,10 @@ export default async function FdeFlagshipPage() {
       {/* ─── 5 ENTERPRISE APPLIANCES ─── */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+          <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
             Production Software Deliverables
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#062B49] tracking-tight mt-4 mb-4">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mt-4 mb-4">
             The 5 Production Appliances You Will Ship
           </h2>
           <p className="text-base sm:text-lg text-[#475569]">
@@ -588,7 +588,7 @@ export default async function FdeFlagshipPage() {
         </div>
 
         {/* 3D Multi-Agent Appliances Visual Banner */}
-        <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
+        <div className="mb-12 rounded-2xl overflow-hidden border border-slate-200 shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
           <Image
             src="/images/architecture/agent-dag-3d.png"
             alt="5 Enterprise Multi-Agent Software Appliances"
@@ -597,7 +597,7 @@ export default async function FdeFlagshipPage() {
             className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
+          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-sans">
             <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
               Audited GitHub Portfolio Deliverables
             </span>
@@ -609,13 +609,13 @@ export default async function FdeFlagshipPage() {
       </section>
 
       {/* ─── ARCHETYPE BENCHMARK COMPARISON ─── */}
-      <section className="py-20 bg-white border-y border-[#D8EEF7]">
+      <section className="py-20 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
               Industry Educational Archetypes
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#062B49] tracking-tight mt-4 mb-4">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mt-4 mb-4">
               Why Engineers Choose the Botmartz Foundry
             </h2>
             <p className="text-base sm:text-lg text-[#475569]">
@@ -623,23 +623,23 @@ export default async function FdeFlagshipPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#D8EEF7] shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#F8FCFE] border-b border-[#D8EEF7]">
-                  <th className="py-4 px-6 font-mono font-bold uppercase tracking-wider text-[#64748B]">Evaluation Dimension</th>
+                <tr className="bg-[#F4F6FB] border-b border-slate-200">
+                  <th className="py-4 px-6 font-sans font-bold uppercase tracking-wider text-[#64748B]">Evaluation Dimension</th>
                   <th className="py-4 px-6 font-bold text-[#64748B]">Mass EdTech Bootcamps</th>
                   <th className="py-4 px-6 font-bold text-[#64748B]">University Certifications</th>
-                  <th className="py-4 px-6 font-bold text-[#0088CC] bg-[#EAF7FD]">Botmartz FDE Foundry</th>
+                  <th className="py-4 px-6 font-bold text-[#162774] bg-[#F4F6FB]">Botmartz FDE Foundry</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#D8EEF7]">
                 {archetypes.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#F8FCFE]/60 transition-colors">
-                    <td className="py-4 px-6 font-semibold text-[#062B49]">{row.dimension}</td>
+                  <tr key={idx} className="hover:bg-[#F4F6FB]/60 transition-colors">
+                    <td className="py-4 px-6 font-semibold text-[#162774]">{row.dimension}</td>
                     <td className="py-4 px-6 text-[#64748B]">{row.massEdtech}</td>
                     <td className="py-4 px-6 text-[#64748B]">{row.university}</td>
-                    <td className="py-4 px-6 font-bold text-[#062B49] bg-[#EAF7FD]/40">
+                    <td className="py-4 px-6 font-bold text-[#162774] bg-[#F4F6FB]/40">
                       <div className="flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>{row.botmartz}</span>
@@ -656,10 +656,10 @@ export default async function FdeFlagshipPage() {
       {/* ─── THE SUPER JOBS ECOSYSTEM ─── */}
       <section id="super-jobs" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+          <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
             Industry Compensation Benchmarks
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#062B49] tracking-tight mt-4 mb-4">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mt-4 mb-4">
             Where FDEs Are Hired & Why They Command Super Salaries
           </h2>
           <p className="text-base sm:text-lg text-[#475569]">
@@ -668,7 +668,7 @@ export default async function FdeFlagshipPage() {
         </div>
 
         {/* Live Cohort Engineering Action Photo Banner */}
-        <div className="mb-12 rounded-2xl overflow-hidden border border-[#D8EEF7] shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
+        <div className="mb-12 rounded-2xl overflow-hidden border border-slate-200 shadow-lg relative aspect-[21/9] sm:aspect-[24/9] bg-[#F4F6FB] group">
           <Image
             src="/gallery/gallery-2.jpg"
             alt="Live Systems Architecture Defense and Engineering Lab"
@@ -677,7 +677,7 @@ export default async function FdeFlagshipPage() {
             className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
+          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-sans">
             <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 font-semibold">
               Foundry Live Code Defense &amp; Architectural Alignment
             </span>
@@ -694,20 +694,18 @@ export default async function FdeFlagshipPage() {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-[#0088CC]" />
-                    <span className="font-extrabold text-lg text-[#062B49]">{job.company}</span>
+                    <span className="font-extrabold text-lg text-[#162774]">{job.company}</span>
                   </div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#EAF7FD] text-[#0088CC] border border-[#D8EEF7]">
+                  <span className="text-[11px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#F4F6FB] text-[#162774] border border-slate-200">
                     {job.badge}
                   </span>
                 </div>
 
-                <h3 className="font-bold text-base text-[#062B49] mb-2 leading-snug">
+                <h3 className="font-bold text-base text-[#162774] mb-2 leading-snug">
                   {job.role}
                 </h3>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-mono font-bold text-xs border border-emerald-200 mb-4">
-                  <DollarSign className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-sans font-bold text-xs border border-emerald-200 mb-4">
                   {job.comp}
                 </div>
 
@@ -722,15 +720,15 @@ export default async function FdeFlagshipPage() {
               </div>
 
               <div>
-                <div className="pt-4 border-t border-[#D8EEF7]/70">
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0088CC] mb-2">
+                <div className="pt-4 border-t border-slate-200/70">
+                  <p className="text-[11px] font-sans font-bold uppercase tracking-wider text-[#162774] mb-2">
                     Required Deep-Tech Stack:
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {job.stack.map((s, i) => (
                       <span
                         key={i}
-                        className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#F8FCFE] text-[#062B49] border border-[#D8EEF7]"
+                        className="text-[10px] font-sans font-semibold px-2 py-0.5 rounded bg-[#F4F6FB] text-[#162774] border border-slate-200"
                       >
                         {s}
                       </span>
@@ -744,14 +742,14 @@ export default async function FdeFlagshipPage() {
       </section>
 
       {/* ─── PREREQUISITES & 3-STAGE SCREENING FUNNEL ─── */}
-      <section className="py-20 bg-white border-y border-[#D8EEF7]">
+      <section className="py-20 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
                 Technical Bar
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#062B49] tracking-tight mt-4 mb-4">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#162774] tracking-tight mt-4 mb-4">
                 Prerequisites & The 3-Stage Admissions Funnel
               </h2>
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-6">
@@ -759,12 +757,12 @@ export default async function FdeFlagshipPage() {
               </p>
 
               <div className="space-y-4">
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F8FCFE] border border-[#D8EEF7]">
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F4F6FB] border border-slate-200">
                   <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200">
                     <CheckCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#062B49] uppercase tracking-wider">
+                    <h4 className="text-xs font-bold text-[#162774] uppercase tracking-wider">
                       Core Python 3.10+ Proficiency
                     </h4>
                     <p className="text-xs text-[#475569] mt-0.5">
@@ -773,12 +771,12 @@ export default async function FdeFlagshipPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F8FCFE] border border-[#D8EEF7]">
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F4F6FB] border border-slate-200">
                   <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200">
                     <CheckCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#062B49] uppercase tracking-wider">
+                    <h4 className="text-xs font-bold text-[#162774] uppercase tracking-wider">
                       Basic Systems & Database Literacy
                     </h4>
                     <p className="text-xs text-[#475569] mt-0.5">
@@ -787,12 +785,12 @@ export default async function FdeFlagshipPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F8FCFE] border border-[#D8EEF7]">
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F4F6FB] border border-slate-200">
                   <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200">
                     <CheckCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#062B49] uppercase tracking-wider">
+                    <h4 className="text-xs font-bold text-[#162774] uppercase tracking-wider">
                       Terminal, Git & Docker Basics
                     </h4>
                     <p className="text-xs text-[#475569] mt-0.5">
@@ -803,19 +801,19 @@ export default async function FdeFlagshipPage() {
               </div>
             </div>
 
-            <div className="bg-[#F8FCFE] rounded-3xl p-8 border border-[#D8EEF7] shadow-sm">
-              <h3 className="font-extrabold text-xl text-[#062B49] mb-6 flex items-center gap-2">
-                <ShieldCheck className="w-6 h-6 text-[#0088CC]" />
+            <div className="bg-[#F4F6FB] rounded-3xl p-8 border border-slate-200 shadow-sm">
+              <h3 className="font-extrabold text-xl text-[#162774] mb-6 flex items-center gap-2">
+                <ShieldCheck className="w-6 h-6 text-[#162774]" />
                 The 3-Stage Screening Process
               </h3>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#D8EEF7] font-mono font-bold text-sm text-[#0088CC] flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 font-sans font-bold text-sm text-[#162774] flex items-center justify-center shrink-0 shadow-xs">
                     01
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#062B49]">
+                    <h4 className="font-bold text-sm text-[#162774]">
                       Stage 1: Technical Diagnostic (20 Mins)
                     </h4>
                     <p className="text-xs text-[#475569] mt-1">
@@ -825,11 +823,11 @@ export default async function FdeFlagshipPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#D8EEF7] font-mono font-bold text-sm text-[#0088CC] flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 font-sans font-bold text-sm text-[#162774] flex items-center justify-center shrink-0 shadow-xs">
                     02
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#062B49]">
+                    <h4 className="font-bold text-sm text-[#162774]">
                       Stage 2: 1:1 Alignment Review with Soham Sharma (20 Mins)
                     </h4>
                     <p className="text-xs text-[#475569] mt-1">
@@ -839,11 +837,11 @@ export default async function FdeFlagshipPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#D8EEF7] font-mono font-bold text-sm text-[#0088CC] flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 font-sans font-bold text-sm text-[#162774] flex items-center justify-center shrink-0 shadow-xs">
                     03
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#062B49]">
+                    <h4 className="font-bold text-sm text-[#162774]">
                       Stage 3: Formal Seat Offer & 0% EMI Onboarding
                     </h4>
                     <p className="text-xs text-[#475569] mt-1">
@@ -853,12 +851,12 @@ export default async function FdeFlagshipPage() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#D8EEF7] flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#64748B]">
+                  <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-[#64748B]">
                     Strict Cap
                   </span>
-                  <p className="text-sm font-extrabold text-[#062B49]">20 Engineers / Batch</p>
+                  <p className="text-sm font-extrabold text-[#162774]">20 Engineers / Batch</p>
                 </div>
                 <Link
                   href="#apply"

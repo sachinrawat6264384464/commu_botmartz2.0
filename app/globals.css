@@ -59,6 +59,22 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
+.btn-royal-primary {
+  background-color: #162774;
+  color: #ffffff;
+}
+.btn-royal-primary:hover {
+  background-color: #1D3189;
+}
+
+.btn-royal-navy {
+  background-color: #D9F83B;
+  color: #162774;
+}
+.btn-royal-navy:hover {
+  background-color: #cff227;
+}
+
 /* Hardware Acceleration & Rendering Performance Optimizations */
 header, nav, .gpu-layer {
   transform: translateZ(0);

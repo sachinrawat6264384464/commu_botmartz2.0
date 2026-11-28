@@ -47,7 +47,7 @@ export default async function TestimonialsSection() {
       <div className="absolute inset-0 tech-dot-grid opacity-40 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-primary">
+          <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-brand-primary">
             Student Proof &amp; Engineering Outcomes
           </span>
           <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy tracking-tight">
@@ -69,7 +69,7 @@ export default async function TestimonialsSection() {
                   <div className="flex text-amber-400 gap-1 text-sm">
                     {'★'.repeat(t.rating || 5)}
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white border border-brand-border text-brand-primary">
+                  <span className="text-[10px] font-sans font-bold px-2 py-0.5 rounded-full bg-white border border-brand-border text-brand-primary">
                     {t.tag}
                   </span>
                 </div>

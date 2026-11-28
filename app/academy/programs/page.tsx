@@ -1,7 +1,6 @@
 import React from 'react'
 import { getCourses } from '@/data/academy-courses'
 import CourseCard from '@/components/academy/CourseCard'
-import { Sparkles, ArrowRight, ShieldCheck, Award } from 'lucide-react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -21,37 +20,37 @@ export default async function ProgramsPage() {
   const courses = await getCourses()
 
   return (
-    <div className="bg-[#F8FCFE] min-h-screen text-[#062B49] pt-28 pb-20">
+    <div className="bg-white min-h-screen text-slate-900 pt-24 pb-20 font-sans">
       {/* Header Banner */}
-      <section className="bg-white border-b border-[#D8EEF7] py-14 sm:py-20 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1.5 rounded-full border border-[#D8EEF7] inline-block mb-4">
+      <section className="bg-gradient-to-b from-white to-[#F4F6FB] border-b border-slate-200 py-14 sm:py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#162774] bg-[#D9F83B] px-4 py-1.5 rounded-full inline-block mb-4">
             Elite Flagship Curriculum
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#062B49] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight">
             Programs Built for Real Production.
           </h1>
-          <p className="text-base sm:text-lg text-[#475569] mt-4 leading-relaxed max-w-2xl mx-auto">
-            Move beyond superficial tutorials. We focus 100% of our architectural mentorship into one single high-impact program: the Forward Deployed AI Engineer (FDE) Masterclass and bespoke Corporate Training.
+          <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed max-w-2xl mx-auto">
+            Move beyond superficial tutorials. We focus 100% of our architectural mentorship into high-impact programs: the Forward Deployed AI Engineer (FDE) Masterclass and bespoke Corporate Training.
           </p>
         </div>
       </section>
 
       {/* Catalog Grid */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {/* Active Flagship Cohort */}
           <div>
-            <div className="flex items-center gap-3 mb-8 pb-3 border-b border-[#D8EEF7] max-w-3xl mx-auto">
-              <Sparkles className="text-[#0088CC]" size={24} />
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#062B49]">
-                  Active Flagship Cohort (Batch 1 · Strictly 20 Seats)
-                </h2>
-                <p className="text-xs sm:text-sm text-[#64748B]">
-                  Intensive, mentor-led engineering track with test-driven deliverables, live mock architectural defenses, and guaranteed production deployments.
-                </p>
-              </div>
+            <div className="mb-8 pb-4 border-b border-slate-200 max-w-3xl mx-auto">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#162774] block mb-1">
+                Live Cohorts &amp; Programs
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#162774]">
+                Active Flagship Cohort (Batch 1 &middot; Strictly 20 Seats)
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Intensive, mentor-led engineering track with test-driven deliverables, live mock architectural defenses, and production deployments.
+              </p>
             </div>
 
             <div className="max-w-3xl mx-auto space-y-6">
@@ -62,19 +61,21 @@ export default async function ProgramsPage() {
           </div>
 
           {/* Corporate Upskilling Track */}
-          <div className="max-w-3xl mx-auto bg-white rounded-3xl p-8 royal-border shadow-lg space-y-6">
-            <div className="flex items-center gap-3">
-              <Award className="text-[#0088CC]" size={24} />
-              <h3 className="text-2xl font-extrabold text-[#062B49]">Looking to Train Your Engineering Division?</h3>
-            </div>
-            <p className="text-sm text-[#475569] leading-relaxed">
-              We conduct private 2-to-4 week enterprise corporate bootcamps for engineering teams (LangGraph, Hybrid RAG, vLLM private VPC serving) and executive C-suite teams (AI Strategy, Governance, Unit Economics).
+          <div className="max-w-3xl mx-auto bg-[#162774] text-white rounded-3xl p-8 shadow-lg space-y-5">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#D9F83B] text-[#162774] text-xs font-extrabold uppercase tracking-wider">
+              Enterprise &amp; GCC Training
+            </span>
+            <h3 className="text-2xl font-extrabold text-white">
+              Looking to Train Your Engineering Division?
+            </h3>
+            <p className="text-sm text-blue-100/90 leading-relaxed">
+              We conduct private 2-to-4 week enterprise corporate bootcamps for engineering teams (LangGraph, Hybrid RAG, vLLM private VPC serving) and executive teams (AI Strategy, Governance, Unit Economics).
             </p>
             <Link
               href="/academy/corporate-training"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-royal-primary text-white font-bold text-sm shadow hover:shadow-md transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-extrabold text-sm shadow transition-all"
             >
-              Explore Enterprise Corporate Training <ArrowRight className="w-4 h-4" />
+              Explore Enterprise Corporate Training &rarr;
             </Link>
           </div>
         </div>
@@ -82,4 +83,3 @@ export default async function ProgramsPage() {
     </div>
   )
 }
-

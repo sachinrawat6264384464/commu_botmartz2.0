@@ -24,20 +24,20 @@ export default function PathwayCardsMotion() {
 
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-md bg-[#0F172A] text-white uppercase tracking-wider">
+            <span className="text-[10px] font-sans font-bold px-2.5 py-1 rounded-md bg-[#162774] text-white uppercase tracking-wider">
               Solitary Flagship
             </span>
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+            <div className="flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Strictly 20 Seats</span>
             </div>
           </div>
 
           <div>
-            <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
+            <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#162774] transition-colors">
               Forward Deployed AI Engineer (FDE) Foundry
             </h3>
-            <p className="text-xs text-[#0284C7] font-mono font-bold mt-1">
+            <p className="text-xs text-[#162774] font-sans font-bold mt-1">
               March 2027 Founding Online Cohort
             </p>
           </div>
@@ -55,7 +55,7 @@ export default function PathwayCardsMotion() {
               <span className="text-[#64748B]">Early Bird Tuition:</span>
               <div className="flex items-baseline gap-1.5">
                 <span className="text-[11px] line-through text-slate-400">₹65,000</span>
-                <span className="font-bold text-[#0284C7]">₹60,000 / $1,000 USD</span>
+                <span className="font-bold text-[#162774]">₹60,000 / $1,000 USD</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
@@ -70,7 +70,7 @@ export default function PathwayCardsMotion() {
         <div className="pt-6">
           <Link
             href="/academy/fde"
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold py-3.5 rounded-xl transition-all shadow-md group-hover:shadow-lg"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#162774] hover:bg-[#1D3189] text-white text-xs font-bold py-3.5 rounded-xl transition-all shadow-md group-hover:shadow-lg"
           >
             <span>Explore FDE Foundry &amp; Apply</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -91,19 +91,19 @@ export default function PathwayCardsMotion() {
       >
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-md bg-sky-50 text-[#0284C7] border border-sky-200 uppercase tracking-wider">
+            <span className="text-[10px] font-sans font-bold px-2.5 py-1 rounded-md bg-sky-50 text-[#162774] border border-sky-200 uppercase tracking-wider">
               Weekly Test Drive
             </span>
-            <span className="text-xs font-mono font-bold text-[#0284C7]">
+            <span className="text-xs font-sans font-bold text-[#162774]">
               Every Weekend
             </span>
           </div>
 
           <div>
-            <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
+            <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#162774] transition-colors">
               Weekly Live Weekend Masterclasses
             </h3>
-            <p className="text-xs text-[#0284C7] font-mono font-bold mt-1">
+            <p className="text-xs text-[#162774] font-sans font-bold mt-1">
               ₹999 INR / $19 USD (100% Tuition Credit)
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function PathwayCardsMotion() {
             className="w-full inline-flex items-center justify-center gap-2 bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-[#CBD5E1] text-xs font-bold py-3.5 rounded-xl transition-all shadow-xs group-hover:border-[#0284C7]"
           >
             <span>Register for ₹999 Session</span>
-            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform text-[#0284C7]" />
+            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform text-[#162774]" />
           </Link>
         </div>
       </motion.div>
@@ -154,10 +154,10 @@ export default function PathwayCardsMotion() {
       >
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-md bg-purple-50 text-purple-900 border border-purple-200 uppercase tracking-wider">
+            <span className="text-[10px] font-sans font-bold px-2.5 py-1 rounded-md bg-purple-50 text-purple-900 border border-purple-200 uppercase tracking-wider">
               Enterprise GCCs
             </span>
-            <span className="text-xs font-mono font-bold text-purple-800">
+            <span className="text-xs font-sans font-bold text-purple-800">
               Bespoke Cohorts
             </span>
           </div>
@@ -166,7 +166,7 @@ export default function PathwayCardsMotion() {
             <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-purple-700 transition-colors">
               Corporate Training &amp; Hire-Train-Deploy
             </h3>
-            <p className="text-xs text-purple-900 font-mono font-bold mt-1">
+            <p className="text-xs text-purple-900 font-sans font-bold mt-1">
               In-House Teams &amp; Scaleup Pods
             </p>
           </div>

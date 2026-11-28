@@ -57,16 +57,16 @@ export default function AdmissionsFunnelMotion() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div
-                    className={`w-10 h-10 rounded-xl font-mono font-bold text-sm flex items-center justify-center ${
+                    className={`w-10 h-10 rounded-xl font-sans font-bold text-sm flex items-center justify-center ${
                       stg.active
-                        ? 'bg-[#0284C7] text-white shadow-sm'
-                        : 'bg-[#0F172A] text-white'
+                        ? 'bg-[#162774] text-white shadow-sm'
+                        : 'bg-[#162774] text-white'
                     }`}
                   >
                     {stg.step}
                   </div>
                   <span
-                    className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
+                    className={`text-[10px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
                       stg.active
                         ? 'bg-sky-50 text-sky-800 border border-sky-200'
                         : 'bg-slate-200/70 text-slate-700'
@@ -80,7 +80,7 @@ export default function AdmissionsFunnelMotion() {
                   <h3 className="font-bold text-base text-[#0F172A]">
                     {stg.title}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-[#0284C7] font-medium">
+                  <div className="flex items-center gap-1.5 text-xs text-[#162774] font-medium">
                     <Icon size={14} />
                     <span>Evaluation Checkpoint</span>
                   </div>
@@ -91,7 +91,7 @@ export default function AdmissionsFunnelMotion() {
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-200/80 flex items-center gap-1.5 text-[11px] font-mono font-semibold text-emerald-800">
+              <div className="pt-3 border-t border-slate-200/80 flex items-center gap-1.5 text-[11px] font-sans font-semibold text-emerald-800">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{stg.tag}</span>
               </div>

@@ -58,7 +58,7 @@ export default function ValueComparison({ courseId }: ValueComparisonProps) {
     <div className="my-10 p-6 sm:p-8 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E2E8F0]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-900 mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-sans font-bold uppercase tracking-wider text-amber-900 mb-2">
             <Trophy size={13} className="text-amber-600" />
             <span>Unmatched Engineering ROI</span>
           </div>
@@ -79,10 +79,10 @@ export default function ValueComparison({ courseId }: ValueComparisonProps) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[#64748B] font-mono text-[11px] uppercase tracking-wider">
+            <tr className="border-b border-[#E2E8F0] text-[#64748B] font-sans text-[11px] uppercase tracking-wider">
               <th className="py-3 px-3 sm:px-4 font-bold">Comparison Vector</th>
               <th className="py-3 px-3 sm:px-4 font-bold text-slate-500">Large-Format Courses / Academic Certs</th>
-              <th className="py-3 px-3 sm:px-4 font-bold text-[#0284C7] bg-[#F0F9FF] rounded-t-xl">
+              <th className="py-3 px-3 sm:px-4 font-bold text-[#162774] bg-[#F0F9FF] rounded-t-xl">
                 Botmartz FDE Foundry
               </th>
             </tr>
@@ -100,7 +100,7 @@ export default function ValueComparison({ courseId }: ValueComparisonProps) {
                   </div>
                 </td>
                 <td className="py-3.5 px-3 sm:px-4 font-bold text-[#0F172A] bg-[#F0F9FF]/60">
-                  <div className="flex items-start gap-1.5 text-[#0284C7]">
+                  <div className="flex items-start gap-1.5 text-[#162774]">
                     <Check size={16} className="text-emerald-600 mt-0.5 shrink-0 stroke-[2.5]" />
                     <span className="text-[#0F172A]">{row.botmartz}</span>
                   </div>
@@ -113,14 +113,14 @@ export default function ValueComparison({ courseId }: ValueComparisonProps) {
 
       <div className="mt-6 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0]">
         <div className="flex items-center gap-3 text-xs text-[#0F172A]">
-          <ShieldAlert size={18} className="text-[#0284C7] shrink-0" />
+          <ShieldAlert size={18} className="text-[#162774] shrink-0" />
           <span className="leading-relaxed">
             <strong>Founder Mentorship Commitment:</strong> Each cohort is strictly capped at 20 seats with transparent pre-commencement cancellation terms. Founder Soham Sharma provides dedicated 1:1 mentorship and code defense until all 5 enterprise software appliances meet production acceptance criteria.
           </span>
         </div>
         <Link
           href="#enroll"
-          className="bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold px-6 py-2.5 rounded-xl whitespace-nowrap shadow-xs transition-all self-stretch sm:self-auto text-center"
+          className="bg-[#162774] hover:bg-[#1D3189] text-white text-xs font-bold px-6 py-2.5 rounded-xl whitespace-nowrap shadow-xs transition-all self-stretch sm:self-auto text-center"
         >
           Claim 1 of 20 Seats &rarr;
         </Link>

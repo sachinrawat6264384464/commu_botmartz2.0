@@ -104,10 +104,10 @@ export function SupportTriageSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-700">
+          <span className="font-sans text-xs font-bold uppercase tracking-wider text-slate-700">
             Interactive State-Machine Simulator
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
             LangGraph + PostgreSQL WAL
           </span>
         </div>
@@ -116,7 +116,7 @@ export function SupportTriageSimulator() {
         <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
           <button
             onClick={() => runScenario('refund')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               scenario === 'refund'
                 ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -126,7 +126,7 @@ export function SupportTriageSimulator() {
           </button>
           <button
             onClick={() => runScenario('tier1')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               scenario === 'tier1'
                 ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -136,7 +136,7 @@ export function SupportTriageSimulator() {
           </button>
           <button
             onClick={() => runScenario('crash')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               scenario === 'crash'
                 ? 'bg-amber-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -159,11 +159,11 @@ export function SupportTriageSimulator() {
               : 'bg-white border-slate-200 text-slate-500'
           }`}
         >
-          <div className="text-[10px] font-mono uppercase text-slate-400 flex items-center justify-between">
+          <div className="text-[10px] font-sans uppercase text-slate-400 flex items-center justify-between">
             <span>Node 01</span>
             {activeStep > 1 && <CheckCircle2 size={12} className="text-emerald-400" />}
           </div>
-          <div className="font-mono font-bold text-xs mt-1">Ticket Ingest</div>
+          <div className="font-sans font-bold text-xs mt-1">Ticket Ingest</div>
           <div className="text-[10px] text-slate-400 mt-1">Pydantic validation</div>
         </div>
 
@@ -177,11 +177,11 @@ export function SupportTriageSimulator() {
               : 'bg-white border-slate-200 text-slate-500'
           }`}
         >
-          <div className="text-[10px] font-mono uppercase text-slate-400 flex items-center justify-between">
+          <div className="text-[10px] font-sans uppercase text-slate-400 flex items-center justify-between">
             <span>Node 02</span>
             {activeStep > 2 && <CheckCircle2 size={12} className="text-emerald-400" />}
           </div>
-          <div className="font-mono font-bold text-xs mt-1">Deterministic Router</div>
+          <div className="font-sans font-bold text-xs mt-1">Deterministic Router</div>
           <div className="text-[10px] text-slate-400 mt-1">Intent + Policy Gate</div>
         </div>
 
@@ -195,11 +195,11 @@ export function SupportTriageSimulator() {
               : 'bg-white border-slate-200 text-slate-500'
           }`}
         >
-          <div className="text-[10px] font-mono uppercase text-slate-400 flex items-center justify-between">
+          <div className="text-[10px] font-sans uppercase text-slate-400 flex items-center justify-between">
             <span>Node 03 (Checkpoint)</span>
             {activeStep > 3 && <CheckCircle2 size={12} className="text-emerald-400" />}
           </div>
-          <div className="font-mono font-bold text-xs mt-1">
+          <div className="font-sans font-bold text-xs mt-1">
             {scenario === 'refund' ? 'HITL Supervisor Gate' : scenario === 'crash' ? 'WAL Crash Recovery' : 'Fast-Track Pass'}
           </div>
           <div className="text-[10px] text-slate-400 mt-1">PostgresSaver State</div>
@@ -213,11 +213,11 @@ export function SupportTriageSimulator() {
               : 'bg-white border-slate-200 text-slate-500'
           }`}
         >
-          <div className="text-[10px] font-mono uppercase text-slate-400 flex items-center justify-between">
+          <div className="text-[10px] font-sans uppercase text-slate-400 flex items-center justify-between">
             <span>Node 04 (End)</span>
             {activeStep === 4 && <CheckCircle2 size={12} className="text-emerald-400" />}
           </div>
-          <div className="font-mono font-bold text-xs mt-1">Resolved &amp; Logged</div>
+          <div className="font-sans font-bold text-xs mt-1">Resolved &amp; Logged</div>
           <div className="text-[10px] text-slate-400 mt-1">Zero Hallucination</div>
         </div>
       </div>
@@ -232,7 +232,7 @@ export function SupportTriageSimulator() {
           <div className="flex items-center gap-2.5">
             <AlertTriangle size={18} className="text-amber-400 shrink-0" />
             <div>
-              <div className="text-xs font-bold text-amber-200 font-mono">
+              <div className="text-xs font-bold text-amber-200 font-sans">
                 CRITICAL INVARIANT PAUSE: Refund $4,850.00 requires Human Supervisor
               </div>
               <div className="text-[11px] text-amber-300/80">
@@ -242,7 +242,7 @@ export function SupportTriageSimulator() {
           </div>
           <button
             onClick={approveRefund}
-            className="px-3.5 py-1.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs transition-all flex items-center justify-center gap-1.5 shrink-0 shadow-md"
+            className="px-3.5 py-1.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-sans font-bold text-xs transition-all flex items-center justify-center gap-1.5 shrink-0 shadow-md"
           >
             <ShieldCheck size={14} />
             <span>[Supervisor Approve Refund]</span>
@@ -251,7 +251,7 @@ export function SupportTriageSimulator() {
       )}
 
       {/* Terminal Telemetry Output */}
-      <div className="rounded-lg bg-white p-3 font-mono text-[11px] leading-relaxed border border-slate-200 text-slate-700 max-h-36 overflow-y-auto">
+      <div className="rounded-lg bg-white p-3 font-sans text-[11px] leading-relaxed border border-slate-200 text-slate-700 max-h-36 overflow-y-auto">
         <div className="flex items-center justify-between text-[10px] text-slate-400 pb-1.5 mb-1.5 border-b border-slate-800">
           <span className="flex items-center gap-1.5">
             <Terminal size={11} className="text-sky-400" />
@@ -331,10 +331,10 @@ export function HealthcareClaimsSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-700">
+          <span className="font-sans text-xs font-bold uppercase tracking-wider text-slate-700">
             Interactive GraphRAG Policy Auditor
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             IBM Docling + Neo4j Cypher
           </span>
         </div>
@@ -343,7 +343,7 @@ export function HealthcareClaimsSimulator() {
         <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
           <button
             onClick={() => runAudit('approved')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               selectedCase === 'approved'
                 ? 'bg-emerald-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -353,7 +353,7 @@ export function HealthcareClaimsSimulator() {
           </button>
           <button
             onClick={() => runAudit('denied')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               selectedCase === 'denied'
                 ? 'bg-rose-500 text-white font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -363,7 +363,7 @@ export function HealthcareClaimsSimulator() {
           </button>
           <button
             onClick={() => runAudit('abstain')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               selectedCase === 'abstain'
                 ? 'bg-amber-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -378,7 +378,7 @@ export function HealthcareClaimsSimulator() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Input Bill & Docling AST Bounding Box */}
         <div className="rounded-lg bg-white p-4 border border-slate-200 space-y-3">
-          <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-2 border-b border-slate-800">
+          <div className="flex items-center justify-between text-xs font-sans text-slate-400 pb-2 border-b border-slate-800">
             <span className="flex items-center gap-1.5">
               <Layers size={13} className="text-sky-400" />
               <span>DOCLING AST LAYOUT EXTRACTOR</span>
@@ -386,7 +386,7 @@ export function HealthcareClaimsSimulator() {
             <span className="text-[10px] text-emerald-400">99.8% Table Fidelity</span>
           </div>
 
-          <div className="space-y-2 text-xs font-mono">
+          <div className="space-y-2 text-xs font-sans">
             <div className="p-2.5 rounded bg-[#F4F6FB] border border-slate-200 flex justify-between items-center">
               <span className="text-slate-400">Claim Item:</span>
               <span className="text-white font-bold">{current.bill}</span>
@@ -402,7 +402,7 @@ export function HealthcareClaimsSimulator() {
           </div>
 
           {/* Cypher Query Generated */}
-          <div className="p-2.5 rounded bg-[#F4F6FB] border border-slate-200 text-[11px] font-mono">
+          <div className="p-2.5 rounded bg-[#F4F6FB] border border-slate-200 text-[11px] font-sans">
             <span className="text-[10px] text-slate-400 uppercase block mb-1">Generated Neo4j 3-Hop Cypher:</span>
             <code className="text-sky-300 break-all">{current.cypher}</code>
           </div>
@@ -411,7 +411,7 @@ export function HealthcareClaimsSimulator() {
         {/* Right: Adjudication Verdict & Grounding */}
         <div className="rounded-lg bg-white p-4 border border-slate-200 space-y-3 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-2 border-b border-slate-800">
+            <div className="flex items-center justify-between text-xs font-sans text-slate-400 pb-2 border-b border-slate-800">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck size={13} className="text-emerald-400" />
                 <span>GROUNDED ADJUDICATION ENGINE</span>
@@ -419,19 +419,19 @@ export function HealthcareClaimsSimulator() {
               <span className="text-[10px] text-sky-400">Confidence: {current.confidence}</span>
             </div>
 
-            <div className={`mt-3 p-3 rounded-lg border font-mono font-bold text-xs ${current.verdictColor}`}>
+            <div className={`mt-3 p-3 rounded-lg border font-sans font-bold text-xs ${current.verdictColor}`}>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-current" />
                 <span>{current.verdict}</span>
               </div>
             </div>
 
-            <p className="mt-3 text-xs text-slate-700 leading-relaxed font-mono bg-[#F4F6FB] p-3 rounded border border-slate-200 text-slate-700">
+            <p className="mt-3 text-xs text-slate-700 leading-relaxed font-sans bg-[#F4F6FB] p-3 rounded border border-slate-200 text-slate-700">
               {current.reason}
             </p>
           </div>
 
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] font-sans text-slate-400">
             <span>Audit Trail: cryptographically sealed</span>
             <span className="text-emerald-400 flex items-center gap-1">
               <CheckCircle2 size={12} />
@@ -503,10 +503,10 @@ export function DualStreamSearchSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-700">
+          <span className="font-sans text-xs font-bold uppercase tracking-wider text-slate-700">
             Hybrid Neural Search Stream Visualizer
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
             BM25 + pgvector + RRF + ColBERT
           </span>
         </div>
@@ -515,7 +515,7 @@ export function DualStreamSearchSimulator() {
         <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
           <button
             onClick={() => setQuery('soc2')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               query === 'soc2'
                 ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -525,7 +525,7 @@ export function DualStreamSearchSimulator() {
           </button>
           <button
             onClick={() => setQuery('ebitda')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               query === 'ebitda'
                 ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -535,7 +535,7 @@ export function DualStreamSearchSimulator() {
           </button>
           <button
             onClick={() => setQuery('latency')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               query === 'latency'
                 ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -547,7 +547,7 @@ export function DualStreamSearchSimulator() {
       </div>
 
       {/* Query Bar */}
-      <div className="p-3 rounded-lg bg-white border border-slate-200 flex items-center gap-2.5 font-mono text-xs">
+      <div className="p-3 rounded-lg bg-white border border-slate-200 flex items-center gap-2.5 font-sans text-xs">
         <Search size={15} className="text-sky-400 shrink-0" />
         <span className="text-slate-400">Prompt:</span>
         <span className="text-white font-bold">&quot;{curr.text}&quot;</span>
@@ -557,12 +557,12 @@ export function DualStreamSearchSimulator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {/* Stream A: Sparse BM25 */}
         <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-1.5 border-b border-slate-800">
+          <div className="flex items-center justify-between text-xs font-sans text-slate-400 pb-1.5 border-b border-slate-800">
             <span className="text-amber-300 font-bold">STREAM A: Sparse BM25 Engine</span>
             <span className="text-[10px] text-slate-500">Exact Token Inverted Index</span>
           </div>
           {curr.bm25.map((b, i) => (
-            <div key={i} className="p-2 rounded bg-[#F4F6FB] border border-slate-200 text-xs font-mono space-y-1">
+            <div key={i} className="p-2 rounded bg-[#F4F6FB] border border-slate-200 text-xs font-sans space-y-1">
               <div className="flex justify-between text-white font-bold">
                 <span className="truncate">{b.doc}</span>
                 <span className="text-amber-400 shrink-0">BM25: {b.score}</span>
@@ -574,12 +574,12 @@ export function DualStreamSearchSimulator() {
 
         {/* Stream B: Dense Vector pgvector */}
         <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-1.5 border-b border-slate-800">
+          <div className="flex items-center justify-between text-xs font-sans text-slate-400 pb-1.5 border-b border-slate-800">
             <span className="text-sky-300 font-bold">STREAM B: Dense Embeddings (pgvector)</span>
             <span className="text-[10px] text-slate-500">Cosine Distance 1536-dim</span>
           </div>
           {curr.vector.map((v, i) => (
-            <div key={i} className="p-2 rounded bg-[#F4F6FB] border border-slate-200 text-xs font-mono space-y-1">
+            <div key={i} className="p-2 rounded bg-[#F4F6FB] border border-slate-200 text-xs font-sans space-y-1">
               <div className="flex justify-between text-white font-bold">
                 <span className="truncate">{v.doc}</span>
                 <span className="text-sky-400 shrink-0">Cosine: {v.cosine}</span>
@@ -591,7 +591,7 @@ export function DualStreamSearchSimulator() {
       </div>
 
       {/* Reciprocal Rank Fusion & ColBERT result bar */}
-      <div className="p-3.5 rounded-lg bg-white border border-[#162774]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+      <div className="p-3.5 rounded-lg bg-white border border-[#162774]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
         <div>
           <span className="text-[10px] text-slate-400 uppercase tracking-wider block">
             Ranked #1 Candidate (ColBERTv2 Late Interaction Validated):
@@ -629,17 +629,17 @@ export function FinTechLedgerSimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-700">
+          <span className="font-sans text-xs font-bold uppercase tracking-wider text-slate-700">
             Double-Entry Ledger Reconciliation Cockpit
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             Immutable SHA-256 Ledger
           </span>
         </div>
 
         <button
           onClick={toggleAnomaly}
-          className={`px-3 py-1 text-xs font-mono rounded font-bold transition-all flex items-center gap-1.5 ${
+          className={`px-3 py-1 text-xs font-sans rounded font-bold transition-all flex items-center gap-1.5 ${
             hasAnomaly
               ? 'bg-rose-500 text-white shadow-md'
               : 'bg-slate-800 text-slate-700 hover:text-white hover:bg-slate-700'
@@ -660,10 +660,10 @@ export function FinTechLedgerSimulator() {
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] font-mono uppercase text-slate-400">
+            <div className="text-[10px] font-sans uppercase text-slate-400">
               LEDGER INVARIANT EQUATION: &sum;(Debits) - &sum;(Credits) == $0.00
             </div>
-            <div className="text-base sm:text-lg font-mono font-bold mt-1">
+            <div className="text-base sm:text-lg font-sans font-bold mt-1">
               {hasAnomaly ? (
                 <span className="text-rose-400 flex items-center gap-2">
                   <AlertTriangle size={18} />
@@ -678,14 +678,14 @@ export function FinTechLedgerSimulator() {
             </div>
           </div>
 
-          <div className="text-right font-mono text-xs text-slate-400 shrink-0">
+          <div className="text-right font-sans text-xs text-slate-400 shrink-0">
             <div>Batch: 50,000 tx/sec</div>
             <div className="text-slate-700">Latency: 8.2ms p99</div>
           </div>
         </div>
 
         {hasAnomaly && (
-          <div className="mt-3 pt-3 border-t border-rose-500/30 text-xs font-mono text-rose-300 space-y-1">
+          <div className="mt-3 pt-3 border-t border-rose-500/30 text-xs font-sans text-rose-300 space-y-1">
             <div>&bull; Transaction #48,192 hash mismatch against upstream Stripe webhook idempotency payload.</div>
             <div>&bull; Autonomous Rollback Triggered: Database transaction rejected before writing to main ledger.</div>
           </div>
@@ -693,7 +693,7 @@ export function FinTechLedgerSimulator() {
       </div>
 
       {/* Merkle Root & Cryptographic Hash */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans">
         <div className="p-3 rounded bg-white border border-slate-200 space-y-1">
           <span className="text-[10px] text-slate-400 uppercase">Cryptographic Merkle Root:</span>
           <div className="text-sky-300 break-all font-bold">
@@ -724,10 +724,10 @@ export function VpcTelemetrySimulator() {
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-700">
+          <span className="font-sans text-xs font-bold uppercase tracking-wider text-slate-700">
             Air-Gapped Private VPC Observability
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             Strict Zero-Egress Network Policy
           </span>
         </div>
@@ -736,7 +736,7 @@ export function VpcTelemetrySimulator() {
         <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
           <button
             onClick={() => setLoad('normal')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               load === 'normal'
                 ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -746,7 +746,7 @@ export function VpcTelemetrySimulator() {
           </button>
           <button
             onClick={() => setLoad('peak')}
-            className={`px-2.5 py-1 text-[11px] font-mono rounded font-semibold transition-all ${
+            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
               load === 'peak'
                 ? 'bg-amber-500 text-slate-950 font-bold shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -760,37 +760,37 @@ export function VpcTelemetrySimulator() {
       {/* Telemetry Dials Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
-          <span className="text-[10px] font-mono text-slate-400 uppercase">Time to First Token</span>
-          <div className="text-xl font-bold font-mono text-emerald-400">
+          <span className="text-[10px] font-sans text-slate-400 uppercase">Time to First Token</span>
+          <div className="text-xl font-bold font-sans text-emerald-400">
             {load === 'normal' ? '12.4 ms' : '28.1 ms'}
           </div>
-          <span className="text-[10px] text-slate-500 font-mono">vLLM PagedAttention</span>
+          <span className="text-[10px] text-slate-500 font-sans">vLLM PagedAttention</span>
         </div>
 
         <div className="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
-          <span className="text-[10px] font-mono text-slate-400 uppercase">GPU VRAM Allocated</span>
-          <div className="text-xl font-bold font-mono text-sky-400">
+          <span className="text-[10px] font-sans text-slate-400 uppercase">GPU VRAM Allocated</span>
+          <div className="text-xl font-bold font-sans text-sky-400">
             {load === 'normal' ? '16.8 GB' : '22.4 GB'} / 24 GB
           </div>
-          <span className="text-[10px] text-slate-500 font-mono">NVIDIA RTX 4090 / L4</span>
+          <span className="text-[10px] text-slate-500 font-sans">NVIDIA RTX 4090 / L4</span>
         </div>
 
         <div className="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
-          <span className="text-[10px] font-mono text-slate-400 uppercase">Public Internet Egress</span>
-          <div className="text-xl font-bold font-mono text-emerald-400">0.00 KB</div>
-          <span className="text-[10px] text-emerald-500 font-mono">&bull; Air-gap Locked</span>
+          <span className="text-[10px] font-sans text-slate-400 uppercase">Public Internet Egress</span>
+          <div className="text-xl font-bold font-sans text-emerald-400">0.00 KB</div>
+          <span className="text-[10px] text-emerald-500 font-sans">&bull; Air-gap Locked</span>
         </div>
 
         <div className="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
-          <span className="text-[10px] font-mono text-slate-400 uppercase">Docker Container Health</span>
-          <div className="text-xl font-bold font-mono text-white">HEALTHY</div>
-          <span className="text-[10px] text-slate-500 font-mono">Multi-stage 412MB image</span>
+          <span className="text-[10px] font-sans text-slate-400 uppercase">Docker Container Health</span>
+          <div className="text-xl font-bold font-sans text-white">HEALTHY</div>
+          <span className="text-[10px] text-slate-500 font-sans">Multi-stage 412MB image</span>
         </div>
       </div>
 
       {/* Waterfall OpenTelemetry Spans */}
       <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-2">
-        <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-1.5 border-b border-slate-800">
+        <div className="flex items-center justify-between text-xs font-sans text-slate-400 pb-1.5 border-b border-slate-800">
           <span className="flex items-center gap-1.5">
             <Activity size={13} className="text-sky-400" />
             <span>OPENTELEMETRY TRACE WATERFALL</span>
@@ -799,7 +799,7 @@ export function VpcTelemetrySimulator() {
         </div>
 
         {/* Span 1 */}
-        <div className="space-y-1 font-mono text-xs">
+        <div className="space-y-1 font-sans text-xs">
           <div className="flex justify-between text-slate-400 text-[11px]">
             <span>ingress_nginx_gateway</span>
             <span className="text-sky-300">1.8ms</span>
@@ -810,7 +810,7 @@ export function VpcTelemetrySimulator() {
         </div>
 
         {/* Span 2 */}
-        <div className="space-y-1 font-mono text-xs pl-3">
+        <div className="space-y-1 font-sans text-xs pl-3">
           <div className="flex justify-between text-slate-400 text-[11px]">
             <span>pydantic_schema_validation</span>
             <span className="text-sky-300">0.9ms</span>
@@ -821,7 +821,7 @@ export function VpcTelemetrySimulator() {
         </div>
 
         {/* Span 3 */}
-        <div className="space-y-1 font-mono text-xs pl-6">
+        <div className="space-y-1 font-sans text-xs pl-6">
           <div className="flex justify-between text-slate-400 text-[11px]">
             <span>vllm_engine_continuous_batching</span>
             <span className="text-emerald-400">{load === 'normal' ? '18.2ms' : '34.5ms'}</span>
@@ -832,7 +832,7 @@ export function VpcTelemetrySimulator() {
         </div>
 
         {/* Span 4 */}
-        <div className="space-y-1 font-mono text-xs pl-3">
+        <div className="space-y-1 font-sans text-xs pl-3">
           <div className="flex justify-between text-slate-400 text-[11px]">
             <span>sse_streaming_response</span>
             <span className="text-sky-300">4.1ms</span>

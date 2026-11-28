@@ -183,7 +183,7 @@ export default function CareerTransitionMatrix() {
             <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] animate-pulse" />
             <span>02 / CAREER TRANSITION MATRIX</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#162774] tracking-tight mb-3">
             Your Exact Path from Software to Frontier AI
           </h2>
           <p className="text-sm sm:text-base text-[#475569]">
@@ -202,11 +202,11 @@ export default function CareerTransitionMatrix() {
                 onClick={() => setActiveTab(role.id)}
                 className={`relative inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#0F172A] text-white shadow-sm font-semibold scale-[1.02]"
-                    : "bg-white text-[#475569] border border-[#E2E8F0] hover:bg-slate-50 hover:text-[#0F172A]"
+                    ? "bg-[#162774] text-white shadow-sm font-semibold scale-[1.02]"
+                    : "bg-white text-[#475569] border border-[#E2E8F0] hover:bg-slate-50 hover:text-[#162774]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#38BDF8]" : "text-[#64748B]"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#D9F83B]" : "text-[#64748B]"}`} />
                 <span>{role.sourceRole}</span>
               </button>
             );
@@ -224,9 +224,9 @@ export default function CareerTransitionMatrix() {
             className="w-full bg-white rounded-2xl border border-[#E2E8F0] shadow-lg overflow-hidden"
           >
             {/* Top Bar Banner */}
-            <div className="bg-[#0F172A] p-6 sm:p-7 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800">
+            <div className="bg-[#162774] p-6 sm:p-7 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/15">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#38BDF8]">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-[#D9F83B]">
                   <span>{selected.sourceRole}</span>
                   <span>➔</span>
                   <span className="bg-sky-500/20 text-sky-300 px-2.5 py-0.5 rounded-full border border-sky-400/30 font-semibold">
@@ -242,12 +242,12 @@ export default function CareerTransitionMatrix() {
               </div>
 
               {/* Salary Snapshot */}
-              <div className="flex sm:flex-row md:flex-col gap-2 shrink-0 bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs font-mono">
+              <div className="flex sm:flex-row md:flex-col gap-2 shrink-0 bg-white/10 border border-white/20 rounded-xl p-3 text-xs font-sans">
                 <div>
                   <div className="text-[10px] uppercase text-slate-400">US Total Comp</div>
-                  <div className="text-sm font-bold text-[#38BDF8]">{selected.salaryUs}</div>
+                  <div className="text-sm font-bold text-[#D9F83B]">{selected.salaryUs}</div>
                 </div>
-                <div className="border-t border-slate-800 pt-1.5 sm:border-t-0 sm:pt-0 md:border-t md:pt-1.5">
+                <div className="border-t border-white/15 pt-1.5 sm:border-t-0 sm:pt-0 md:border-t md:pt-1.5">
                   <div className="text-[10px] uppercase text-slate-400">India / APAC CTC</div>
                   <div className="text-sm font-bold text-white">{selected.salaryIn}</div>
                 </div>
@@ -255,7 +255,7 @@ export default function CareerTransitionMatrix() {
             </div>
 
             {/* Quick Feature Badge Bar */}
-            <div className="px-6 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-mono flex items-center justify-between text-slate-700">
+            <div className="px-6 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-sans flex items-center justify-between text-slate-700">
               <span className="flex items-center gap-1.5">
                 <Sparkles size={13} className="text-[#0284C7]" />
                 <span className="font-semibold">{selected.badge}</span>
@@ -312,7 +312,7 @@ export default function CareerTransitionMatrix() {
 
                   <Link
                     href="/academy/fde"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] hover:text-[#0284C7]"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#162774] hover:text-[#0284C7]"
                   >
                     <span>View cohort dates</span>
                     <ExternalLink size={12} />
@@ -323,17 +323,17 @@ export default function CareerTransitionMatrix() {
               {/* Right Column: Visual 3D Software Appliance Deliverable (6 Cols) */}
               <div className="lg:col-span-6 flex flex-col justify-between space-y-3 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-bold text-[#0F172A] flex items-center gap-1.5">
+                  <span className="font-sans font-bold text-[#162774] flex items-center gap-1.5">
                     <ShieldCheck size={14} className="text-[#0284C7]" />
                     <span>Deliverable: {selected.crucibleTitle}</span>
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
+                  <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
                     Portfolio Ready
                   </span>
                 </div>
 
                 {/* 3D Visual Appliance Mockup */}
-                <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden border border-[#CBD5E1] bg-slate-950 shadow-sm group">
+                <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden border border-[#CBD5E1] bg-[#F4F6FB] shadow-sm group">
                   <Image
                     src={selected.crucibleImage}
                     alt={selected.crucibleTitle}
@@ -341,8 +341,8 @@ export default function CareerTransitionMatrix() {
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-mono text-white pointer-events-none">
-                    <span className="bg-slate-900/80 backdrop-blur-xs px-2 py-0.5 rounded border border-slate-700">
+                  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-sans text-white pointer-events-none">
+                    <span className="bg-[#162774]/90 backdrop-blur-xs px-2 py-0.5 rounded border border-slate-700">
                       Production Appliance
                     </span>
                     <span className="text-emerald-400 font-bold">1:1 Code Defense</span>
@@ -354,7 +354,7 @@ export default function CareerTransitionMatrix() {
                   {selected.crucibleStack.map((tech, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded bg-white border border-[#E2E8F0] text-[11px] font-mono font-medium text-slate-800"
+                      className="px-2 py-0.5 rounded bg-white border border-[#E2E8F0] text-[11px] font-sans font-medium text-slate-800"
                     >
                       {tech}
                     </span>

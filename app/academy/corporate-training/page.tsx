@@ -131,16 +131,15 @@ export default async function CorporateTrainingPage({
   ]
 
   return (
-    <div className="min-h-screen bg-[#F8FCFE] text-[#062B49]">
+    <div className="min-h-screen bg-white text-slate-900 font-sans">
       {/* ─── HERO SECTION ─── */}
-      <section className="relative pt-28 pb-20 border-b border-[#D8EEF7] bg-gradient-to-b from-white to-[#F5FBFE] overflow-hidden">
+      <section className="relative pt-28 pb-20 border-b border-slate-200 bg-gradient-to-b from-white to-[#F4F6FB] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#EAF7FD] text-[#0088CC] border border-[#D8EEF7] mb-6">
-            <Building2 className="w-4 h-4 text-[#0088CC]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-sans font-bold uppercase tracking-wider bg-[#F4F6FB] text-[#162774] border border-slate-200 mb-6">
             Enterprise Corporate AI Solutions & GCC Workforce Enablement
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#062B49] leading-[1.12] mb-6 max-w-5xl">
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#162774] leading-[1.12] mb-6 max-w-5xl">
             Build Your Enterprise AI Engineering Capability: <br />
             <span className="royal-gradient-text">Hire-Train-Deploy & Corporate Upskilling.</span>
           </h1>
@@ -152,14 +151,13 @@ export default async function CorporateTrainingPage({
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="#inquiry"
-              className="btn-royal-primary text-white font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2 shadow-lg"
+              className="bg-[#162774] hover:bg-[#1D3189] text-white font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2 shadow-lg"
             >
               Request Corporate Proposal
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              </Link>
             <Link
               href="#models"
-              className="btn-royal-navy text-white font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2"
+              className="bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2"
             >
               Explore Corporate Engagement Models
             </Link>
@@ -170,10 +168,10 @@ export default async function CorporateTrainingPage({
       {/* ─── 3 CORPORATE ENGAGEMENT MODELS ─── */}
       <section id="models" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+          <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
             Flexible Enterprise Delivery
           </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#062B49] tracking-tight mt-4 mb-4">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mt-4 mb-4">
             3 High-Impact Enterprise Delivery Models
           </h2>
           <p className="text-base sm:text-lg text-[#475569]">
@@ -185,16 +183,16 @@ export default async function CorporateTrainingPage({
           {corporateModels.map((model, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-3xl p-8 border border-[#D8EEF7] hover:border-[#0088CC]/50 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
+              className="bg-white rounded-3xl p-8 border border-slate-200 hover:border-[#0088CC]/50 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3 py-1 rounded-full border border-[#D8EEF7]">
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3 py-1 rounded-full border border-slate-200">
                     {model.badge}
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-extrabold text-[#062B49] mb-3 leading-snug">
+                <h3 className="text-2xl font-extrabold text-[#162774] mb-3 leading-snug">
                   {model.title}
                 </h3>
 
@@ -205,26 +203,24 @@ export default async function CorporateTrainingPage({
                 <div className="space-y-3 mb-6">
                   {model.highlights.map((h, i) => (
                     <div key={i} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <p className="text-xs text-[#062B49] font-medium leading-relaxed">{h}</p>
+                      <p className="text-xs text-[#162774] font-medium leading-relaxed">{h}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-[#D8EEF7]">
+              <div className="pt-6 border-t border-slate-200">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#64748B]">Commercials</span>
-                  <span className="text-xs font-extrabold text-[#0088CC]">{model.price}</span>
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#64748B]">Commercials</span>
+                  <span className="text-xs font-extrabold text-[#162774]">{model.price}</span>
                 </div>
 
                 <Link
                   href="#inquiry"
-                  className="w-full btn-royal-primary text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2"
+                  className="w-full bg-[#162774] hover:bg-[#1D3189] text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2"
                 >
                   Inquire for This Model
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  </Link>
               </div>
             </div>
           ))}
@@ -232,13 +228,13 @@ export default async function CorporateTrainingPage({
       </section>
 
       {/* ─── TECHNICAL CURRICULUM MODULES ─── */}
-      <section className="py-20 bg-white border-y border-[#D8EEF7]">
+      <section className="py-20 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
               Technical Rigor
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#062B49] tracking-tight mt-4 mb-4">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mt-4 mb-4">
               What Your Technical Engineering Teams Will Master
             </h2>
             <p className="text-base sm:text-lg text-[#475569]">
@@ -248,11 +244,11 @@ export default async function CorporateTrainingPage({
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {technicalModules.map((m, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-[#F8FCFE] border border-[#D8EEF7]">
-                <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#EAF7FD] text-[#0088CC] mb-2 inline-block">
+              <div key={idx} className="p-6 rounded-2xl bg-[#F4F6FB] border border-slate-200">
+                <span className="text-[10px] font-sans font-bold uppercase px-2 py-0.5 rounded bg-[#F4F6FB] text-[#162774] mb-2 inline-block">
                   {m.tag}
                 </span>
-                <h4 className="font-bold text-base text-[#062B49] mb-2">{m.title}</h4>
+                <h4 className="font-bold text-base text-[#162774] mb-2">{m.title}</h4>
                 <p className="text-xs text-[#475569] leading-relaxed">{m.desc}</p>
               </div>
             ))}
@@ -264,10 +260,10 @@ export default async function CorporateTrainingPage({
       <section id="inquiry" className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl p-8 sm:p-12 royal-border shadow-xl">
           <div className="text-center mb-10">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0088CC] bg-[#EAF7FD] px-3.5 py-1 rounded-full border border-[#D8EEF7]">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774] bg-[#F4F6FB] px-3.5 py-1 rounded-full border border-slate-200">
               Enterprise Procurement
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#062B49] tracking-tight mt-3 mb-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#162774] tracking-tight mt-3 mb-2">
               Request a Corporate Training or HTD Proposal
             </h2>
             <p className="text-sm text-[#475569]">
@@ -277,7 +273,6 @@ export default async function CorporateTrainingPage({
 
           {isSubmitted && (
             <div className="mb-8 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
               <div>
                 <p className="font-bold">Inquiry Received Successfully</p>
                 <p className="text-xs text-emerald-700">Thank you! Our enterprise engagement desk has received your request and will contact you within 24 hours under NDA.</p>
@@ -288,7 +283,7 @@ export default async function CorporateTrainingPage({
           <form action="/api/academy/corporate-inquiry" method="POST" className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#062B49] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#162774] mb-2">
                   Company / Organization Name *
                 </label>
                 <input
@@ -296,12 +291,12 @@ export default async function CorporateTrainingPage({
                   name="companyName"
                   required
                   placeholder="e.g. Acme Financial Technologies / GCC"
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8EEF7] text-sm focus:border-[#0088CC]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-[#0088CC]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#062B49] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#162774] mb-2">
                   Contact Person & Title *
                 </label>
                 <input
@@ -309,14 +304,14 @@ export default async function CorporateTrainingPage({
                   name="contactName"
                   required
                   placeholder="e.g. Jane Doe, VP of Engineering / Talent Head"
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8EEF7] text-sm focus:border-[#0088CC]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-[#0088CC]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#062B49] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#162774] mb-2">
                   Corporate Work Email *
                 </label>
                 <input
@@ -324,12 +319,12 @@ export default async function CorporateTrainingPage({
                   name="workEmail"
                   required
                   placeholder="jane.doe@company.com"
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8EEF7] text-sm focus:border-[#0088CC]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-[#0088CC]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#062B49] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#162774] mb-2">
                   Direct Phone / WhatsApp *
                 </label>
                 <input
@@ -337,20 +332,20 @@ export default async function CorporateTrainingPage({
                   name="phone"
                   required
                   placeholder="+1 (555) 000-0000 / +91 ..."
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8EEF7] text-sm focus:border-[#0088CC]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-[#0088CC]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#062B49] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#162774] mb-2">
                   Preferred Engagement Model *
                 </label>
                 <select
                   name="track"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8EEF7] text-sm focus:border-[#0088CC] bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-[#0088CC] bg-white"
                 >
                   <option value="htd">Hire-Train-Deploy (HTD) for GCCs / Scaleups</option>
                   <option value="in-house-upskilling">In-House Corporate Engineering Upskilling (₹6L–₹8L)</option>
@@ -360,13 +355,13 @@ export default async function CorporateTrainingPage({
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#062B49] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#162774] mb-2">
                   Expected Team Size / Candidate Count *
                 </label>
                 <select
                   name="teamSize"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8EEF7] text-sm focus:border-[#0088CC] bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-[#0088CC] bg-white"
                 >
                   <option value="5-10">5 to 10 Engineers / Leaders</option>
                   <option value="15-20">15 to 20 Engineers (Standard Corporate Batch)</option>
@@ -377,20 +372,20 @@ export default async function CorporateTrainingPage({
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#062B49] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#162774] mb-2">
                 What are your company&apos;s primary AI objectives or bottlenecks?
               </label>
               <textarea
                 name="challenges"
                 rows={3}
                 placeholder="e.g. We are setting up an AI engineering team in our Bangalore GCC and need to train 15 backend engineers on LangGraph, Neo4j, and private VPC deployment..."
-                className="w-full px-4 py-3 rounded-xl border border-[#D8EEF7] text-sm focus:border-[#0088CC]"
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-[#0088CC]"
               ></textarea>
             </div>
 
             <button
               type="submit"
-              className="w-full btn-royal-primary text-white font-bold py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition-all"
+              className="w-full bg-[#162774] hover:bg-[#1D3189] text-white font-bold py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition-all"
             >
               Submit Enterprise Request →
             </button>

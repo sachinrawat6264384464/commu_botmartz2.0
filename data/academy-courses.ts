@@ -1,5 +1,6 @@
 import { Course } from "@/types/academy";
-import { adminDb, hasAdminCredentials } from "@/lib/firebase-admin";
+import { db } from "@/lib/firebase";
+import { collection, getDocs } from "firebase/firestore";
 
 export const staticCourses: Course[] = [
   {
@@ -180,11 +181,9 @@ export const staticCourses: Course[] = [
 
 export async function getCourses(): Promise<Course[]> {
   try {
-    if (adminDb && hasAdminCredentials) {
-      const snap = await adminDb.collection("academy_courses").get();
-      if (!snap.empty) {
-        return snap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as unknown as Course));
-      }
+    const snap = await getDocs(collection(db, "academy_courses"));
+    if (!snap.empty) {
+      return snap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as unknown as Course));
     }
   } catch (err) {
     console.warn("getCourses fallback to staticCourses:", err);

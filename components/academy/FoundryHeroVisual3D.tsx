@@ -121,24 +121,24 @@ export default function FoundryHeroVisual3D() {
   const active = PLATFORM_LAYERS[selectedLayerIndex];
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto rounded-2xl bg-[#090D16] border border-slate-800 shadow-2xl p-4 sm:p-6 text-white overflow-hidden">
+    <div className="relative w-full max-w-4xl mx-auto rounded-2xl bg-white border border-slate-200 shadow-lg p-4 sm:p-6 text-slate-900 overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute -top-32 -left-32 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Telemetry Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
           </span>
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+          <span className="text-xs font-sans font-bold uppercase tracking-wider text-[#162774]">
             6-Layer Enterprise Knowledge Platform Architecture
           </span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono">
+        <div className="flex items-center gap-2 text-xs font-sans">
           <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
             100% Python-Native Core
           </span>
@@ -152,7 +152,7 @@ export default function FoundryHeroVisual3D() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
         {/* Left Column: Interactive 6-Layer Stack Selector */}
         <div className="lg:col-span-5 space-y-2">
-          <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1 flex items-center justify-between">
+          <div className="text-[10px] font-sans uppercase tracking-wider text-slate-500 mb-1 flex items-center justify-between">
             <span>Select Architecture Layer</span>
             <span className="text-sky-400 font-semibold">Click to inspect</span>
           </div>
@@ -166,30 +166,30 @@ export default function FoundryHeroVisual3D() {
                   onClick={() => setSelectedLayerIndex(idx)}
                   className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between group ${
                     isSelected
-                      ? 'bg-slate-900 border-sky-500/60 shadow-lg ring-1 ring-sky-500/30'
-                      : 'bg-slate-950/50 border-slate-800/80 hover:bg-slate-900/60 hover:border-slate-700'
+                      ? 'bg-[#162774] text-white border-[#162774] shadow-md'
+                      : 'bg-[#F4F6FB] border-slate-200 hover:border-[#162774]/40'
                   }`}
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-xs font-mono font-bold ${
-                          isSelected ? 'text-sky-300' : 'text-slate-300 group-hover:text-white'
+                        className={`text-xs font-sans font-bold ${
+                          isSelected ? 'text-white' : 'text-[#162774] group-hover:text-[#162774]'
                         }`}
                       >
                         {layer.name}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-400 truncate max-w-[200px]">
+                    <div className={`text-[11px] truncate max-w-[200px] ${isSelected ? 'text-blue-200' : 'text-slate-500'}`}>
                       {layer.subtitle}
                     </div>
                   </div>
 
                   <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded shrink-0 ${
+                    className={`text-[10px] font-sans px-2 py-0.5 rounded shrink-0 ${
                       isSelected
-                        ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold'
-                        : 'bg-slate-900 text-slate-400 border border-slate-800'
+                        ? 'bg-[#D9F83B] text-[#162774] font-extrabold'
+                        : 'bg-white text-slate-600 border border-slate-200'
                     }`}
                   >
                     {layer.badge}
@@ -201,60 +201,60 @@ export default function FoundryHeroVisual3D() {
         </div>
 
         {/* Right Column: Dynamic Deep-Dive HUD */}
-        <div className="lg:col-span-7 flex flex-col justify-between space-y-4 rounded-xl bg-slate-950 p-4 sm:p-5 border border-slate-800/90 relative overflow-hidden">
+        <div className="lg:col-span-7 flex flex-col justify-between space-y-4 rounded-xl bg-[#F4F6FB] p-4 sm:p-5 border border-slate-200 relative overflow-hidden">
           {/* Active Layer Header */}
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+              <span className="text-[10px] font-sans uppercase tracking-wider text-slate-500">
                 Active Architectural Blueprint
               </span>
-              <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1 font-semibold">
+              <span className="text-[11px] font-sans text-emerald-400 flex items-center gap-1 font-semibold">
                 <CheckCircle2 size={13} />
                 <span>Production Verified</span>
               </span>
             </div>
 
-            <h3 className="text-lg font-bold font-mono text-white flex items-center gap-2">
+            <h3 className="text-lg font-bold font-sans text-[#162774] flex items-center gap-2">
               <span className="text-sky-400">{active.name}</span>
             </h3>
-            <p className="text-xs text-slate-300 font-mono">
+            <p className="text-xs text-[#162774] font-sans">
               {active.subtitle}
             </p>
           </div>
 
           {/* Metric Spotlight Card */}
-          <div className="p-3.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+          <div className="p-3.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+              <span className="text-[10px] font-sans uppercase tracking-wider text-slate-500">
                 {active.metricLabel}
               </span>
-              <div className="text-2xl font-bold font-mono text-white">
+              <div className="text-2xl font-bold font-sans text-[#162774]">
                 {active.metric}
               </div>
             </div>
             <div className="text-right">
-              <span className="text-[10px] font-mono text-slate-400 block uppercase">Stack Driver</span>
-              <span className="text-xs font-mono font-bold text-sky-300">{active.tech}</span>
+              <span className="text-[10px] font-sans text-slate-500 block uppercase">Stack Driver</span>
+              <span className="text-xs font-sans font-bold text-[#1D3189]">{active.tech}</span>
             </div>
           </div>
 
           {/* Live Production Python Snippet */}
-          <div className="rounded-lg bg-[#05070B] p-3 border border-slate-800/80 font-mono text-xs space-y-1.5">
-            <div className="flex items-center justify-between text-[10px] text-slate-400 pb-1 border-b border-slate-800">
+          <div className="rounded-lg bg-white p-3 border border-slate-200 text-slate-800 font-sans text-xs space-y-1.5">
+            <div className="flex items-center justify-between text-[10px] text-slate-500 pb-1 border-b border-slate-800">
               <span className="flex items-center gap-1 text-sky-400">
                 <Terminal size={11} />
                 <span>production_appliance.py</span>
               </span>
               <span>100% Python 3.12</span>
             </div>
-            <pre className="text-slate-300 text-[11px] leading-relaxed overflow-x-auto">
+            <pre className="text-[#162774] text-[11px] leading-relaxed overflow-x-auto">
               <code>{active.snippet}</code>
             </pre>
           </div>
 
           {/* Bottom Invariant Footer */}
-          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span className="flex items-center gap-1 text-slate-300">
+          <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] font-sans text-slate-500">
+            <span className="flex items-center gap-1 text-[#162774]">
               <ShieldCheck size={13} className="text-emerald-400" />
               <span>Zero Hallucination Proof</span>
             </span>
@@ -264,10 +264,10 @@ export default function FoundryHeroVisual3D() {
       </div>
 
       {/* Real-time Event Stream Ticker at Bottom */}
-      <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+      <div className="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-sans text-slate-500">
         <div className="flex items-center gap-2 truncate">
           <Activity size={13} className="text-emerald-400 animate-pulse shrink-0" />
-          <span className="text-slate-400">System Trace:</span>
+          <span className="text-slate-500">System Trace:</span>
           <span className="text-slate-200 truncate">
             [WAL_CHECKPOINT] Committed state at thread_id=&quot;prod_fde_{packetTick + 4100}&quot; &bull; Latency: 14.2ms &bull; Zero Egress
           </span>
