@@ -681,13 +681,13 @@ function StudentLoginInner() {
                   {/* Error & Info Banner Messages */}
                   {error && (
                     error === "auth/operation-not-allowed" ? (
-                      <div className="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-sans space-y-3 shadow-sm">
-                        <div className="flex items-center gap-2 font-bold text-amber-800 text-sm">
-                          <AlertCircle size={20} className="shrink-0 text-amber-600" />
+                      <div className="p-4 rounded-2xl bg-[#F4F6FB] border border-[#162774]/20 border-l-4 border-l-[#162774] text-slate-800 text-xs font-sans space-y-3 shadow-xs">
+                        <div className="flex items-center gap-2 font-bold text-[#162774] text-sm">
+                          <AlertCircle size={18} className="shrink-0 text-[#162774]" />
                           <span>Firebase Phone Auth &amp; SMS Region Policy Not Enabled</span>
                         </div>
-                        <p className="text-amber-800 font-medium">
-                          Firebase requires enabling Phone Authentication and granting permission to send SMS to country codes like <strong>+91 (India)</strong>.
+                        <p className="text-slate-600 font-medium leading-relaxed">
+                          Firebase requires enabling Phone Authentication and granting permission to send SMS to country codes like <strong className="text-slate-900">+91 (India)</strong>.
                         </p>
                         <div className="pt-1 flex items-center justify-between">
                           <button
@@ -696,7 +696,7 @@ function StudentLoginInner() {
                               setAuthMethod("google");
                               setError("");
                             }}
-                            className="px-3.5 py-2 rounded-xl bg-[#0066FF] hover:bg-blue-600 text-white font-bold font-mono text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                            className="px-4 py-2 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold font-sans text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                           >
                             <span>Sign In with Google Instead &rarr;</span>
                           </button>
@@ -912,16 +912,14 @@ function StudentLoginInner() {
 
                         <button
                           type="button"
-                          onClick={() => {
-                            setAuthMethod("phone");
-                            setError("");
-                          }}
-                          className={`py-2 rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center ${authMethod === "phone"
-                            ? "bg-[#1D3189] text-white shadow-xs font-bold"
-                            : "text-slate-600 hover:text-slate-900 font-semibold"
-                            }`}
+                          disabled
+                          title="Phone OTP coming soon"
+                          className="py-2 rounded-lg transition-all duration-200 cursor-not-allowed opacity-55 flex items-center justify-center gap-1.5 text-slate-400 font-semibold"
                         >
                           <span>Phone OTP</span>
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            Soon
+                          </span>
                         </button>
                       </div>
 
@@ -1032,84 +1030,34 @@ function StudentLoginInner() {
                         </div>
                       )}
 
-                      {/* PHONE OTP SIGN IN */}
+                      {/* PHONE OTP SIGN IN (TEMPORARILY DISABLED UNTIL BLAZE PLAN) */}
                       {authMethod === "phone" && (
                         <div className="space-y-4">
-                          {!confirmationResult ? (
-                            <form onSubmit={handleSendPhoneOtp} className="space-y-4 font-sans text-xs sm:text-sm">
-                              <div>
-                                <label className="block text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1 font-sans">Mobile Number *</label>
-                                <div className="flex rounded-xl border-2 border-slate-200 overflow-hidden focus-within:border-[#1D3189] bg-slate-50">
-                                  <span className="px-4 py-2.5 text-slate-700 bg-slate-200 font-bold border-r border-slate-300 font-sans text-xs">
-                                    +91
-                                  </span>
-                                  <input
-                                    type="tel"
-                                    required
-                                    value={phone}
-                                    onChange={(e) => setPhone(e.target.value)}
-                                    placeholder="9876543210"
-                                    className="flex-1 bg-transparent px-3.5 py-2.5 text-slate-900 font-medium focus:outline-none text-xs font-sans placeholder:text-slate-400"
-                                  />
-                                </div>
-                              </div>
-
-                              <button
-                                type="submit"
-                                disabled={submitting}
-                                className="w-full py-3.5 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-sans text-sm font-bold transition-all shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                              >
-                                {submitting ? (
-                                  <>
-                                    <Loader2 size={18} className="animate-spin" />
-                                    <span>Sending SMS OTP...</span>
-                                  </>
-                                ) : (
-                                  <span>Send 6-Digit OTP &rarr;</span>
-                                )}
-                              </button>
-                            </form>
-                          ) : (
-                            <form onSubmit={handleVerifyPhoneOtp} className="space-y-4 font-sans text-xs sm:text-sm">
-                              <div>
-                                <label className="block text-slate-900 font-extrabold mb-1">Enter 6-Digit SMS Code *</label>
+                          <div className="space-y-4 font-sans text-xs sm:text-sm opacity-60 pointer-events-none select-none">
+                            <div>
+                              <label className="block text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1 font-sans">Mobile Number *</label>
+                              <div className="flex rounded-xl border-2 border-slate-200 overflow-hidden bg-slate-100">
+                                <span className="px-4 py-2.5 text-slate-500 bg-slate-200 font-bold border-r border-slate-300 font-sans text-xs">
+                                  +91
+                                </span>
                                 <input
-                                  type="text"
-                                  required
-                                  maxLength={6}
-                                  value={otpCode}
-                                  onChange={(e) => setOtpCode(e.target.value)}
-                                  placeholder="123456"
-                                  className="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-4 py-3 text-center text-xl font-black tracking-widest text-slate-900 focus:outline-none focus:border-[#0066FF] font-mono"
+                                  type="tel"
+                                  disabled
+                                  value={phone}
+                                  placeholder="9876543210"
+                                  className="flex-1 bg-transparent px-3.5 py-2.5 text-slate-500 font-medium focus:outline-none text-xs font-sans placeholder:text-slate-400 cursor-not-allowed"
                                 />
                               </div>
+                            </div>
 
-                              <button
-                                type="submit"
-                                disabled={submitting}
-                                className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-xs font-mono"
-                              >
-                                {submitting ? (
-                                  <>
-                                    <Loader2 size={18} className="animate-spin" />
-                                    <span>Verifying OTP...</span>
-                                  </>
-                                ) : (
-                                  <span>Verify &amp; Sign In &rarr;</span>
-                                )}
-                              </button>
-
-                              <div className="text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => setConfirmationResult(null)}
-                                  className="text-xs text-slate-500 hover:text-slate-900 font-bold underline cursor-pointer font-mono"
-                                >
-                                  Change Phone Number
-                                </button>
-                              </div>
-                            </form>
-                          )}
+                            <button
+                              type="button"
+                              disabled
+                              className="w-full py-3.5 rounded-xl bg-slate-300 text-slate-600 font-sans text-sm font-bold flex items-center justify-center gap-2 cursor-not-allowed"
+                            >
+                              <span>Phone OTP Coming Soon</span>
+                            </button>
+                          </div>
                         </div>
                       )}
 
