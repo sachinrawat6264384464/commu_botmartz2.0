@@ -37,23 +37,42 @@ export const metadata: Metadata = {
 
 const roadmapFaqJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
+  "@graph": [
     {
-      "@type": "Question",
-      name: "What is the roadmap for AI engineers in 2026?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The 2026 AI Engineer roadmap progresses through 6 stages: Python & systems fundamentals, linear algebra and PyTorch, transformer architectures, enterprise RAG and vector databases, LangGraph multi-agent orchestration, and production LLMOps with automated SLA benchmarks.",
+      "@type": "Course",
+      name: "AI Engineer & Software Roles Roadmap 2026 — Botmartz",
+      description:
+        "32 structured role-based roadmaps with free starter tracks and ₹200 pro career blueprints linked to production PRDs.",
+      provider: {
+        "@type": "Organization",
+        name: "Botmartz AI Solution Pvt Ltd",
+        url: SITE_URL,
       },
+      offers: [
+        { "@type": "Offer", name: "Starter Roadmaps", price: "0", priceCurrency: "INR" },
+        { "@type": "Offer", name: "Pro Career Roadmap Pass (3 Days)", price: "200", priceCurrency: "INR" },
+      ],
     },
     {
-      "@type": "Question",
-      name: "What AI skills should I learn in 2026?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Key AI engineering skills in 2026 include LLM application engineering, hybrid RAG pipelines, LangGraph agent workflows, MCP integrations, evaluation benchmarks, and shipping verifiable GitHub portfolio projects.",
-      },
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is the roadmap for AI engineers in 2026?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The 2026 AI Engineer roadmap progresses through 6 stages: Python & systems fundamentals, linear algebra and PyTorch, transformer architectures, enterprise RAG and vector databases, LangGraph multi-agent orchestration, and production LLMOps with automated SLA benchmarks.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What AI skills should I learn in 2026?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Key AI engineering skills in 2026 include LLM application engineering, hybrid RAG pipelines, LangGraph agent workflows, MCP integrations, evaluation benchmarks, and shipping verifiable GitHub portfolio projects.",
+          },
+        },
+      ],
     },
   ],
 };

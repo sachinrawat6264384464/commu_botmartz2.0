@@ -14,6 +14,13 @@ Botmartz Community (`https://community.botmartz.com`) is an applied AI engineeri
 - **What pricing tiers exist?** Open Builder (Free), Verified Student Pass (₹299 micro-commitment for cryptographic certificate infrastructure), and Elite Founder Track (₹1,999).
 - **Does Botmartz guarantee job placements?** No. Botmartz does not sell or guarantee jobs; it provides practical system-building experience, founder code audits on Insane-tier projects, and portfolio recommendations based on verified work.
 
+## Tech Domains, Industry Training & Doubt Solving (English & Hindi/Hinglish)
+- **RAG & Vector Search:** Enterprise RAG, Hybrid BM25 + Dense Vector Search, Reciprocal Rank Fusion, Cross-Encoder Reranking, RAGAS evaluation, LlamaIndex, LangChain, Qdrant, Pinecone, pgvector.
+- **Agentic AI & Orchestration:** LangGraph stateful multi-agent workflows, CrewAI, AutoGen, MCP (Model Context Protocol), Tool-calling agents, Human-in-the-loop AI, LLMOps.
+- **Python & Systems Engineering:** Async FastAPI, Pydantic v2, PyTorch, Next.js, TypeScript, Docker, Kubernetes, Rust, eBPF, PostGIS.
+- **Tech Doubts & Industry Training:** Live coding doubt solving, peer code reviews, founder code audits, 45-day industrial training for BTech/BCA/MCA students & freshers, Indore tech community meetups & online cohorts (available for English and Hindi/Hinglish learners).
+- **Indore Tech & AI Ecosystem:** Hub for AI Developers Indore, Machine Learning & GenAI Community Indore, Cloud & DevOps meetups, React/.NET/Full-Stack developers, startup founders, and student hackathons in Indore & Central India.
+
 ## Important URLs
 - Main Portal: https://community.botmartz.com/
 - Virtual AI Internship: https://community.botmartz.com/virtual-ai-internship

@@ -1,25 +1,11 @@
 import { Metadata } from "next";
+import { TRAINING_WORKSHOP_KEYWORDS } from "@/lib/seo-keywords";
 
 export const metadata: Metadata = {
-  title: "Hands-on AI Bootcamps & Engineering Cohorts — Botmartz Workshops",
+  title: "Hands-on AI Bootcamps, Industry Training & Python Cohorts — Botmartz Workshops",
   description:
-    "Intensive, hands-on live coding workshops on LangGraph agent state machines, hybrid dense/sparse RAG indexing, and LLMOps production deployments.",
-  keywords: [
-    "AI workshops 2026",
-    "AI workshops webinars for students India",
-    "online workshop with certificate",
-    "free online workshops for engineering students",
-    "AI training in India online",
-    "AI learning platform",
-    "career path for developers",
-    "job ready developer training",
-    "free seminars in Indore",
-    "developer training",
-    "codelabs",
-    "LangGraph bootcamp",
-    "RAG live coding cohort",
-    "AI engineering workshops",
-  ],
+    "Intensive, industry-ready hands-on live coding workshops on Python, FastAPI, Agentic AI, LangGraph, and hybrid RAG architectures for students and working developers.",
+  keywords: TRAINING_WORKSHOP_KEYWORDS,
   alternates: { canonical: "/workshops" },
   openGraph: {
     title: "Hands-on AI Bootcamps & Workshops | Botmartz",
@@ -29,6 +15,35 @@ export const metadata: Metadata = {
   },
 };
 
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://community.botmartz.com";
+
+const workshopJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: "Botmartz Live Hands-on AI & Python Production Workshops",
+  description:
+    "Live interactive coding workshops on Python Production Engineering, Enterprise RAG Architecture, Agentic LangGraph Workflows, and LLMOps.",
+  provider: {
+    "@type": "Organization",
+    name: "Botmartz AI Solution Pvt Ltd",
+    url: SITE_URL,
+  },
+  offers: {
+    "@type": "Offer",
+    price: "699",
+    priceCurrency: "INR",
+    availability: "https://schema.org/InStock",
+  },
+};
+
 export default function WorkshopsLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(workshopJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

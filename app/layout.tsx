@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ClientLayout from "./client-layout";
+import { SEO_KEYWORDS_BANK } from "@/lib/seo-keywords";
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://community.botmartz.com";
 
@@ -11,44 +12,8 @@ export const metadata: Metadata = {
     template: "%s | Botmartz AI Platform",
   },
   description:
-    "Join the 45-Day Virtual AI Internship & Builder Community. Build real-world AI engineering portfolio projects with LangGraph & RAG, ship daily GitHub proof-of-work, and earn verifiable certificates.",
-  keywords: [
-    "virtual AI internship",
-    "virtual AI internship for students",
-    "virtual AI internship for freshers",
-    "virtual software engineering internship India",
-    "software engineer internship remote no experience",
-    "free virtual job simulations",
-    "SDE internship",
-    "project based AI internship India",
-    "online internship with certificate",
-    "AI internship work from home",
-    "AI summer internship 2026 India",
-    "AI engineering portfolio projects",
-    "multi AI agent project GitHub",
-    "agentic AI projects GitHub with source code",
-    "LLM RAG projects",
-    "LangGraph RAG pipelines",
-    "generative AI engineer",
-    "evidence-backed proof of work",
-    "GitHub proof of work",
-    "AI builder community",
-    "student developer community",
-    "best tech community in Indore",
-    "Indore tech community",
-    "Indore developer community",
-    "Indore software developer community",
-    "AI developer community Indore",
-    "central India developer community",
-    "upcoming tech events in Indore 2026",
-    "AI learning platform",
-    "career path for developers",
-    "job ready developer training",
-    "online virtual hackathons",
-    "AI builders hackathon",
-    "BCA MCA BTech AI internship",
-    "Botmartz community",
-  ],
+    "Join the 45-Day Virtual AI Internship & Builder Community. Build real-world AI engineering portfolio projects with LangGraph & RAG, ship daily GitHub proof-of-work, solve tech doubts, and earn industry-ready training & verifiable certificates.",
+  keywords: SEO_KEYWORDS_BANK,
   authors: [{ name: "Botmartz AI Solution", url: "https://www.botmartz.com" }],
   creator: "Botmartz AI Solution Pvt Ltd",
   publisher: "Botmartz AI",

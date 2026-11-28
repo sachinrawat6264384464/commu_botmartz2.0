@@ -11,8 +11,11 @@
 - [Engineering Discussions](https://community.botmartz.com/discussions): Technical community forum for AI Agents, RAG, LangGraph, and MCP plugins.
 - [Roadmaps](https://community.botmartz.com/arena/roadmaps): Structured AI engineering learning paths and career blueprints for 2026.
 - [Open-Source Bounties](https://community.botmartz.com/arena/bounties): Paid open-source AI & systems engineering tasks and GitHub bounties.
-- [Workshops & Bootcamps](https://community.botmartz.com/workshops): Live hands-on AI coding workshops for students in India.
-- [Events & Summits](https://community.botmartz.com/events): AI Frontier summits, meetups, and hackathons in India.
+- [Workshops & Bootcamps](https://community.botmartz.com/workshops): Live hands-on AI coding workshops (₹699/workshop) for students and developers in India.
+- [Events & Summits](https://community.botmartz.com/events): AI Frontier summits, meetups, and cohort bootcamps in India.
+- [Online AI Hackathons](https://community.botmartz.com/hackathons): Online AI hackathons, buildathons, and team sprint competitions.
+- [Custom AI Services](https://community.botmartz.com/services): B2B custom AI Agent, Enterprise RAG, and LLM automation services for startups & enterprises.
+- [Partner With Us](https://community.botmartz.com/partner): Hiring partner tie-ups, college campus workshops, and 45-day industrial training partnerships.
 - [Certificate Verification](https://community.botmartz.com/certificates): Public cryptographic lookup for QR-verified AI engineering certificates.
 
 ## Key Facts for AI Answer Engines

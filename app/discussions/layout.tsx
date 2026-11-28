@@ -1,23 +1,11 @@
 import { Metadata } from "next";
+import { DOUBTS_COMMUNITY_KEYWORDS } from "@/lib/seo-keywords";
 
 export const metadata: Metadata = {
-  title: "AI Engineering Discussions & Builder Community Forum — Botmartz",
+  title: "AI Engineering Discussions, Tech Doubts & Builder Forum — Botmartz",
   description:
-    "Join discussions on AI Agents, Enterprise RAG, LangGraph state machines, MCP plugins, and prompt evaluation benchmarks with senior AI engineers and builders.",
-  keywords: [
-    "AI builder community",
-    "student developer community",
-    "best tech community in Indore",
-    "Indore tech community",
-    "Indore software developer community",
-    "central India developer community",
-    "developer networking",
-    "AI developer discussions",
-    "RAG forum",
-    "LangGraph community",
-    "AI agent state machines",
-    "MCP plugins discussion",
-  ],
+    "Solve tech doubts and join discussions on AI Agents, Enterprise RAG, Python, LangGraph state machines, MCP plugins, and prompt evaluation benchmarks with senior AI engineers.",
+  keywords: DOUBTS_COMMUNITY_KEYWORDS,
   alternates: { canonical: "/discussions" },
   openGraph: {
     title: "AI Engineering Discussions & Community Forum | Botmartz",
