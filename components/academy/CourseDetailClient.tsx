@@ -377,7 +377,7 @@ export default function CourseDetailClient({ course, initialRegion = 'india' }: 
                                   Topics &amp; Hands-on Drills:
                                 </span>
                                 <div className="space-y-1.5">
-                                  {section.lectures.map((lec, lIdx) => (
+                                  {(section.lectures || section.topics || []).map((lec, lIdx) => (
                                     <div key={lIdx} className="flex items-start gap-2 text-xs text-brand-navy font-medium">
                                       <CheckCircle2 size={14} className="text-brand-primary shrink-0 mt-0.5" />
                                       <span>{lec}</span>
@@ -479,7 +479,7 @@ export default function CourseDetailClient({ course, initialRegion = 'india' }: 
                                 <span className="font-semibold text-brand-navy">{proj.outcome}</span>
                               </div>
                               <div className="flex flex-wrap gap-2 pt-1">
-                                {proj.technologies.map(t => (
+                                {(proj.technologies || proj.techStack || []).map(t => (
                                   <span key={t} className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-white border border-brand-border text-brand-navy">
                                     {t}
                                   </span>
