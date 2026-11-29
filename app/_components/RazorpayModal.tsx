@@ -517,9 +517,8 @@ export default function RazorpayModal({
           /* ── CHECKOUT FORM ── */
           <div>
             {/* Header */}
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#0066FF] uppercase mb-1">
-              <ShieldCheck size={15} className="text-emerald-600" />
-              <span>SECURE CHECKOUT &bull; BOTMARTZ</span>
+            <div className="text-xs font-sans font-extrabold text-[#162774] uppercase tracking-wider mb-1">
+              SECURE CHECKOUT &bull; BOTMARTZ
             </div>
             <h3 className="text-xl font-extrabold text-slate-900 font-sans leading-tight">
               {itemName}
@@ -531,56 +530,51 @@ export default function RazorpayModal({
             )}
 
             {/* Price & Coupon Summary Badge */}
-            <div className="mt-4 p-4 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-2">
+            <div className="mt-4 p-4 rounded-2xl bg-[#F4F6FB] border border-slate-200 space-y-2 font-sans">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono text-slate-500 uppercase font-bold">Total Payable</span>
+                  <span className="text-[10px] text-slate-500 uppercase font-extrabold">Total Payable</span>
                   <div className="flex items-baseline gap-2 mt-0.5">
                     {appliedCoupon && appliedCoupon.discountAmount > 0 ? (
                       <>
-                        <span className="text-xl font-bold font-mono text-slate-400 line-through">
+                        <span className="text-xl font-bold text-slate-400 line-through">
                           ₹{amount}
                         </span>
-                        <span className="text-2xl font-black font-mono text-emerald-600">
+                        <span className="text-2xl font-black text-emerald-700">
                           ₹{effectiveAmount}
                         </span>
-                        <span className="text-xs font-bold text-emerald-600 font-mono">
+                        <span className="text-xs font-bold text-emerald-700">
                           (Saved ₹{appliedCoupon.discountAmount})
                         </span>
                       </>
                     ) : (
-                      <span className="text-2xl font-black font-mono text-slate-900">
-                        ₹{amount} <span className="text-xs font-normal text-slate-500">(Taxes Included)</span>
+                      <span className="text-2xl font-black text-[#162774]">
+                        ₹{amount} <span className="text-xs font-semibold text-slate-500">(Taxes Included)</span>
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="px-3 py-1.5 rounded-xl bg-white border border-blue-200 text-[#0066FF] font-mono text-xs font-bold flex items-center gap-1">
-                  <Coins size={13} className="text-amber-500" />
-                  <span>
-                    {itemCategory === "WALLET_TOPUP"
-                      ? `+${metadata?.coinsAmount || 500} Karma Coins`
-                      : `+300 Karma Coins`}
-                  </span>
+                <div className="px-3 py-1.5 rounded-xl bg-[#D9F83B] text-[#162774] text-xs font-extrabold">
+                  {itemCategory === "WALLET_TOPUP"
+                    ? `+${metadata?.coinsAmount || 500} Karma Coins`
+                    : `+300 Karma Coins`}
                 </div>
               </div>
 
               {/* Free Pass Banner if 100% off */}
               {isFreePass && (
-                <div className="p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-mono text-xs font-bold flex items-center gap-2">
-                  <Gift size={16} className="text-emerald-700 shrink-0" />
-                  <span>🎉 100% FREE PASS UNLOCKED! No Payment Required.</span>
+                <div className="p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
+                  100% FREE PASS UNLOCKED! No Payment Required.
                 </div>
               )}
             </div>
 
             {/* ── COUPON CODE INPUT SECTION ── */}
-            <div className="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 font-mono text-xs">
+            <div className="mt-4 p-3.5 rounded-2xl bg-[#F4F6FB] border border-slate-200 space-y-2 font-sans text-xs">
               <div className="flex items-center justify-between">
-                <label className="text-slate-700 font-bold flex items-center gap-1.5 text-xs font-sans">
-                  <Tag size={14} className="text-[#0066FF]" />
-                  <span>Have a Coupon Code?</span>
+                <label className="text-[#162774] font-extrabold text-xs">
+                  Have a Coupon Code?
                 </label>
                 {appliedCoupon && (
                   <button
@@ -646,31 +640,29 @@ export default function RazorpayModal({
 
             {/* Payment Method Tabs (Hidden if 100% Free Pass) */}
             {!isFreePass && (
-              <div className="grid grid-cols-2 gap-2 mt-4 p-1 bg-slate-100 rounded-xl font-mono text-xs">
+              <div className="grid grid-cols-2 gap-2 mt-4 p-1 bg-[#F4F6FB] border border-slate-200 rounded-xl font-sans text-xs">
                 <button
                   type="button"
                   onClick={() => setTab("RAZORPAY")}
-                  className={`py-2 rounded-lg font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`py-2 rounded-lg font-extrabold transition-all cursor-pointer ${
                     tab === "RAZORPAY"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-500 hover:text-slate-900"
+                      ? "bg-[#162774] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#162774]"
                   }`}
                 >
-                  <CreditCard size={13} />
-                  <span>Razorpay (Instant)</span>
+                  Razorpay (Instant)
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setTab("MANUAL_UPI")}
-                  className={`py-2 rounded-lg font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`py-2 rounded-lg font-extrabold transition-all cursor-pointer ${
                     tab === "MANUAL_UPI"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-500 hover:text-slate-900"
+                      ? "bg-[#162774] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#162774]"
                   }`}
                 >
-                  <QrCode size={13} />
-                  <span>Direct UPI / QR</span>
+                  Direct UPI / QR
                 </button>
               </div>
             )}
@@ -779,14 +771,14 @@ export default function RazorpayModal({
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-900 leading-relaxed">
-                      🔒 Supports UPI (GPay, PhonePe, Paytm), All Cards, Netbanking via 256-bit encrypted gateway.
+                    <div className="p-3 rounded-xl bg-[#F4F6FB] border border-slate-200 text-[11px] text-slate-700 font-sans leading-relaxed">
+                      Supports UPI (GPay, PhonePe, Paytm), All Cards, Netbanking via 256-bit encrypted gateway.
                     </div>
 
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-3.5 rounded-xl bg-[#0066FF] hover:bg-blue-600 text-white font-bold uppercase tracking-wider transition-all shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="w-full py-3.5 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-extrabold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 font-sans"
                     >
                       {loading ? (
                         <>
@@ -803,7 +795,7 @@ export default function RazorpayModal({
                       <Link
                         href="/refund-policy"
                         target="_blank"
-                        className="text-[#0066FF] hover:underline font-bold"
+                        className="text-[#162774] hover:underline font-bold"
                       >
                         Refund &amp; Cancellation Policy
                       </Link>

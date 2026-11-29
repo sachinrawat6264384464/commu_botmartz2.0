@@ -1402,10 +1402,9 @@ export default function StudentProfilePortal() {
 
                                 <Link
                                   href={`/showcase?autoOpen=true&title=${encodeURIComponent(ep.projectTitle || "Production AI System")}&desc=${encodeURIComponent(`Autonomous production build for ${ep.projectTitle}`)}&github=${encodeURIComponent(ep.githubRepoUrl || ep.github || "")}`}
-                                  className="w-full py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
+                                  className="w-full py-2 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold text-center flex items-center justify-center transition-colors text-xs"
                                 >
-                                  <Sparkles size={12} />
-                                  <span>Publish to Community Showcase &rarr;</span>
+                                  Publish to Community Showcase &rarr;
                                 </Link>
                               </div>
                             </div>

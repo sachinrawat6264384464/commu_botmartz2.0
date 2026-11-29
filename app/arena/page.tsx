@@ -844,7 +844,7 @@ export default function ArenaPage() {
                     Enroll in {selectedProjectForEnroll.title}
                   </h3>
                   <p className="text-xs text-slate-500 font-sans mt-1">
-                    Start logging your daily commits, earning Karma, and building your verified proof-of-work.
+                    Enroll to start your timed project sprint, build &amp; deploy your system, and earn Karma Coins.
                   </p>
 
                   {enrollError && (
@@ -893,7 +893,7 @@ export default function ArenaPage() {
                     </div>
 
                     <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 font-sans">
-                      <strong>What happens next:</strong> You will receive an immediate confirmation email with repo setup checklist and daily log instructions.
+                      <strong>What happens next:</strong> Open the project PRD and click <strong>Start Project Now</strong> to begin your tier deadline timer.
                     </div>
 
                     <div className="pt-3 flex items-center gap-3">

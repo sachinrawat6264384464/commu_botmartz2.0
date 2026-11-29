@@ -669,17 +669,15 @@ export default function ProjectPRDClient({ project }: Props) {
 
                 return (
                   <>
-                    <div className="px-6 py-3.5 rounded-2xl bg-blue-500/20 text-cyan-300 font-bold uppercase tracking-wider border border-cyan-400/40 flex items-center gap-2">
-                      <CheckCircle2 size={15} />
-                      <span>✓ Currently Enrolled</span>
+                    <div className="px-6 py-3.5 rounded-2xl bg-[#F4F6FB] text-[#162774] font-extrabold uppercase tracking-wider border border-slate-200 font-sans">
+                      Currently Enrolled
                     </div>
 
                     <Link
                       href="/profile?tab=projects"
-                      className="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-wider transition-all shadow-sm flex items-center gap-2"
+                      className="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold uppercase tracking-wider transition-all shadow-sm font-sans"
                     >
-                      <CheckCircle2 size={15} />
-                      <span>Submit Project in Profile &rarr;</span>
+                      Submit Project in Profile &rarr;
                     </Link>
                   </>
                 );
@@ -689,8 +687,7 @@ export default function ProjectPRDClient({ project }: Props) {
                     disabled
                     className="px-6 py-3.5 rounded-2xl bg-slate-100 text-amber-700 font-bold uppercase tracking-wider cursor-not-allowed flex items-center gap-2 border border-amber-200 opacity-90"
                   >
-                    <Lock size={15} className="text-amber-600" />
-                    <span>🔒 Track Locked</span>
+                    <span>Track Locked</span>
                   </button>
                   <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block w-80 p-3 bg-slate-900 text-white text-[11px] font-sans rounded-xl border border-slate-700 shadow-xl z-30 leading-relaxed">
                     {lockTooltipMessage}
@@ -705,25 +702,22 @@ export default function ProjectPRDClient({ project }: Props) {
                       setShowEnrollModal(true);
                     }
                   }}
-                  className="px-6 py-3.5 rounded-2xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-2xl bg-[#162774] hover:bg-[#1D3189] text-white font-extrabold uppercase tracking-wider transition-all shadow-sm cursor-pointer font-sans"
                 >
-                  <UserPlus size={15} />
-                  <span>Enroll in this Project</span>
+                  Enroll in this Project
                 </button>
               )}
               <Link
                 href={`/arena/${project.slug || project.id}/workspace`}
-                className="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#162774] font-bold uppercase tracking-wider transition-all border border-slate-200 flex items-center gap-2"
+                className="px-6 py-3.5 rounded-2xl bg-[#F4F6FB] hover:bg-slate-200 text-[#162774] font-extrabold uppercase tracking-wider transition-all border border-slate-200 font-sans"
               >
-                <KanbanSquare size={15} />
-                <span>Agile Workspace &amp; QA Suite &rarr;</span>
+                Agile Workspace &amp; QA Suite &rarr;
               </Link>
               <Link
                 href="/helpers"
-                className="px-6 py-3.5 rounded-2xl bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shadow-xs"
+                className="px-6 py-3.5 rounded-2xl bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-extrabold uppercase tracking-wider transition-all shadow-xs font-sans"
               >
-                <Sparkles size={15} />
-                <span>Get Expert Help (Coins) &rarr;</span>
+                Get Expert Help (Coins) &rarr;
               </Link>
             </div>
           </div>
