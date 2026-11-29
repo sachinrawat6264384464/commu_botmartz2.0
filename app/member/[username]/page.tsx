@@ -16,6 +16,7 @@ export default async function MemberProfilePage({ params }: Props) {
   let studentProfile: any = null;
   let enrollments: any[] = [];
   let dailyLogs: any[] = [];
+  let projectRuns: any[] = [];
   let walletBalance: number | null = null;
 
   if (adminDb && hasAdminCredentials) {
@@ -76,31 +77,24 @@ export default async function MemberProfilePage({ params }: Props) {
         }
       }
 
-      // 3. Fetch Daily Logs (no orderBy to avoid missing composite index errors)
+      // 3. Fetch Timed Project Runs
       const effectiveEmail = lookupEmail || enrollments[0]?.email;
       if (effectiveEmail) {
-        const logsSnap = await adminDb
-          .collection("arena_daily_logs")
-          .where("studentEmail", "==", effectiveEmail)
+        const runsSnap = await adminDb
+          .collection("project_runs")
+          .where("studentEmail", "==", effectiveEmail.toLowerCase().trim())
           .get();
 
-        if (!logsSnap.empty) {
-          dailyLogs = logsSnap.docs
+        if (!runsSnap.empty) {
+          projectRuns = runsSnap.docs
             .map((d) => ({ id: d.id, ...d.data() }))
-            .sort((a: any, b: any) => String(b.submittedAt || "").localeCompare(String(a.submittedAt || "")));
+            .sort((a: any, b: any) => String(b.startedAt || "").localeCompare(String(a.startedAt || "")));
         }
 
         // 4. Fetch live Karma Wallet balance
-        const walletSnap = await adminDb
-          .collection("student_wallets")
-          .where("email", "==", effectiveEmail)
-          .limit(1)
-          .get();
-        if (!walletSnap.empty) {
-          const wData = walletSnap.docs[0].data();
-          if (typeof wData.balance === "number") {
-            walletBalance = wData.balance;
-          }
+        const walletDoc = await adminDb.collection("student_wallets").doc(effectiveEmail.toLowerCase().trim()).get();
+        if (walletDoc.exists && typeof walletDoc.data()?.balance === "number") {
+          walletBalance = walletDoc.data()?.balance ?? null;
         }
       }
     } catch (e) {
@@ -299,54 +293,73 @@ export default async function MemberProfilePage({ params }: Props) {
               </div>
             </div>
 
-            {/* 45-Day Proof-of-Work Contribution Wall */}
+            {/* Timed Project Sprints & Verified Shipments */}
             <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div>
                   <h3 className="text-lg font-extrabold text-[#162774]">
-                    45-Day Proof-of-Work Heatmap
+                    Timed Project Sprints &amp; Shipments
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                    GitHub commits &amp; daily standups logged in Firestore.
+                    Verified timed engineering builds, GitHub repositories, and live deployments.
                   </p>
                 </div>
-                <span className="px-3.5 py-1 rounded-full bg-[#162774] text-white text-xs font-bold">
-                  {totalLogsCount} Commits Verified
+                <span className="px-3.5 py-1 rounded-full bg-[#162774] text-[#D9F83B] text-xs font-extrabold">
+                  {projectRuns.length} Project Runs
                 </span>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#162774] border border-white/15 overflow-x-auto">
-                <div className="flex gap-2 min-w-max">
-                  {weeks.map((week, wIdx) => (
-                    <div key={wIdx} className="flex flex-col gap-2">
-                      {week.map((d) => (
-                        <div
-                          key={d.dayIndex}
-                          title={`Day ${d.dayIndex + 1}: ${d.count > 0 ? `${d.count} commits logged` : "No activity"}`}
-                          className={`w-4 h-4 rounded-sm transition-all ${d.count === 0
-                            ? "bg-white/15"
-                            : d.count === 1
-                              ? "bg-blue-300"
-                              : d.count === 2
-                                ? "bg-emerald-400"
-                                : "bg-[#D9F83B]"
-                            }`}
-                        />
-                      ))}
+              {projectRuns.length === 0 ? (
+                <div className="p-6 rounded-2xl bg-[#F4F6FB] border border-slate-200 text-center text-sm text-slate-600 font-medium">
+                  No timed project sprints started yet.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {projectRuns.map((run: any) => (
+                    <div
+                      key={run.runId || run.id}
+                      className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200 space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#162774] text-[#D9F83B] uppercase">
+                          {run.tier || "Standard"} ({run.timeLimitDays || 8}d)
+                        </span>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full uppercase ${
+                            run.status === "APPROVED"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : run.status === "AWAITING_APPROVAL"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-white text-[#162774] border border-slate-200"
+                          }`}
+                        >
+                          {String(run.status || "IN_PROGRESS").replace(/_/g, " ")}
+                        </span>
+                      </div>
+                      <h4 className="font-extrabold text-sm text-slate-950">{run.projectTitle}</h4>
+                      <div className="text-xs text-slate-600 font-medium">
+                        {run.status === "APPROVED"
+                          ? `Earned +${run.coinsAwarded ?? run.baseCoins ?? 0} Karma Coins`
+                          : `Reward Pool: +${run.baseCoins ?? 200} Karma Coins`}
+                      </div>
+                      {(run.githubUrl || run.deployedUrl) && (
+                        <div className="flex flex-wrap gap-3 pt-1 text-xs font-bold text-[#162774]">
+                          {run.githubUrl && (
+                            <a href={run.githubUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                              GitHub Repo &rarr;
+                            </a>
+                          )}
+                          {run.deployedUrl && (
+                            <a href={run.deployedUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                              Live Demo &rarr;
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
-                <div className="flex items-center justify-between mt-4 text-[11px] font-semibold text-blue-100">
-                  <span>45-Day Cohort Window</span>
-                  <div className="flex items-center gap-1.5">
-                    <span>Less</span>
-                    <div className="w-3 h-3 rounded-xs bg-white/15" />
-                    <div className="w-3 h-3 rounded-xs bg-blue-300" />
-                    <div className="w-3 h-3 rounded-xs bg-[#D9F83B]" />
-                    <span>More</span>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Enrolled Arena Systems Under Implementation */}
