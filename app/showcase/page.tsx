@@ -414,87 +414,86 @@ export default function ShowcasePage() {
 
       {/* Submit Project Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 font-sans">
           <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl">
-            <h2 className="text-xl font-bold text-slate-900 mb-1">Submit Your Project</h2>
+            <h2 className="text-xl font-extrabold text-[#162774] mb-1">Submit Your Project</h2>
             <p className="text-xs text-slate-500 mb-6">Showcase your AI creations to the Botmartz engineering community.</p>
             
             <form onSubmit={handleCreateProject} className="space-y-4">
               <div>
-                <label className="block text-xs font-mono text-slate-700 mb-1">Project Title</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Project Title</label>
                 <input
                   type="text"
                   placeholder="e.g. DocuGraph — LangGraph Visualizer"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                  className="w-full bg-[#F4F6FB] border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#162774]"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-mono text-slate-700 mb-1">Category</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Category</label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                    className="w-full bg-[#F4F6FB] border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#162774]"
                   >
-                    <option value="AI Agents">🤖 AI Agents</option>
-                    <option value="RAG & Search">📚 RAG &amp; Search</option>
-                    <option value="DevTools">🛠️ DevTools &amp; MCP</option>
-                    <option value="Fullstack AI">⚡ Fullstack AI</option>
+                    <option value="AI Agents">AI Agents</option>
+                    <option value="RAG & Search">RAG &amp; Search</option>
+                    <option value="DevTools">DevTools &amp; MCP</option>
+                    <option value="Fullstack AI">Fullstack AI</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-slate-700 mb-1">Tech Stack</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Tech Stack</label>
                   <input
                     type="text"
                     value={newStack}
                     onChange={(e) => setNewStack(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                    className="w-full bg-[#F4F6FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#162774]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-700 mb-1">Description</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Description</label>
                 <textarea
                   rows={3}
                   placeholder="What does it do? How does it solve problems?"
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                  className="w-full bg-[#F4F6FB] border border-slate-200 rounded-xl p-3.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#162774]"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-mono text-slate-700 mb-1">GitHub URL (optional)</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">GitHub URL (optional)</label>
                   <input
                     type="url"
                     placeholder="https://github.com/..."
                     value={newGithub}
                     onChange={(e) => setNewGithub(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                    className="w-full bg-[#F4F6FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#162774]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-slate-700 mb-1">Live Demo URL (optional)</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Live Demo URL (optional)</label>
                   <input
                     type="url"
                     placeholder="https://..."
                     value={newDemo}
                     onChange={(e) => setNewDemo(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#0066FF]"
+                    className="w-full bg-[#F4F6FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#162774]"
                   />
                 </div>
               </div>
 
               {submitError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono flex items-center gap-2">
-                  <AlertCircle size={14} className="shrink-0 text-rose-600" />
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">
                   <span>{submitError}</span>
                 </div>
               )}
@@ -504,14 +503,14 @@ export default function ShowcasePage() {
                   type="button"
                   onClick={() => setShowModal(false)}
                   disabled={submitting}
-                  className="px-4 py-2 text-xs font-mono text-slate-500 hover:text-slate-800 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] disabled:bg-blue-400 text-white rounded-xl text-xs font-mono font-bold uppercase transition-all shadow-sm cursor-pointer flex items-center gap-2"
+                  className="px-6 py-2.5 bg-[#162774] hover:bg-[#1D3189] disabled:opacity-60 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all shadow-sm cursor-pointer flex items-center gap-2"
                 >
                   {submitting ? (
                     <>
