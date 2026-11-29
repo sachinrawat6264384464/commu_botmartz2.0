@@ -687,7 +687,7 @@ export default function StudentProfilePortal() {
     return (
       <AuthGate
         featureTitle="Builder Profile & Portfolio"
-        featureDescription="Sign in to view and manage your verified builder profile, 45-day sprint progress, certificates, and career checklist."
+        featureDescription="Sign in to view and manage your verified builder profile, timed project sprints, certificates, and career checklist."
       >
         <div />
       </AuthGate>
@@ -1059,84 +1059,45 @@ export default function StudentProfilePortal() {
 
                       <div className="flex items-center gap-2.5 shrink-0">
                         <div className="px-4 py-2 rounded-full bg-[#162774] text-[#D9F83B] text-xs font-extrabold">
-                          Day {daysElapsed} / 45
+                          {projectRuns.length} Active / Submitted Runs
                         </div>
-                        <div className={`px-4 py-2 rounded-full text-xs font-extrabold border ${daysRemaining <= 7
-                          ? "bg-rose-50 text-rose-700 border-rose-200"
-                          : daysRemaining <= 15
-                            ? "bg-amber-50 text-amber-800 border-amber-200"
-                            : "bg-[#D9F83B] text-slate-950 border-[#D9F83B]"
-                          }`}>
-                          {daysRemaining > 0 ? `${daysRemaining} Days Left` : "Sprint Complete"}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Milestone Warnings */}
-                    {daysRemaining <= 7 && daysRemaining > 0 && (
-                      <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 border-l-4 border-l-rose-600 text-rose-900 mb-6">
-                        <div className="font-extrabold text-sm">Final Week Sprint Alert: Complete Cloud Deploy &amp; Audit</div>
-                        <p className="text-xs text-rose-700 mt-0.5 font-medium">
-                          You have less than 7 days remaining in your 45-day sprint. Ensure your QA test pass rate is 100%, deploy your Docker container to cloud, and push your final commit.
-                        </p>
-                      </div>
-                    )}
-
-                    {daysRemaining <= 15 && daysRemaining > 7 && (
-                      <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 text-amber-900 mb-6">
-                        <div className="font-extrabold text-sm">15-Day Milestone Warning: Finalize Core APIs &amp; QA Test Suite</div>
-                        <p className="text-xs text-amber-800 mt-0.5 font-medium">
-                          You have 15 days left. Make sure all core microservices are built and your k6 load test scripts demonstrate &lt;150ms p95 latency.
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Progress Bar */}
-                    <div className="space-y-2 mb-6">
-                      <div className="flex justify-between text-xs text-slate-700 font-bold">
-                        <span>Overall Sprint Completion: {percentComplete}%</span>
-                        <span>{45 - daysRemaining} / 45 Days Logged</span>
-                      </div>
-                      <div className="h-3 w-full bg-[#F4F6FB] rounded-full overflow-hidden border border-slate-200">
-                        <div
-                          className="h-full bg-[#162774] rounded-full transition-all duration-500"
-                          style={{ width: `${percentComplete}%` }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* 4-Stage Milestone Matrix */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-                      {[
-                        { phase: "Stage 1: Days 1–10", title: "Architecture & HLD/LLD", status: daysElapsed >= 10 ? "PASSED" : daysElapsed >= 1 ? "IN_PROGRESS" : "PENDING", desc: "System PRD, schemas & design matrices" },
-                        { phase: "Stage 2: Days 11–25", title: "Core Microservices & APIs", status: daysElapsed >= 25 ? "PASSED" : daysElapsed >= 11 ? "IN_PROGRESS" : "PENDING", desc: "Pipeline logic, SLM/agent swarms & Redis" },
-                        { phase: "Stage 3: Days 26–35", title: "QA Suite & SLA Benchmarking", status: daysElapsed >= 35 ? "PASSED" : daysElapsed >= 26 ? "IN_PROGRESS" : "PENDING", desc: "k6 load assertions & edge failure tests" },
-                        { phase: "Stage 4: Days 36–45", title: "Cloud Deploy & Founder Audit", status: daysElapsed >= 45 ? "PASSED" : daysElapsed >= 36 ? "IN_PROGRESS" : "PENDING", desc: "Container deploy & referral verification" }
-                      ].map((stg, idx) => (
-                        <div
-                          key={idx}
-                          className={`p-4 rounded-2xl border transition-all ${stg.status === "PASSED"
-                            ? "bg-white border-emerald-300 border-l-4 border-l-emerald-600 text-slate-950"
-                            : stg.status === "IN_PROGRESS"
-                              ? "bg-white border-[#162774] border-l-4 border-l-[#D9F83B] shadow-sm text-slate-950"
-                              : "bg-[#F4F6FB] border-slate-200 text-slate-600"
-                            }`}
+                        <Link
+                          href="/helpers"
+                          className="px-4 py-2 rounded-full text-xs font-extrabold bg-[#D9F83B] text-slate-950 hover:bg-[#cff227] transition-colors"
                         >
-                          <div className="flex items-center justify-between text-[10px] font-extrabold mb-1.5">
-                            <span className="text-[#162774] uppercase">{stg.phase}</span>
-                            <span className={`px-2 py-0.5 rounded-full ${stg.status === "PASSED"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : stg.status === "IN_PROGRESS"
-                                ? "bg-[#D9F83B] text-slate-950"
-                                : "bg-white text-slate-500 border border-slate-200"
-                              }`}>
-                              {stg.status === "PASSED" ? "Done" : stg.status === "IN_PROGRESS" ? "Active" : "Upcoming"}
+                          Need Help? Open Helpers
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Tier-Wise Time Limits Matrix */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+                      {[
+                        { tier: "Baby Step", days: "2 Days", coins: "200 Coins", desc: "Fast starter build — submit GitHub & live deploy within 48 hours." },
+                        { tier: "Easy", days: "4 Days", coins: "300 Coins", desc: "Core production build — 4 days from clicking Start Project Now." },
+                        { tier: "Intermediate", days: "8 Days", coins: "500 Coins", desc: "Multi-module system — 8 days deadline with live deployment." },
+                        { tier: "Hard", days: "12 Days", coins: "800 Coins", desc: "Advanced engineering system — 12 days deadline." },
+                        { tier: "Insane", days: "15 Days", coins: "1,200 Coins", desc: "High-complexity flagship build — 15 days deadline." },
+                        { tier: "Go To Hell", days: "18 Days", coins: "1,500 Coins", desc: "Extreme frontier architecture — 18 days deadline." }
+                      ].map((item) => (
+                        <div
+                          key={item.tier}
+                          className="p-4 rounded-2xl border bg-[#F4F6FB] border-slate-200 hover:border-[#162774] transition-all"
+                        >
+                          <div className="flex items-center justify-between text-[11px] font-extrabold mb-1.5">
+                            <span className="text-[#162774] uppercase">{item.tier}</span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#162774] text-[#D9F83B]">
+                              {item.days}
                             </span>
                           </div>
-                          <div className="font-extrabold text-sm text-slate-950 mb-1">{stg.title}</div>
-                          <div className="text-xs text-slate-600 font-medium leading-relaxed">{stg.desc}</div>
+                          <div className="font-extrabold text-sm text-slate-950 mb-1">Reward: {item.coins}</div>
+                          <div className="text-xs text-slate-600 font-medium leading-relaxed">{item.desc}</div>
                         </div>
                       ))}
+                    </div>
+
+                    <div className="mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+                      <strong>Coin Deduction Policy:</strong> Submitting after your tier deadline deducts <strong>-80 Coins</strong>, and submitting without a live deployed link deducts <strong>-30 Coins</strong>.
                     </div>
 
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
@@ -1407,20 +1368,12 @@ export default function StudentProfilePortal() {
                                   Role: <strong>{ep.role || "AI Engineer"}</strong>
                                 </div>
 
-                                {/* 45-Day Progress Bar */}
-                                <div className="p-3 rounded-xl bg-white border border-slate-200/80 space-y-1.5">
-                                  <div className="flex items-center justify-between text-[10px]">
-                                    <span className="font-bold text-slate-700 font-sans">
-                                      Day {completedDays} / 45 Completed
-                                    </span>
-                                    <span className="font-mono font-bold text-[#0066FF]">{progressPct}%</span>
-                                  </div>
-                                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                                    <div
-                                      className="h-full bg-gradient-to-r from-[#0066FF] to-cyan-400 rounded-full transition-all duration-300"
-                                      style={{ width: `${progressPct}%` }}
-                                    />
-                                  </div>
+                                {/* Project Sprint Status */}
+                                <div className="p-3 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between text-[11px]">
+                                  <span className="font-bold text-slate-700 font-sans">
+                                    Tier: {ep.difficulty || "Standard"}
+                                  </span>
+                                  <span className="font-bold text-[#162774]">Active Build</span>
                                 </div>
                               </div>
 
@@ -1581,7 +1534,7 @@ export default function StudentProfilePortal() {
                           Verified Completion Certificates &amp; Passes
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
-                          Issued by Botmartz AI Solutions upon completing 45 days of proof-of-work.
+                          Issued by Botmartz AI Solutions upon completing and getting Admin approval on your timed projects.
                         </p>
                       </div>
 
@@ -1596,11 +1549,11 @@ export default function StudentProfilePortal() {
                     {completedEnrollments.length === 0 ? (
                       <div className="p-8 rounded-3xl bg-[#F4F6FB] border border-slate-200 border-l-4 border-l-[#162774] text-center space-y-2.5">
                         <span className="inline-block px-3 py-1 rounded-full bg-[#D9F83B] text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
-                          Day {daysElapsed}/45 Logged
+                          Awaiting Project Completion
                         </span>
                         <h4 className="font-extrabold text-slate-950 text-lg">Certificate Locked</h4>
                         <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-md mx-auto leading-relaxed">
-                          Your official certificate will generate automatically once you complete 45 days of daily standup logs or mark your project complete.
+                          Your official certificate will generate automatically once you submit your timed project and it is approved by Admin.
                         </p>
                       </div>
                     ) : (
@@ -1955,18 +1908,18 @@ export default function StudentProfilePortal() {
                       {[
                         {
                           key: "deadlineWarnings",
-                          title: "45-Day Milestone & Deadline Warnings",
-                          desc: "Receive automated alerts at Day 30 (15 days left) and Day 38 (7 days left) to keep your internship sprint on track."
+                          title: "Project Tier Deadline Warnings",
+                          desc: "Receive automated alerts before your project tier deadline (2d to 18d) expires."
                         },
                         {
                           key: "dailyStandupReminder",
-                          title: "Daily Proof-of-Work Logging Reminder (8:00 PM IST)",
-                          desc: "Gentle daily ping to submit your GitHub commit, build your streak, and claim daily Karma Coins."
+                          title: "Project Sprint Progress Reminder",
+                          desc: "Gentle reminder to submit your GitHub & live deploy link before your project deadline."
                         },
                         {
                           key: "walletAlerts",
                           title: "Karma Coins & Wallet Activity",
-                          desc: "Instant notifications when coins are credited for PoW logs, tips from squad mates, or hint purchases."
+                          desc: "Instant notifications when coins are credited for project approvals, top-ups, or helper bookings."
                         },
                         {
                           key: "discussionAlerts",
@@ -1975,13 +1928,13 @@ export default function StudentProfilePortal() {
                         },
                         {
                           key: "saturdayMeetups",
-                          title: "Saturday Indore AI Lab & Wednesday Stage",
-                          desc: "Notifications for in-person Indore teardowns (50+ RSVPs) and weekly online live stages."
+                          title: "Every Sunday Meetups & Expert Events",
+                          desc: "Notifications for upcoming online & offline Sunday meetups and industry expert sessions."
                         },
                         {
                           key: "recruiterAlerts",
                           title: "Founder & Partner Job Referrals",
-                          desc: "Direct interview dispatches from hiring partners looking for top-ranking 45-day internship graduates."
+                          desc: "Direct interview dispatches from hiring partners looking for verified project builders."
                         }
                       ].map((pref) => {
                         const isChecked = (notificationPrefs as any)[pref.key];
@@ -2881,7 +2834,7 @@ export default function StudentProfilePortal() {
         isOpen={shareModalData.isOpen}
         onClose={() => setShareModalData((prev) => ({ ...prev, isOpen: false }))}
         candidateName={studentProfile?.displayName || user?.displayName || "Candidate Builder"}
-        projectTitle={shareModalData.projectTitle || "45-Day Virtual AI Internship"}
+        projectTitle={shareModalData.projectTitle || "Botmartz Engineering Project"}
         certificateId={shareModalData.certId || "CERT-BM-982314"}
         verificationUrl={typeof window !== "undefined" ? `${window.location.origin}/certificates?query=${shareModalData.certId}` : `https://community.botmartz.com/certificates?query=${shareModalData.certId}`}
         earnedBadges={claimedBadges.length > 0 ? claimedBadges : ["10-Day Streak", "Foundations & AI"]}

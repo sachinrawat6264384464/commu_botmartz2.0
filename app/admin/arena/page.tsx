@@ -150,7 +150,7 @@ export default function AdminArenaDashboardPage() {
     overview: "",
     architectureNotes: "",
     databaseSchema: "CREATE TABLE submissions (id UUID PRIMARY KEY, status TEXT);",
-    durationDays: "45",
+    durationDays: "8",
     imageUrl: "",
   });
   const [isSavingProject, setIsSavingProject] = useState(false);
@@ -168,7 +168,7 @@ export default function AdminArenaDashboardPage() {
       overview: "",
       architectureNotes: "",
       databaseSchema: "CREATE TABLE submissions (id UUID PRIMARY KEY, status TEXT);",
-      durationDays: "45",
+      durationDays: "8",
       imageUrl: "",
     });
     setShowAddProjectModal(true);
