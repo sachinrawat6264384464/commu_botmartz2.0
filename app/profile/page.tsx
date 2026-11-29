@@ -884,7 +884,7 @@ export default function StudentProfilePortal() {
                 { id: "completeness", num: "01", label: "Profile Completeness" },
                 { id: "countdown", num: "02", label: "Sprint Deadlines" },
                 { id: "projects", num: "03", label: `Enrolled (${enrolledProjects.length})` },
-                { id: "badges", num: "04", label: "Badges & Streaks" },
+                { id: "badges", num: "04", label: "Badges & Milestones" },
                 { id: "certificates", num: "05", label: "Certificates" },
                 { id: "resume", num: "06", label: "Resume Bullets" },
                 { id: "linkedin", num: "07", label: "LinkedIn Checklist" },
@@ -1431,10 +1431,10 @@ export default function StudentProfilePortal() {
                           Earned Badges &amp; Production Milestones
                         </span>
                         <h3 className="text-xl sm:text-2xl font-extrabold font-sans text-slate-950">
-                          Gamified Candidate Badges &amp; Streaks
+                          Earned Builder Badges &amp; Milestones
                         </h3>
                         <p className="text-xs sm:text-sm font-sans font-medium text-slate-600 mt-1">
-                          Unlock and claim streak badges (10, 20, 45 days) &amp; project milestones (1, 2, 4 projects).
+                          Unlock and claim project milestones (1, 2, 4 projects) and specialized engineering skill badges.
                         </p>
                       </div>
 

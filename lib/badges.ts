@@ -12,44 +12,6 @@ export interface BadgeDef {
 }
 
 export const COMMUNITY_BADGES: BadgeDef[] = [
-  // Streak Badges
-  {
-    id: "streak-10",
-    title: "10-Day Streak",
-    category: "streak",
-    description: "Logged 10 consecutive daily proof-of-work standups.",
-    requiredCount: 10,
-    iconName: "Flame",
-    badgeBg: "from-blue-600 to-cyan-500",
-    borderColor: "border-blue-400",
-    textColor: "text-blue-400",
-    shape: "hexagon"
-  },
-  {
-    id: "streak-20",
-    title: "20-Day Streak",
-    category: "streak",
-    description: "Maintained a 20-day production commit streak in the Arena.",
-    requiredCount: 20,
-    iconName: "Zap",
-    badgeBg: "from-purple-600 to-[#0066FF]",
-    borderColor: "border-purple-400",
-    textColor: "text-purple-400",
-    shape: "hexagon"
-  },
-  {
-    id: "streak-45",
-    title: "45-Day Sprint Master",
-    category: "streak",
-    description: "Completed the entire 45-day proof-of-work AI engineering sprint.",
-    requiredCount: 45,
-    iconName: "Trophy",
-    badgeBg: "from-pink-600 to-rose-500",
-    borderColor: "border-pink-400",
-    textColor: "text-pink-400",
-    shape: "hexagon"
-  },
-
   // Project Milestone Badges
   {
     id: "proj-1",
