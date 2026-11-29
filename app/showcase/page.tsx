@@ -265,35 +265,34 @@ export default function ShowcasePage() {
 
 
   return (
-    <div className="bg-[#FAFCFF] min-h-screen text-slate-900 pb-12 pt-4">
+    <div className="bg-white min-h-screen text-slate-900 pb-16 pt-24 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200 mb-10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-mono text-xs font-semibold mb-3">
-              <Code2 size={13} /> BUILDER SHOWCASE ARENA
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#D9F83B] text-[#162774] text-xs font-extrabold uppercase tracking-wider mb-3">
+              Builder Showcase Arena
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#162774] tracking-tight">
               Community AI Projects &amp; Demos
             </h1>
-            <p className="text-slate-600 text-sm max-w-2xl mt-1">
+            <p className="text-slate-600 text-sm max-w-2xl mt-1.5">
               Explore production agents, open-source MCP servers, and RAG pipelines crafted by our community engineers.
             </p>
           </div>
 
           <button
             onClick={() => setShowModal(true)}
-            className="bg-[#0066FF] hover:bg-[#0052CC] text-white px-6 py-3.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-sm flex items-center gap-2 cursor-pointer self-start md:self-auto"
+            className="bg-[#162774] hover:bg-[#1D3189] text-white px-6 py-3.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all shadow-sm cursor-pointer self-start md:self-auto"
           >
-            <Plus size={16} /> Submit Your Project
+            + Submit Your Project
           </button>
         </div>
 
         {submitSuccess && (
-          <div className="mb-8 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-mono text-xs flex items-center gap-3 shadow-sm">
-            <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
-            <span>{submitSuccess}</span>
+          <div className="mb-8 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold shadow-xs">
+            {submitSuccess}
           </div>
         )}
 
@@ -305,10 +304,10 @@ export default function ShowcasePage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-[#0066FF] text-white font-bold shadow-2xs"
-                    : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
+                    ? "bg-[#162774] text-white shadow-xs"
+                    : "bg-[#F4F6FB] text-slate-700 hover:text-[#162774] border border-slate-200"
                 }`}
               >
                 {cat}
@@ -323,43 +322,43 @@ export default function ShowcasePage() {
               placeholder="Search projects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066FF] shadow-2xs"
+              className="w-full bg-[#F4F6FB] border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#162774]"
             />
           </div>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered.map(proj => (
             <div
               key={proj.id}
-              className="bg-white border border-slate-200 hover:border-purple-300 rounded-3xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between transition-all relative overflow-hidden"
+              className="bg-[#F4F6FB] border border-slate-200 hover:border-[#162774]/40 rounded-3xl p-7 shadow-xs hover:shadow-md flex flex-col justify-between transition-all relative overflow-hidden"
             >
               {proj.featured && (
-                <div className="absolute top-0 right-0 px-3.5 py-1 bg-purple-600 text-white font-mono text-[9px] font-bold uppercase rounded-bl-xl flex items-center gap-1">
-                  <Award size={11} /> COMMUNITY PICK
+                <div className="absolute top-0 right-0 px-3.5 py-1 bg-[#162774] text-[#D9F83B] text-[10px] font-extrabold uppercase tracking-wider rounded-bl-xl">
+                  Community Pick
                 </div>
               )}
 
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0066FF] border border-blue-100 font-mono text-[10px] font-bold">
+                  <span className="px-3 py-0.5 rounded-full bg-white text-[#162774] border border-slate-200 text-[11px] font-extrabold">
                     {proj.category}
                   </span>
-                  <span className="text-slate-400 font-mono text-xs">• by {proj.creator.name}</span>
+                  <span className="text-slate-500 text-xs font-semibold">&bull; by {proj.creator.name}</span>
                 </div>
 
-                <h2 className="text-xl font-bold text-slate-900 mb-2.5 leading-snug">
+                <h2 className="text-xl font-extrabold text-[#162774] mb-2.5 leading-snug">
                   {proj.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
                   {proj.description}
                 </p>
 
                 {/* Built With Tags */}
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {proj.builtWith.map(tech => (
-                    <span key={tech} className="px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-slate-600 font-mono text-[10px]">
+                    <span key={tech} className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-bold">
                       {tech}
                     </span>
                   ))}
@@ -367,29 +366,28 @@ export default function ShowcasePage() {
               </div>
 
               {/* Footer Actions */}
-              <div className="flex items-center justify-between pt-5 border-t border-slate-100">
+              <div className="flex items-center justify-between pt-5 border-t border-slate-200">
                 <button
                   onClick={() => toggleUpvote(proj.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                     upvotedIds[proj.id]
-                      ? "bg-purple-600 text-white font-bold shadow-2xs"
-                      : "bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200"
+                      ? "bg-[#162774] text-[#D9F83B] shadow-xs"
+                      : "bg-white text-slate-700 hover:text-[#162774] border border-slate-200"
                   }`}
                 >
-                  <ThumbsUp size={13} className={upvotedIds[proj.id] ? "fill-current" : ""} />
-                  <span>{proj.upvotes} Upvotes</span>
+                  {proj.upvotes} Upvotes
                 </button>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5">
                   {proj.githubUrl && (
                     <a
                       href={proj.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-900 transition-colors"
+                      className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-[#162774] hover:bg-slate-100 text-xs font-bold transition-colors"
                       title="View GitHub Code"
                     >
-                      <Github size={15} />
+                      GitHub &rarr;
                     </a>
                   )}
                   {proj.demoUrl && (
@@ -397,10 +395,9 @@ export default function ShowcasePage() {
                       href={proj.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-mono text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs"
+                      className="px-4 py-2 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white text-xs font-extrabold transition-all shadow-xs"
                     >
-                      <span>Live Demo</span>
-                      <ExternalLink size={12} />
+                      Live Demo &rarr;
                     </a>
                   )}
                 </div>
