@@ -1,37 +1,49 @@
 import { NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, hasAdminCredentials } from "@/lib/firebase-admin";
+import { addDocToFirestoreRest, fetchDocsFromFirestoreRest } from "@/lib/firestore-rest";
+
+function normalizeShowcaseProject(id: string, data: Record<string, any>) {
+  return {
+    id,
+    title: data.title || "",
+    description: data.description || "",
+    category: data.category || "AI Agents",
+    tags: Array.isArray(data.tags) ? data.tags : [],
+    builtWith: Array.isArray(data.builtWith) ? data.builtWith : (Array.isArray(data.tags) ? data.tags : []),
+    githubUrl: data.githubUrl || undefined,
+    demoUrl: data.demoUrl || undefined,
+    creator: data.creator || { name: "Community Builder", handle: "@builder" },
+    upvotes: typeof data.upvotes === "number" ? data.upvotes : 1,
+    featured: Boolean(data.featured),
+    createdAt: data.createdAt ? (typeof data.createdAt === "string" ? data.createdAt : new Date(data.createdAt.toDate?.() || data.createdAt).toISOString()) : new Date().toISOString()
+  };
+}
 
 export async function GET(request: Request) {
   try {
-    if (!adminDb) {
-      return NextResponse.json({ success: true, projects: [] });
+    let projects: any[] = [];
+
+    if (adminDb && hasAdminCredentials) {
+      try {
+        let snap;
+        try {
+          snap = await adminDb.collection("showcase").orderBy("createdAt", "desc").limit(100).get();
+        } catch (orderErr) {
+          console.warn("Showcase order by error, falling back to simple fetch:", orderErr);
+          snap = await adminDb.collection("showcase").limit(100).get();
+        }
+        projects = snap.docs.map((d) => normalizeShowcaseProject(d.id, d.data()));
+      } catch (dbErr) {
+        console.warn("Showcase GET Admin fallback:", dbErr);
+      }
     }
 
-    let snap;
-    try {
-      snap = await adminDb.collection("showcase").orderBy("createdAt", "desc").limit(100).get();
-    } catch (orderErr) {
-      console.warn("Showcase order by error, falling back to simple fetch:", orderErr);
-      snap = await adminDb.collection("showcase").limit(100).get();
+    if (projects.length === 0) {
+      const restDocs = await fetchDocsFromFirestoreRest("showcase");
+      projects = restDocs
+        .map((d: any) => normalizeShowcaseProject(d.id, d))
+        .sort((a: any, b: any) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
     }
-
-    const projects = snap.docs.map((d) => {
-      const data = d.data();
-      return {
-        id: d.id,
-        title: data.title || "",
-        description: data.description || "",
-        category: data.category || "AI Agents",
-        tags: Array.isArray(data.tags) ? data.tags : [],
-        builtWith: Array.isArray(data.builtWith) ? data.builtWith : (Array.isArray(data.tags) ? data.tags : []),
-        githubUrl: data.githubUrl || undefined,
-        demoUrl: data.demoUrl || undefined,
-        creator: data.creator || { name: "Community Builder", handle: "@builder" },
-        upvotes: typeof data.upvotes === "number" ? data.upvotes : 1,
-        featured: Boolean(data.featured),
-        createdAt: data.createdAt ? (typeof data.createdAt === "string" ? data.createdAt : new Date(data.createdAt.toDate?.() || data.createdAt).toISOString()) : new Date().toISOString()
-      };
-    });
 
     return NextResponse.json({ success: true, projects });
   } catch (err: any) {
@@ -80,9 +92,12 @@ export async function POST(request: Request) {
 
     let docId = `proj_${Date.now()}`;
 
-    if (adminDb) {
+    if (adminDb && hasAdminCredentials) {
       const docRef = await adminDb.collection("showcase").add(projectData);
       docId = docRef.id;
+    } else {
+      const restId = await addDocToFirestoreRest("showcase", projectData);
+      if (restId) docId = restId;
     }
 
     return NextResponse.json({

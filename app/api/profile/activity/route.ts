@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, hasAdminCredentials } from "@/lib/firebase-admin";
+import { fetchDocsFromFirestoreRest } from "@/lib/firestore-rest";
 
 export async function GET(req: Request) {
   try {
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
     let hackathonRegistrations: any[] = [];
     let workshopRegistrations: any[] = [];
 
-    if (adminDb) {
+    if (adminDb && hasAdminCredentials) {
       const [srvResult, wsResult, hackOrdersResult, hackRegResult] = await Promise.allSettled([
         adminDb.collection("service_bookings").where("userEmail", "==", rawEmail).get(),
         adminDb.collection("workshop_registrations").where("email", "==", rawEmail).get(),
@@ -65,6 +66,27 @@ export async function GET(req: Request) {
         }
       }
       hackathonRegistrations = Array.from(hackMap.values());
+    } else {
+      const [srvDocs, wsDocs, orderDocs] = await Promise.all([
+        fetchDocsFromFirestoreRest("service_bookings"),
+        fetchDocsFromFirestoreRest("workshop_registrations"),
+        fetchDocsFromFirestoreRest("orders"),
+      ]);
+      serviceBookings = srvDocs.filter((d: any) => String(d.userEmail || "").toLowerCase() === rawEmail);
+      workshopRegistrations = wsDocs.filter((d: any) => String(d.email || "").toLowerCase() === rawEmail);
+      hackathonRegistrations = orderDocs
+        .filter((d: any) => String(d.email || "").toLowerCase() === rawEmail && d.itemCategory === "ONLINE_HACKATHON")
+        .map((data: any) => ({
+          id: data.id,
+          uniqueCode: data.metadata?.uniqueCode || data.orderId,
+          projectId: data.metadata?.projectId || "",
+          projectTitle: data.itemName || "Online Hackathon",
+          mode: data.metadata?.mode || "solo",
+          teamName: data.metadata?.teamName || "",
+          amountPaid: data.amount || 0,
+          paymentStatus: data.status || "PAID",
+          createdAt: data.createdAt,
+        }));
     }
 
     // Merge local dev memory store for service_bookings if present

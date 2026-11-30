@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, hasAdminCredentials } from "@/lib/firebase-admin";
+import { fetchDocsFromFirestoreRest, saveDocToFirestoreRest } from "@/lib/firestore-rest";
 
 export async function POST(request: Request) {
   try {
@@ -12,7 +13,7 @@ export async function POST(request: Request) {
 
     const change = delta === -1 ? -1 : 1;
 
-    if (adminDb && !id.startsWith("proj-")) {
+    if (adminDb && hasAdminCredentials && !id.startsWith("proj-")) {
       try {
         const docRef = adminDb.collection("showcase").doc(id);
         const docSnap = await docRef.get();
@@ -27,6 +28,18 @@ export async function POST(request: Request) {
         }
       } catch (dbErr) {
         console.warn("Firestore showcase upvote update error:", dbErr);
+      }
+    } else if (!id.startsWith("proj-")) {
+      const restDocs = await fetchDocsFromFirestoreRest("showcase");
+      const target = restDocs.find((d: any) => d.id === id);
+      if (target) {
+        const newVotes = Math.max(0, (typeof target.upvotes === "number" ? target.upvotes : 0) + change);
+        await saveDocToFirestoreRest("showcase", id, {
+          ...target,
+          upvotes: newVotes,
+          updatedAt: new Date().toISOString()
+        });
+        return NextResponse.json({ success: true, upvotes: newVotes });
       }
     }
 
