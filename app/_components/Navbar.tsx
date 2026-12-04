@@ -168,7 +168,7 @@ export default function CommunityNavbar() {
         </Link>
 
         {/* Desktop Pill Navigation */}
-        <nav className="hidden lg:flex items-center gap-1.5 bg-white/10 p-1.5 rounded-full border border-white/15 font-sans text-xs font-bold shadow-sm backdrop-blur-md lg:ml-auto lg:mr-8 xl:mr-14">
+        <nav className="hidden lg:flex items-center gap-1.5 bg-white/10 p-1.5 rounded-full border border-white/15 font-sans text-xs font-bold shadow-sm backdrop-blur-md lg:ml-auto lg:mr-14 xl:mr-28">
 
           {/* Home Pill */}
           <Link
