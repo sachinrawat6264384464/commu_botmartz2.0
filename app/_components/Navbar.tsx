@@ -151,7 +151,7 @@ export default function CommunityNavbar() {
         : "bg-[#162774]/95 backdrop-blur-xl border-b border-white/10 shadow-lg"
         }`}
     >
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="relative w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4">
 
         {/* Brand Logo */}
         <Link href="/" prefetch={false} className="flex items-center group shrink-0">
@@ -168,7 +168,7 @@ export default function CommunityNavbar() {
         </Link>
 
         {/* Desktop Pill Navigation */}
-        <nav className="hidden lg:flex items-center gap-1.5 bg-white/10 p-1.5 rounded-full border border-white/15 font-sans text-xs font-bold shadow-sm backdrop-blur-md lg:ml-auto lg:mr-2">
+        <nav className="hidden lg:flex items-center gap-1.5 bg-white/10 p-1.5 rounded-full border border-white/15 font-sans text-xs font-bold shadow-sm backdrop-blur-md lg:absolute lg:left-1/2 lg:-translate-x-1/2">
 
           {/* Home Pill */}
           <Link
