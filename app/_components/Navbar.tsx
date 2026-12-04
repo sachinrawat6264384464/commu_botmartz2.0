@@ -46,6 +46,7 @@ export default function CommunityNavbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [internshipOpen, setInternshipOpen] = useState(false);
+  const [companiesOpen, setCompaniesOpen] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
@@ -61,6 +62,7 @@ export default function CommunityNavbar() {
   }, []);
 
   const internshipMenuRef = useRef<HTMLDivElement>(null);
+  const companiesMenuRef = useRef<HTMLDivElement>(null);
   const communityMenuRef = useRef<HTMLDivElement>(null);
   const resourcesMenuRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
@@ -70,6 +72,9 @@ export default function CommunityNavbar() {
     const handleClickOutside = (e: MouseEvent) => {
       if (internshipMenuRef.current && !internshipMenuRef.current.contains(e.target as Node)) {
         setInternshipOpen(false);
+      }
+      if (companiesMenuRef.current && !companiesMenuRef.current.contains(e.target as Node)) {
+        setCompaniesOpen(false);
       }
       if (communityMenuRef.current && !communityMenuRef.current.contains(e.target as Node)) {
         setCommunityOpen(false);
@@ -89,10 +94,62 @@ export default function CommunityNavbar() {
   useEffect(() => {
     setMobileOpen(false);
     setInternshipOpen(false);
+    setCompaniesOpen(false);
     setCommunityOpen(false);
     setResourcesOpen(false);
     setUserDropdownOpen(false);
   }, [pathname]);
+
+  const COMPANY_PROFILES = [
+    {
+      name: "Botmartz AI Labs",
+      badge: "AI Agents",
+      href: "/arena?domain=AI%20Agents%20%26%20State%20Machines",
+      desc: "Projects related to AI Agents & Deterministic State Machines"
+    },
+    {
+      name: "FinTech Core Systems",
+      badge: "Telemetry",
+      href: "/arena?domain=High-Frequency%20Telemetry",
+      desc: "Projects related to High-Frequency Telemetry & Payment Streams"
+    },
+    {
+      name: "Bharat Speech AI",
+      badge: "Speech AI",
+      href: "/arena?domain=Audio%20DSP%20%26%20Speech%20AI",
+      desc: "Projects related to Audio DSP, Voice & Multilingual Speech AI"
+    },
+    {
+      name: "Enterprise GraphRAG",
+      badge: "Knowledge AI",
+      href: "/arena?domain=GraphRAG%20%26%20Knowledge%20Topology",
+      desc: "Projects related to GraphRAG & Enterprise Knowledge Topology"
+    },
+    {
+      name: "Sentinel CloudSec",
+      badge: "Cybersecurity",
+      href: "/arena?domain=Autonomous%20Red-Team%20Cybersecurity",
+      desc: "Projects related to Autonomous Red-Team Cybersecurity"
+    },
+    {
+      name: "SpaceTech Vision",
+      badge: "Geospatial",
+      href: "/arena?domain=Geospatial%20%26%20Satellite%20AI",
+      desc: "Projects related to Geospatial & Satellite Imagery AI"
+    },
+    {
+      name: "MedTech Clinical AI",
+      badge: "Healthcare",
+      href: "/arena?domain=Clinical%20Healthcare%20AI",
+      desc: "Projects related to Clinical Healthcare AI & Diagnostics"
+    },
+    {
+      name: "Realtime Cloud Studio",
+      badge: "Fullstack",
+      href: "/arena?domain=Fullstack%20Web%20%26%20Realtime%20Systems",
+      desc: "Projects related to Fullstack Web & Realtime Systems"
+    }
+  ];
 
   const INTERNSHIP_ITEMS = [
     { name: "Engineering Playground", href: "/arena", icon: Layers, desc: "Explore production engineering systems", locked: false, requiresAuth: false },
@@ -183,17 +240,61 @@ export default function CommunityNavbar() {
             <span>Home</span>
           </Link>
 
-          {/* 1. 50 Systems Catalog */}
-          <Link
-            href="/arena"
-            prefetch={false}
-            className={`px-4 py-2 rounded-full transition-all duration-200 flex items-center gap-1.5 ${pathname === "/arena"
-              ? "bg-[#D9F83B] text-slate-950 shadow-sm font-extrabold"
-              : "text-blue-100 hover:text-white hover:bg-white/10"
-              }`}
-          >
-            <span>Engineering Playground</span>
-          </Link>
+          {/* Companies Profiles Dropdown */}
+          <div className="relative" ref={companiesMenuRef}>
+            <button
+              onClick={() => {
+                setCompaniesOpen(!companiesOpen);
+                setInternshipOpen(false);
+                setCommunityOpen(false);
+                setResourcesOpen(false);
+              }}
+              className={`px-4 py-2 rounded-full transition-all duration-200 flex items-center gap-1.5 cursor-pointer group ${companiesOpen
+                ? "bg-white/25 text-white shadow-sm font-extrabold ring-1 ring-white/30"
+                : "text-blue-100 hover:text-white hover:bg-white/10"
+                }`}
+            >
+              <span>Companies</span>
+              <ChevronDown
+                size={13}
+                className={`transition-transform duration-200 ${companiesOpen ? "rotate-180" : ""} text-blue-200 group-hover:text-white`}
+              />
+            </button>
+
+            {companiesOpen && (
+              <div className="absolute top-full left-0 mt-3 w-[360px] max-h-[75vh] overflow-y-auto bg-white/98 backdrop-blur-2xl border border-[#1D3189]/15 rounded-2xl shadow-2xl shadow-[#070E54]/15 p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="text-[10px] font-sans text-[#1D3189] uppercase font-extrabold tracking-widest px-3.5 py-2 border-b border-slate-100 mb-1.5 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D9F83B] ring-1 ring-[#1D3189]/30" />
+                  <span>Company Profiles &amp; Projects</span>
+                </div>
+                <div className="space-y-1">
+                  {COMPANY_PROFILES.map((company) => (
+                    <Link
+                      key={company.name}
+                      href={company.href}
+                      onClick={() => setCompaniesOpen(false)}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-200 group hover:bg-[#1D3189]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-xs font-sans transition-colors flex items-center gap-2 text-slate-900 group-hover:text-white">
+                          <span className="truncate">{company.name}</span>
+                          <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-slate-100 text-[#1D3189] group-hover:bg-[#D9F83B] group-hover:text-slate-950 shrink-0">
+                            {company.badge}
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-sans font-normal mt-0.5 line-clamp-1 transition-colors text-slate-500 group-hover:text-blue-100/85">
+                          {company.desc}
+                        </div>
+                      </div>
+                      <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 bg-slate-100 group-hover:bg-[#D9F83B] text-slate-700 group-hover:text-slate-950">
+                        <ArrowRight size={13} className="transition-transform duration-300 group-hover:-rotate-45" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Workshops Pill */}
           <Link
@@ -236,6 +337,7 @@ export default function CommunityNavbar() {
             <button
               onClick={() => {
                 setInternshipOpen(!internshipOpen);
+                setCompaniesOpen(false);
                 setCommunityOpen(false);
                 setResourcesOpen(false);
               }}
@@ -322,6 +424,7 @@ export default function CommunityNavbar() {
               onClick={() => {
                 setResourcesOpen(!resourcesOpen);
                 setInternshipOpen(false);
+                setCompaniesOpen(false);
                 setCommunityOpen(false);
               }}
               className={`px-4 py-2 rounded-full transition-all duration-200 flex items-center gap-1.5 cursor-pointer group ${isResourcesActive

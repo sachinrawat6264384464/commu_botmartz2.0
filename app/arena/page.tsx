@@ -49,6 +49,16 @@ export default function ArenaPage() {
   const itemsPerPage = 12;
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const domainParam = params.get("domain");
+      if (domainParam) {
+        setSelectedDomain(domainParam);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (domainMenuRef.current && !domainMenuRef.current.contains(event.target as Node)) {
         setDomainMenuOpen(false);
