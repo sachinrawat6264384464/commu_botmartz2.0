@@ -113,6 +113,7 @@ export default function CommunityNavbar() {
   ];
 
   const RESOURCE_ITEMS = [
+    { name: "Hackathons", href: "/hackathons", icon: Award, desc: "Compete in live AI engineering hackathons & win prizes", locked: false, requiresAuth: false },
     { name: "Botmartz Academy", href: "/academy", icon: Award, desc: "AI engineering academy, cohorts & admissions", locked: false, requiresAuth: false },
     { name: "FDE Engineering Track", href: "/academy/fde", icon: Cpu, desc: "Forward Deployed AI Engineer flagship track", locked: false, requiresAuth: false },
     { name: "Academy Programs", href: "/academy/programs", icon: Layers, desc: "Explore all Academy courses & tracks", locked: false, requiresAuth: false },
@@ -133,6 +134,7 @@ export default function CommunityNavbar() {
     pathname.startsWith("/arena/custom-project");
 
   const isResourcesActive =
+    pathname.startsWith("/hackathons") ||
     pathname.startsWith("/academy") ||
     pathname.startsWith("/sunday-meetups") ||
     pathname.startsWith("/expert-events") ||
@@ -149,30 +151,19 @@ export default function CommunityNavbar() {
         : "bg-[#162774]/95 backdrop-blur-xl border-b border-white/10 shadow-lg"
         }`}
     >
-      <div className="w-full px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4">
 
-        {/* Brand Logo & Vertical Stack */}
-        <Link href="/" prefetch={false} className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-          <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0 rounded-2xl bg-white/10 border border-white/20 group-hover:border-[#D9F83B] transition-all duration-300">
+        {/* Brand Logo */}
+        <Link href="/" prefetch={false} className="flex items-center group shrink-0">
+          <div className="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0 rounded-2xl bg-white/10 border border-white/20 group-hover:border-[#D9F83B] transition-all duration-300 p-1">
             <Image
               src="/logo.png"
               alt="Botmartz Logo"
-              width={32}
-              height={32}
+              width={44}
+              height={44}
               className="object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
               priority
             />
-          </div>
-          <div className="flex flex-col leading-tight font-sans">
-            <span className="font-black text-base sm:text-lg tracking-tight text-white">
-              BOTMARTZ
-            </span>
-            <span className="text-[#D9F83B] font-extrabold text-[10px] sm:text-[11px] uppercase tracking-wider">
-              AI Workshop
-            </span>
-            <span className="text-[9px] text-blue-200/80 uppercase tracking-wider font-bold hidden sm:block">
-              Production Cohort
-            </span>
           </div>
         </Link>
 
@@ -204,18 +195,6 @@ export default function CommunityNavbar() {
             <span>Engineering Playground</span>
           </Link>
 
-          {/* 2. Online Hackathons */}
-          <Link
-            href="/hackathons"
-            prefetch={false}
-            className={`px-4 py-2 rounded-full transition-all duration-200 flex items-center gap-1.5 ${pathname === "/hackathons"
-              ? "bg-[#D9F83B] text-slate-950 shadow-sm font-extrabold"
-              : "text-blue-100 hover:text-white hover:bg-white/10"
-              }`}
-          >
-            <span>Hackathons</span>
-          </Link>
-
           {/* Workshops Pill */}
           <Link
             href="/workshops"
@@ -228,7 +207,7 @@ export default function CommunityNavbar() {
             <span>Workshops</span>
           </Link>
 
-          {/* Services & Programs Pill */}
+          {/* Career Programs Pill */}
           <Link
             href="/services"
             prefetch={false}
@@ -237,7 +216,7 @@ export default function CommunityNavbar() {
               : "text-blue-100 hover:text-white hover:bg-white/10"
               }`}
           >
-            <span>Services</span>
+            <span>Career Programs</span>
           </Link>
 
           {/* About Us Pill */}
@@ -418,10 +397,10 @@ export default function CommunityNavbar() {
         </nav>
 
         {/* Dynamic User Auth Action */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <Link
             href="/partner"
-            className="px-4 py-2.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#162774] font-sans text-xs sm:text-sm font-extrabold transition-all shadow-xs border border-[#FACC15]/60 shrink-0"
+            className="px-3.5 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#162774] font-sans text-xs font-extrabold transition-all shadow-xs border border-[#FACC15]/60 shrink-0 whitespace-nowrap"
           >
             Partner With Us
           </Link>
@@ -516,7 +495,7 @@ export default function CommunityNavbar() {
           ) : (
             <Link
               href="/login?mode=signin"
-              className="px-5 py-2.5 rounded-full bg-[#D9F83B] hover:bg-[#e5ff59] text-[#162774] font-sans text-xs sm:text-sm font-extrabold transition-all duration-200 shadow-md shadow-lime-400/15 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0"
+              className="px-4 py-1.5 rounded-full bg-[#D9F83B] hover:bg-[#e5ff59] text-[#162774] font-sans text-xs font-extrabold transition-all duration-200 shadow-md shadow-lime-400/15 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
             >
               Sign In / Sign Up
             </Link>
@@ -550,8 +529,8 @@ export default function CommunityNavbar() {
             {[
               { href: "/", label: "Home", icon: <Home size={14} /> },
               { href: "/arena", label: "Engineering Playground", icon: <Layers size={14} /> },
-              { href: "/hackathons", label: "Hackathons", icon: <Award size={14} /> },
               { href: "/workshops", label: "Workshops", icon: <Calendar size={14} /> },
+              { href: "/services", label: "Career Programs", icon: <Briefcase size={14} /> },
               { href: "/about", label: "About Us", icon: <Globe size={14} /> },
             ].map((item) => {
               const active =
