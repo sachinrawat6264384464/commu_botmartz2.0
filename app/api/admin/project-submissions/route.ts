@@ -1,20 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, hasAdminCredentials } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { calculateAwardedCoins, ProjectSubmissionRecord } from "@/lib/project-tiers";
+import { fetchDocsFromFirestoreRest, saveDocToFirestoreRest } from "@/lib/firestore-rest";
 
 const COLLECTION = "project_submissions";
 
 export async function GET() {
   try {
-    if (!adminDb) {
-      return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 500 });
+    let submissions: ProjectSubmissionRecord[] = [];
+    if (adminDb && hasAdminCredentials) {
+      const snap = await adminDb.collection(COLLECTION).get();
+      submissions = snap.docs.map((d) => d.data() as ProjectSubmissionRecord);
+    } else {
+      submissions = (await fetchDocsFromFirestoreRest(COLLECTION)) as ProjectSubmissionRecord[];
     }
 
-    const snap = await adminDb.collection(COLLECTION).get();
-    const submissions: ProjectSubmissionRecord[] = snap.docs
-      .map((d) => d.data() as ProjectSubmissionRecord)
-      .sort((a, b) => (b.submittedAt || b.startedAt || 0) - (a.submittedAt || a.startedAt || 0));
+    submissions.sort((a, b) => (b.submittedAt || b.startedAt || 0) - (a.submittedAt || a.startedAt || 0));
 
     return NextResponse.json({
       success: true,
@@ -33,10 +35,6 @@ export async function GET() {
 
 export async function PATCH(req: NextRequest) {
   try {
-    if (!adminDb) {
-      return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 500 });
-    }
-
     const body = await req.json().catch(() => ({}));
     const id = String(body?.id || "").trim();
     const action = String(body?.action || "update_checks");
@@ -44,13 +42,20 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ success: false, error: "Submission ID is required." }, { status: 400 });
     }
 
-    const ref = adminDb.collection(COLLECTION).doc(id);
-    const snap = await ref.get();
-    if (!snap.exists) {
+    let current: ProjectSubmissionRecord | null = null;
+    if (adminDb && hasAdminCredentials) {
+      const snap = await adminDb.collection(COLLECTION).doc(id).get();
+      if (snap.exists) current = snap.data() as ProjectSubmissionRecord;
+    } else {
+      const restDocs = await fetchDocsFromFirestoreRest(COLLECTION);
+      const found = restDocs.find((d: any) => d.id === id);
+      if (found) current = found as ProjectSubmissionRecord;
+    }
+
+    if (!current) {
       return NextResponse.json({ success: false, error: "Submission not found." }, { status: 404 });
     }
 
-    const current = snap.data() as ProjectSubmissionRecord;
     const onTime = body?.onTime !== undefined ? Boolean(body.onTime) : Boolean(current.onTime);
     const isDeployed = body?.isDeployed !== undefined ? Boolean(body.isDeployed) : Boolean(current.isDeployed);
     const coinsAwarded = calculateAwardedCoins(current.baseCoins, onTime, isDeployed);
@@ -61,64 +66,97 @@ export async function PATCH(req: NextRequest) {
       }
 
       const now = Date.now();
-      await ref.set(
-        {
-          onTime,
-          isDeployed,
-          coinsAwarded,
-          status: "APPROVED",
-          approvedAt: now,
-        },
-        { merge: true }
-      );
-
-      // Credit Karma Coins to student_wallets + wallet_transactions + student_profiles
+      const certificateId = current.certificateId || `CERT-BM-${Math.floor(100000 + Math.random() * 900000)}`;
+      const issueDate = new Date(now).toLocaleDateString("en-US", { month: "long", year: "numeric" });
       const email = current.userEmail.toLowerCase();
-      if (coinsAwarded > 0 && email) {
-        await adminDb
-          .collection("student_wallets")
-          .doc(email)
-          .set(
-            {
-              email,
-              balance: FieldValue.increment(coinsAwarded),
-              totalEarned: FieldValue.increment(coinsAwarded),
-              updatedAt: new Date(now).toISOString(),
-            },
-            { merge: true }
-          );
 
-        await adminDb.collection("wallet_transactions").doc(`tx_proj_${id}`).set({
-          email,
-          type: "CREDIT",
-          amount: coinsAwarded,
-          reason: `Approved Project: ${current.projectTitle} (${current.difficulty})`,
-          createdAt: new Date(now).toISOString(),
-          timestamp: now,
-        });
+      const updatedFields = {
+        onTime,
+        isDeployed,
+        coinsAwarded,
+        status: "APPROVED" as const,
+        approvedAt: now,
+        certificateId,
+      };
 
-        const profSnap = await adminDb
-          .collection("student_profiles")
-          .where("email", "==", email)
-          .limit(1)
-          .get();
-        if (!profSnap.empty) {
-          await profSnap.docs[0].ref.set(
-            { karmaCoins: FieldValue.increment(coinsAwarded) },
-            { merge: true }
-          );
+      const certRecord = {
+        certificateId,
+        name: current.userName || "Verified Builder",
+        email,
+        eventTitle: current.projectTitle || "Botmartz Production AI System",
+        programTitle: current.projectTitle || "Botmartz Production AI System",
+        track: current.selectedCategory || current.domain || "Production Engineering",
+        projectId: current.projectId,
+        submissionId: id,
+        githubUrl: current.githubUrl || "",
+        deployedUrl: current.deployedUrl || "",
+        issueDate,
+        issuer: "Soham Sharma • Botmartz AI Solutions",
+        status: "Verified & Authentic",
+        createdAt: new Date(now).toISOString(),
+      };
+
+      if (adminDb && hasAdminCredentials) {
+        const ref = adminDb.collection(COLLECTION).doc(id);
+        await ref.set(updatedFields, { merge: true });
+        await adminDb.collection("certificates").doc(certificateId).set(certRecord, { merge: true });
+
+        if (coinsAwarded > 0 && email) {
+          await adminDb
+            .collection("student_wallets")
+            .doc(email)
+            .set(
+              {
+                email,
+                balance: FieldValue.increment(coinsAwarded),
+                totalEarned: FieldValue.increment(coinsAwarded),
+                updatedAt: new Date(now).toISOString(),
+              },
+              { merge: true }
+            );
+
+          await adminDb.collection("wallet_transactions").doc(`tx_proj_${id}`).set({
+            email,
+            type: "CREDIT",
+            amount: coinsAwarded,
+            reason: `Approved Project: ${current.projectTitle} (${current.difficulty})`,
+            createdAt: new Date(now).toISOString(),
+            timestamp: now,
+          });
+
+          const profSnap = await adminDb
+            .collection("student_profiles")
+            .where("email", "==", email)
+            .limit(1)
+            .get();
+          if (!profSnap.empty) {
+            await profSnap.docs[0].ref.set(
+              { karmaCoins: FieldValue.increment(coinsAwarded) },
+              { merge: true }
+            );
+          }
         }
+      } else {
+        await saveDocToFirestoreRest(COLLECTION, id, { ...current, ...updatedFields });
+        await saveDocToFirestoreRest("certificates", certificateId, certRecord);
       }
 
       return NextResponse.json({
         success: true,
         coinsAwarded,
-        message: `Approved! ${coinsAwarded} Karma Coins credited to ${current.userName}.`,
+        certificateId,
+        message: `Approved! ${coinsAwarded} Karma Coins credited & Certificate ${certificateId} issued to ${current.userName}.`,
       });
     }
 
     // Just update admin verification checks (onTime / isDeployed)
-    await ref.set({ onTime, isDeployed, coinsAwarded }, { merge: true });
+    const checkUpdates = { onTime, isDeployed, coinsAwarded };
+    if (adminDb && hasAdminCredentials) {
+      await adminDb.collection(COLLECTION).doc(id).set(checkUpdates, { merge: true });
+    } else {
+      await saveDocToFirestoreRest(COLLECTION, id, { ...current, ...checkUpdates });
+    }
+
     return NextResponse.json({
       success: true,
       coinsAwarded,
@@ -131,8 +169,8 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
-    if (!adminDb) {
-      return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 500 });
+    if (!adminDb || !hasAdminCredentials) {
+      return NextResponse.json({ success: false, error: "Admin SDK credentials required for deletion." }, { status: 500 });
     }
     const id = req.nextUrl.searchParams.get("id") || "";
     if (!id) {

@@ -307,6 +307,17 @@ export default function AdminProjectSubmissionsPage() {
                           <div className="font-extrabold text-sm text-[#162774]">
                             {s.status === "APPROVED" ? `${s.coinsAwarded}` : `${computedCoins}`} / {s.baseCoins} Coins
                           </div>
+                          {s.status === "APPROVED" && s.certificateId && (
+                            <a
+                              href={`/certificates?query=${encodeURIComponent(s.certificateId)}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold hover:bg-emerald-100 transition-colors"
+                            >
+                              <span>{s.certificateId}</span>
+                              <ExternalLink size={10} />
+                            </a>
+                          )}
                           <div className="flex items-center gap-2">
                             {s.status === "APPROVED" ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-[11px]">

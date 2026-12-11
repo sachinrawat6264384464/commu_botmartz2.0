@@ -53,9 +53,9 @@ ${researchNotes ? `📝 Key Focus: ${researchNotes.slice(0, 150)}...` : ""}
 Building in public! 🚀
 
 #Botmartz #BotmartzAISolutions #45DaysOfCode #BuildInPublic #AIEngineering #DevOps #ProofOfWork`
-    : `🚀 Excited to announce that I have successfully completed the ${projectTitle} & 45-Day Proof-of-Work Sprint with @Botmartz AI Solutions!
+    : `🚀 Excited to announce that I have successfully completed the ${projectTitle} production project with @Botmartz AI Solutions!
 
-Unlocked ${earnedBadges.length} curriculum & streak badges! 🚀
+Unlocked ${earnedBadges.length} curriculum & skill badges! 🚀
 
 Leaderboard Rank #${rank} | Total XP: ${totalPoints} Pts
 
@@ -89,7 +89,7 @@ Leaderboard Rank #${rank} | Total XP: ${totalPoints} Pts
   const handleAddToLinkedInProfile = () => {
     const year = new Date().getFullYear();
     const month = new Date().getMonth() + 1;
-    const certName = encodeURIComponent(projectTitle || "45-Day Virtual AI Engineering Fellowship");
+    const certName = encodeURIComponent(projectTitle || "Botmartz Production AI Fellowship");
     const orgName = encodeURIComponent("Botmartz AI Solutions");
     const certUrl = encodeURIComponent(
       verificationUrl.includes("localhost")

@@ -276,7 +276,7 @@ function CertificatesContent() {
               isOpen={shareModalOpen}
               onClose={() => setShareModalOpen(false)}
               candidateName={result.name}
-              projectTitle={result.eventTitle || result.programTitle || "45-Day Virtual AI Engineering Internship"}
+              projectTitle={result.eventTitle || result.programTitle || "Botmartz Production AI Fellowship"}
               certificateId={result.certificateId || result.id}
               verificationUrl={typeof window !== "undefined" ? `${window.location.origin}/certificates?query=${result.certificateId || result.id}` : `https://community.botmartz.com/certificates?query=${result.certificateId || result.id}`}
             />

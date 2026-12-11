@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, hasAdminCredentials } from "@/lib/firebase-admin";
+import { addDocToFirestoreRest, fetchDocsFromFirestoreRest } from "@/lib/firestore-rest";
 
 const SEEDED_CERTIFICATES = [
   {
@@ -35,7 +36,7 @@ export async function GET(req: NextRequest) {
   try {
     let certificates: any[] = [];
 
-    if (adminDb) {
+    if (adminDb && hasAdminCredentials) {
       try {
         const snap = await adminDb
           .collection("certificates")
@@ -49,10 +50,9 @@ export async function GET(req: NextRequest) {
             ...d.data(),
             createdAt: d.data().createdAt?.toDate?.()
               ? d.data().createdAt.toDate().toISOString()
-              : new Date().toISOString()
+              : d.data().createdAt || new Date().toISOString()
           }));
         } else {
-          // Auto-seed into Firestore if collection is empty
           for (const c of SEEDED_CERTIFICATES) {
             const docRef = await adminDb.collection("certificates").add({
               ...c,
@@ -68,6 +68,9 @@ export async function GET(req: NextRequest) {
       } catch (dbErr) {
         console.warn("Firestore certificates query fallback:", dbErr);
       }
+    } else {
+      certificates = await fetchDocsFromFirestoreRest("certificates");
+      certificates.sort((a: any, b: any) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
     }
 
     if (certificates.length === 0) {
@@ -116,7 +119,7 @@ export async function POST(req: NextRequest) {
 
     let savedId = `local_${Date.now()}`;
 
-    if (adminDb) {
+    if (adminDb && hasAdminCredentials) {
       try {
         const docRef = await adminDb.collection("certificates").add({
           ...newCert,
@@ -126,6 +129,9 @@ export async function POST(req: NextRequest) {
       } catch (dbErr) {
         console.warn("Firestore certificate insert warning:", dbErr);
       }
+    } else {
+      const restId = await addDocToFirestoreRest("certificates", newCert);
+      if (restId) savedId = restId;
     }
 
     return NextResponse.json({

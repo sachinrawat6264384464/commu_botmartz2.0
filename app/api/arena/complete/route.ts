@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, hasAdminCredentials } from "@/lib/firebase-admin";
 import { adjustStudentWallet } from "@/lib/wallet";
+import { fetchDocsFromFirestoreRest, saveDocToFirestoreRest } from "@/lib/firestore-rest";
 
 export async function POST(req: Request) {
   try {
@@ -24,8 +25,10 @@ export async function POST(req: Request) {
     const cleanEmail = studentEmail.trim().toLowerCase();
     let projectTitle = "Arena Production System";
     let enrollmentDocId: string | null = null;
+    const certificateId = `CERT-BM-${Math.floor(100000 + Math.random() * 900000)}`;
+    const nowIso = new Date().toISOString();
 
-    if (adminDb) {
+    if (adminDb && hasAdminCredentials) {
       try {
         const snap = await adminDb
           .collection("arena_enrollments")
@@ -44,42 +47,34 @@ export async function POST(req: Request) {
         enrollmentDocId = doc.id;
         const data = doc.data();
         projectTitle = data.projectTitle || projectTitle;
+        const finalCertId = data.certificateId || certificateId;
 
-        // Check 45-day proof-of-work completion requirement
-        const lastDayLogged = data.lastDayLogged || data.streak || 0;
-        let uniqueDaysCount = 0;
-        try {
-          const logsSnap = await adminDb
-            .collection("arena_daily_logs")
-            .where("studentEmail", "==", cleanEmail)
-            .where("projectId", "==", projectId)
-            .get();
-          uniqueDaysCount = new Set(logsSnap.docs.map((d) => d.data().dayNumber)).size;
-        } catch (lErr) {
-          console.warn("Daily logs count check warning:", lErr);
-        }
-
-        const completedDays = Math.max(lastDayLogged, uniqueDaysCount);
-        const bypassCheck = body.bypass45DayCheck === true;
-
-        if (completedDays < 45 && !bypassCheck) {
-          return NextResponse.json(
-            {
-              success: false,
-              error: `Project Completion Locked: You have completed ${completedDays} out of 45 days. You must log 45 days of GitHub commit proof-of-work at /arena/daily-log before marking "${projectTitle}" as completed.`
-            },
-            { status: 400 }
-          );
-        }
-
-        // 1. Update enrollment status to Completed
+        // 1. Update enrollment status to Completed with certificateId
         await doc.ref.update({
           status: "Completed",
-          completedAt: new Date().toISOString(),
+          completedAt: nowIso,
+          certificateId: finalCertId,
           githubRepoUrl: (githubRepoUrl || data.github || "").trim(),
           completionNotes: (summaryNotes || "").trim(),
-          updatedAt: new Date().toISOString(),
+          updatedAt: nowIso,
         });
+
+        // 1b. Persist certificate to certificates collection
+        await adminDb.collection("certificates").doc(finalCertId).set(
+          {
+            certificateId: finalCertId,
+            name: data.name || data.displayName || "Verified Builder",
+            email: cleanEmail,
+            eventTitle: projectTitle,
+            programTitle: projectTitle,
+            projectId,
+            issueDate: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+            issuer: "Soham Sharma • Botmartz AI Solutions",
+            status: "Verified & Authentic",
+            createdAt: nowIso,
+          },
+          { merge: true }
+        );
 
         // 2. Update student profile completed projects list
         const profileQuery = await adminDb
@@ -95,7 +90,7 @@ export async function POST(req: Request) {
             await profileDoc.ref.set(
               {
                 completedProjectIds: [...existingCompleted, projectId],
-                updatedAt: new Date().toISOString(),
+                updatedAt: nowIso,
               },
               { merge: true }
             );
@@ -103,6 +98,37 @@ export async function POST(req: Request) {
         }
       } catch (dbErr: any) {
         console.error("Firestore project completion error:", dbErr);
+      }
+    } else {
+      const restEnrollments = await fetchDocsFromFirestoreRest("arena_enrollments");
+      const match = restEnrollments.find(
+        (e: any) => String(e.email || "").toLowerCase() === cleanEmail && e.projectId === projectId
+      );
+      if (match) {
+        enrollmentDocId = match.id;
+        projectTitle = match.projectTitle || projectTitle;
+        const finalCertId = match.certificateId || certificateId;
+        await saveDocToFirestoreRest("arena_enrollments", match.id, {
+          ...match,
+          status: "Completed",
+          completedAt: nowIso,
+          certificateId: finalCertId,
+          githubRepoUrl: (githubRepoUrl || match.github || "").trim(),
+          completionNotes: (summaryNotes || "").trim(),
+          updatedAt: nowIso,
+        });
+        await saveDocToFirestoreRest("certificates", finalCertId, {
+          certificateId: finalCertId,
+          name: match.name || match.displayName || "Verified Builder",
+          email: cleanEmail,
+          eventTitle: projectTitle,
+          programTitle: projectTitle,
+          projectId,
+          issueDate: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+          issuer: "Soham Sharma • Botmartz AI Solutions",
+          status: "Verified & Authentic",
+          createdAt: nowIso,
+        });
       }
     }
 

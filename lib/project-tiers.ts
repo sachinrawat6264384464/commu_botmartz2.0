@@ -52,4 +52,5 @@ export interface ProjectSubmissionRecord {
   isDeployed: boolean;
   coinsAwarded: number;
   status: ProjectRunStatus;
+  certificateId?: string;
 }
