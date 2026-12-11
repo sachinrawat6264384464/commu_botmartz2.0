@@ -1342,46 +1342,43 @@ export default function StudentProfilePortal() {
                         </Link>
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 font-sans text-xs">
                         {enrolledProjects.map((ep) => {
-                          const completedDays = Math.min(45, Math.max(ep.lastDayLogged || 0, ep.streak || 0));
-                          const progressPct = Math.min(100, Math.round((completedDays / 45) * 100));
-
                           return (
                             <div
                               key={ep.id || ep.projectId}
-                              className="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all flex flex-col justify-between space-y-4"
+                              className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#162774] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4"
                             >
                               <div>
-                                <div className="flex items-center justify-between text-[10px] font-bold mb-2">
-                                  <span className="px-2 py-0.5 rounded-md bg-blue-100 text-[#0066FF]">
+                                <div className="flex items-center justify-between text-[11px] font-bold mb-3">
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#162774]/10 text-[#162774]">
                                     {ep.teamType || "Solo"} Track
                                   </span>
-                                  <span className="text-emerald-700 font-bold">
+                                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
                                     {ep.status || "Active"}
                                   </span>
                                 </div>
-                                <h4 className="text-sm font-bold text-slate-900 font-sans mb-1">
+                                <h4 className="text-base font-extrabold text-[#162774] leading-snug mb-1.5">
                                   {ep.projectTitle || "Production AI System"}
                                 </h4>
-                                <div className="text-[11px] text-slate-500 mb-3">
-                                  Role: <strong>{ep.role || "AI Engineer"}</strong>
+                                <div className="text-xs text-slate-600 mb-3.5">
+                                  Role: <strong className="text-slate-900">{ep.role || "AI Engineer"}</strong>
                                 </div>
 
                                 {/* Project Sprint Status */}
-                                <div className="p-3 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between text-[11px]">
-                                  <span className="font-bold text-slate-700 font-sans">
+                                <div className="p-3 rounded-xl bg-[#F4F6FB] border border-slate-200/80 flex items-center justify-between text-xs">
+                                  <span className="font-bold text-slate-700">
                                     Tier: {ep.difficulty || "Standard"}
                                   </span>
-                                  <span className="font-bold text-[#162774]">Active Build</span>
+                                  <span className="font-extrabold text-[#162774]">Active Build</span>
                                 </div>
                               </div>
 
-                              <div className="flex flex-col gap-2 pt-3 border-t border-slate-200/80">
+                              <div className="flex flex-col gap-2.5 pt-3.5 border-t border-slate-100">
                                 <div className="flex items-center gap-2">
                                   <Link
                                     href={`/arena/${ep.projectId}`}
-                                    className="flex-1 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-center hover:bg-slate-100 transition-colors"
+                                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#F4F6FB] hover:bg-slate-200/70 border border-slate-200 text-[#162774] font-bold text-center transition-colors text-xs"
                                   >
                                     Open PRD &amp; Start
                                   </Link>
@@ -1389,20 +1386,20 @@ export default function StudentProfilePortal() {
                                     type="button"
                                     onClick={() => handleUnenroll(ep.id, ep.projectId, ep.projectTitle)}
                                     disabled={unenrollingId === (ep.id || ep.projectId)}
-                                    className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 border border-slate-200 text-slate-500 font-bold transition-colors cursor-pointer shrink-0"
+                                    className="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-bold transition-colors cursor-pointer shrink-0 text-xs"
                                     title="Unenroll / Leave this project track"
                                   >
                                     {unenrollingId === (ep.id || ep.projectId) ? (
-                                      <Loader2 size={13} className="animate-spin text-rose-500" />
+                                      <Loader2 size={14} className="animate-spin text-rose-600" />
                                     ) : (
-                                      <span className="text-[10px] text-rose-600">Leave</span>
+                                      <span>Leave</span>
                                     )}
                                   </button>
                                 </div>
 
                                 <Link
                                   href={`/showcase?autoOpen=true&title=${encodeURIComponent(ep.projectTitle || "Production AI System")}&desc=${encodeURIComponent(`Autonomous production build for ${ep.projectTitle}`)}&github=${encodeURIComponent(ep.githubRepoUrl || ep.github || "")}`}
-                                  className="w-full py-2 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold text-center flex items-center justify-center transition-colors text-xs"
+                                  className="w-full py-2.5 px-4 rounded-xl bg-[#162774] hover:bg-[#1D3189] text-white font-bold text-center flex items-center justify-center transition-colors text-xs shadow-xs"
                                 >
                                   Publish to Community Showcase &rarr;
                                 </Link>
