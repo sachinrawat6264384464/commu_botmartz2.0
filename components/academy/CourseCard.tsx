@@ -20,7 +20,7 @@ export default function CourseCard({ course }: CourseCardProps) {
         {/* Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#D9F83B] ring-2 ring-[#162774]" />
+            <span className="w-2 h-2 rounded-full bg-[#162774]" />
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#162774]">
               {course.badge || 'Founding Residency'}
             </span>
@@ -32,7 +32,7 @@ export default function CourseCard({ course }: CourseCardProps) {
 
         {/* Visual Course Thumbnail */}
         {course.image && (
-          <Link href={detailUrl} className="block relative w-full h-48 sm:h-56 rounded-xl overflow-hidden mb-6 border border-slate-200 bg-[#F4F6FB] transition-all">
+          <Link href={detailUrl} className="block relative w-full h-48 sm:h-52 rounded-xl overflow-hidden mb-6 border border-slate-200 bg-[#F4F6FB] transition-all">
             <img
               src={course.image}
               alt={course.title}
@@ -43,7 +43,7 @@ export default function CourseCard({ course }: CourseCardProps) {
               <span className="bg-[#162774]/90 backdrop-blur-md px-3 py-1 rounded-md border border-white/20">
                 1:1 Architectural Code Defense
               </span>
-              <span className="font-extrabold text-[#D9F83B]">
+              <span className="font-extrabold text-white">
                 {course.duration}
               </span>
             </div>
@@ -89,7 +89,7 @@ export default function CourseCard({ course }: CourseCardProps) {
           </span>
           {course.topics.slice(0, 4).map((topic, idx) => (
             <div key={topic} className="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
-              <span className="w-5 h-5 rounded-full bg-[#162774] text-[#D9F83B] text-[10px] font-extrabold flex items-center justify-center shrink-0">
+              <span className="w-5 h-5 rounded-full bg-[#162774] text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">
                 0{idx + 1}
               </span>
               <span className="line-clamp-1 pt-0.5">{topic}</span>

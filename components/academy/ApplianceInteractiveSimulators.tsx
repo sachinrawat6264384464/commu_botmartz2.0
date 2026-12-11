@@ -99,47 +99,47 @@ export function SupportTriageSimulator() {
   };
 
   return (
-    <div className="rounded-xl bg-[#F4F6FB] border border-slate-200 p-5 text-slate-900 space-y-4 shadow-2xl">
+    <div className="rounded-xl bg-[#F4F6FB] border border-slate-200 p-5 text-slate-900 space-y-4 shadow-sm">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-sans text-xs font-bold uppercase tracking-wider text-slate-700">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+          <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#162774]">
             Interactive State-Machine Simulator
           </span>
-          <span className="text-[10px] font-sans px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <span className="text-[11px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-[#162774]/10 text-[#162774] border border-[#162774]/20">
             LangGraph + PostgreSQL WAL
           </span>
         </div>
 
         {/* Scenario Controls */}
-        <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
+        <div className="flex flex-wrap items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
           <button
             onClick={() => runScenario('refund')}
-            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
+            className={`px-3 py-1.5 text-[11px] font-sans rounded-md font-bold transition-all cursor-pointer ${
               scenario === 'refund'
-                ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#162774] text-white shadow-xs'
+                : 'text-slate-600 hover:text-[#162774] hover:bg-slate-100'
             }`}
           >
             Scenario 1: High-Value Refund (HITL)
           </button>
           <button
             onClick={() => runScenario('tier1')}
-            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
+            className={`px-3 py-1.5 text-[11px] font-sans rounded-md font-bold transition-all cursor-pointer ${
               scenario === 'tier1'
-                ? 'bg-sky-500 text-slate-950 font-bold shadow-xs'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#162774] text-white shadow-xs'
+                : 'text-slate-600 hover:text-[#162774] hover:bg-slate-100'
             }`}
           >
             Scenario 2: Tier-1 Auto
           </button>
           <button
             onClick={() => runScenario('crash')}
-            className={`px-2.5 py-1 text-[11px] font-sans rounded font-semibold transition-all ${
+            className={`px-3 py-1.5 text-[11px] font-sans rounded-md font-bold transition-all cursor-pointer ${
               scenario === 'crash'
-                ? 'bg-amber-500 text-slate-950 font-bold shadow-xs'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#162774] text-white shadow-xs'
+                : 'text-slate-600 hover:text-[#162774] hover:bg-slate-100'
             }`}
           >
             Scenario 3: Server Crash &amp; WAL Resume
@@ -151,53 +151,53 @@ export function SupportTriageSimulator() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 relative pt-2">
         {/* Node 1 */}
         <div
-          className={`p-3 rounded-lg border transition-all ${
+          className={`p-3.5 rounded-xl border transition-all ${
             activeStep === 1
-              ? 'bg-sky-950/40 border-sky-400 text-sky-200 ring-2 ring-sky-500/20'
+              ? 'bg-[#162774] border-[#162774] text-white shadow-sm'
               : activeStep > 1
-              ? 'bg-white border-[#162774]/40 text-slate-800'
-              : 'bg-white border-slate-200 text-slate-500'
+              ? 'bg-white border-[#162774]/40 text-slate-900'
+              : 'bg-white border-slate-200 text-slate-700'
           }`}
         >
-          <div className="text-[10px] font-sans uppercase text-slate-400 flex items-center justify-between">
+          <div className={`text-[10px] font-sans font-bold uppercase flex items-center justify-between ${activeStep === 1 ? 'text-blue-200' : 'text-slate-500'}`}>
             <span>Node 01</span>
-            {activeStep > 1 && <CheckCircle2 size={12} className="text-emerald-400" />}
+            {activeStep > 1 && <CheckCircle2 size={12} className="text-emerald-600" />}
           </div>
           <div className="font-sans font-bold text-xs mt-1">Ticket Ingest</div>
-          <div className="text-[10px] text-slate-400 mt-1">Pydantic validation</div>
+          <div className={`text-[11px] mt-1 ${activeStep === 1 ? 'text-blue-100' : 'text-slate-500'}`}>Pydantic validation</div>
         </div>
 
         {/* Node 2 */}
         <div
-          className={`p-3 rounded-lg border transition-all ${
+          className={`p-3.5 rounded-xl border transition-all ${
             activeStep === 2
-              ? 'bg-sky-950/40 border-sky-400 text-sky-200 ring-2 ring-sky-500/20'
+              ? 'bg-[#162774] border-[#162774] text-white shadow-sm'
               : activeStep > 2
-              ? 'bg-white border-[#162774]/40 text-slate-800'
-              : 'bg-white border-slate-200 text-slate-500'
+              ? 'bg-white border-[#162774]/40 text-slate-900'
+              : 'bg-white border-slate-200 text-slate-700'
           }`}
         >
-          <div className="text-[10px] font-sans uppercase text-slate-400 flex items-center justify-between">
+          <div className={`text-[10px] font-sans font-bold uppercase flex items-center justify-between ${activeStep === 2 ? 'text-blue-200' : 'text-slate-500'}`}>
             <span>Node 02</span>
-            {activeStep > 2 && <CheckCircle2 size={12} className="text-emerald-400" />}
+            {activeStep > 2 && <CheckCircle2 size={12} className="text-emerald-600" />}
           </div>
           <div className="font-sans font-bold text-xs mt-1">Deterministic Router</div>
-          <div className="text-[10px] text-slate-400 mt-1">Intent + Policy Gate</div>
+          <div className={`text-[11px] mt-1 ${activeStep === 2 ? 'text-blue-100' : 'text-slate-500'}`}>Intent + Policy Gate</div>
         </div>
 
         {/* Node 3 */}
         <div
-          className={`p-3 rounded-lg border transition-all ${
+          className={`p-3.5 rounded-xl border transition-all ${
             activeStep === 3
-              ? 'bg-amber-950/40 border-amber-400 text-amber-200 ring-2 ring-amber-500/20 animate-pulse'
+              ? 'bg-[#162774] border-[#162774] text-white shadow-sm'
               : activeStep > 3
-              ? 'bg-white border-[#162774]/40 text-slate-800'
-              : 'bg-white border-slate-200 text-slate-500'
+              ? 'bg-white border-[#162774]/40 text-slate-900'
+              : 'bg-white border-slate-200 text-slate-700'
           }`}
         >
-          <div className="text-[10px] font-sans uppercase text-slate-400 flex items-center justify-between">
+          <div className={`text-[10px] font-sans font-bold uppercase flex items-center justify-between ${activeStep === 3 ? 'text-blue-200' : 'text-slate-500'}`}>
             <span>Node 03 (Checkpoint)</span>
-            {activeStep > 3 && <CheckCircle2 size={12} className="text-emerald-400" />}
+            {activeStep > 3 && <CheckCircle2 size={12} className="text-emerald-600" />}
           </div>
           <div className="font-sans font-bold text-xs mt-1">
             {scenario === 'refund' ? 'HITL Supervisor Gate' : scenario === 'crash' ? 'WAL Crash Recovery' : 'Fast-Track Pass'}

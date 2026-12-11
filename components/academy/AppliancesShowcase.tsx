@@ -525,7 +525,7 @@ export default function AppliancesShowcase() {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-sans text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#D9F83B] text-[#162774]">
+                  <span className="font-sans text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/25">
                     APPLIANCE {activeAppliance.number} OF 05
                   </span>
                   <span className="text-xs font-sans font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/20">
@@ -569,7 +569,7 @@ export default function AppliancesShowcase() {
                       {metric.value}
                     </span>
                   </div>
-                  <span className="text-[11px] text-[#D9F83B] font-sans font-semibold mt-0.5 block truncate">
+                  <span className="text-[11px] text-blue-200 font-sans font-semibold mt-0.5 block truncate">
                     {metric.sub}
                   </span>
                 </div>
@@ -641,9 +641,8 @@ export default function AppliancesShowcase() {
               >
                 <div className="flex items-center justify-between">
                   <div className="space-y-1">
-                    <h4 className="font-bold text-base text-[#0F172A] flex items-center gap-2">
-                      <Zap size={16} className="text-[#0284C7]" />
-                      <span>Live Production Appliance Simulator</span>
+                    <h4 className="font-bold text-base text-[#162774]">
+                      Live Production Appliance Simulator
                     </h4>
                     <p className="text-xs text-[#475569]">
                       Simulate scenarios, human-in-the-loop gates, multi-hop graph traversals, and cryptographic invariant validations in real-time.

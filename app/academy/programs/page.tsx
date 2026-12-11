@@ -24,7 +24,7 @@ export default async function ProgramsPage() {
       {/* Header Banner */}
       <section className="bg-gradient-to-b from-white to-[#F4F6FB] border-b border-slate-200 py-14 sm:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#162774] bg-[#D9F83B] px-4 py-1.5 rounded-full inline-block mb-4">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-white bg-[#162774] px-4 py-1.5 rounded-full inline-block mb-4">
             Elite Flagship Curriculum
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight">
@@ -38,10 +38,10 @@ export default async function ProgramsPage() {
 
       {/* Catalog Grid */}
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {/* Active Flagship Cohort */}
           <div>
-            <div className="mb-8 pb-4 border-b border-slate-200 max-w-3xl mx-auto">
+            <div className="mb-8 pb-4 border-b border-slate-200">
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#162774] block mb-1">
                 Live Cohorts &amp; Programs
               </span>
@@ -53,7 +53,7 @@ export default async function ProgramsPage() {
               </p>
             </div>
 
-            <div className="max-w-3xl mx-auto space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
               {courses.map((course) => (
                 <CourseCard key={course.id} course={course} />
               ))}
@@ -61,19 +61,21 @@ export default async function ProgramsPage() {
           </div>
 
           {/* Corporate Upskilling Track */}
-          <div className="max-w-3xl mx-auto bg-[#162774] text-white rounded-3xl p-8 shadow-lg space-y-5">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#D9F83B] text-[#162774] text-xs font-extrabold uppercase tracking-wider">
-              Enterprise &amp; GCC Training
-            </span>
-            <h3 className="text-2xl font-extrabold text-white">
-              Looking to Train Your Engineering Division?
-            </h3>
-            <p className="text-sm text-blue-100/90 leading-relaxed">
-              We conduct private 2-to-4 week enterprise corporate bootcamps for engineering teams (LangGraph, Hybrid RAG, vLLM private VPC serving) and executive teams (AI Strategy, Governance, Unit Economics).
-            </p>
+          <div className="bg-[#162774] text-white rounded-3xl p-8 sm:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-3xl">
+              <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-white border border-white/25 text-xs font-extrabold uppercase tracking-wider">
+                Enterprise &amp; GCC Training
+              </span>
+              <h3 className="text-2xl font-extrabold text-white">
+                Looking to Train Your Engineering Division?
+              </h3>
+              <p className="text-sm text-blue-100/90 leading-relaxed">
+                We conduct private 2-to-4 week enterprise corporate bootcamps for engineering teams (LangGraph, Hybrid RAG, vLLM private VPC serving) and executive teams (AI Strategy, Governance, Unit Economics).
+              </p>
+            </div>
             <Link
               href="/academy/corporate-training"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-extrabold text-sm shadow transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-[#162774] font-extrabold text-sm shadow-sm transition-all shrink-0 whitespace-nowrap"
             >
               Explore Enterprise Corporate Training &rarr;
             </Link>

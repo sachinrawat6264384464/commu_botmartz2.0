@@ -141,7 +141,7 @@ export default async function CorporateTrainingPage({
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#162774] leading-[1.12] mb-6 max-w-5xl">
             Build Your Enterprise AI Engineering Capability: <br />
-            <span className="royal-gradient-text">Hire-Train-Deploy & Corporate Upskilling.</span>
+            <span>Hire-Train-Deploy &amp; Corporate Upskilling.</span>
           </h1>
 
           <p className="text-lg sm:text-xl text-[#475569] max-w-3xl leading-relaxed mb-8">
@@ -151,13 +151,13 @@ export default async function CorporateTrainingPage({
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="#inquiry"
-              className="bg-[#162774] hover:bg-[#1D3189] text-white font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2 shadow-lg"
+              className="bg-[#162774] hover:bg-[#1D3189] text-white font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2 shadow-sm transition-colors"
             >
               Request Corporate Proposal
-              </Link>
+            </Link>
             <Link
               href="#models"
-              className="bg-[#D9F83B] hover:bg-[#cff227] text-[#162774] font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2"
+              className="bg-white hover:bg-[#F4F6FB] text-[#162774] border border-[#162774]/25 font-bold px-8 py-4 rounded-xl text-sm inline-flex items-center gap-2 shadow-xs transition-colors"
             >
               Explore Corporate Engagement Models
             </Link>

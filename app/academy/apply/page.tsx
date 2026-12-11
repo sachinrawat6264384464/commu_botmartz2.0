@@ -25,12 +25,12 @@ export default function AcademyApplyPage() {
         </Link>
 
         <div className="text-center mb-10">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#D9F83B] text-[#162774] mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#162774] text-white mb-4">
             Strictly 20 Candidates Capped Per Batch
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#162774] tracking-tight mb-4 leading-tight">
             Forward Deployed AI Engineer (FDE) <br />
-            <span className="royal-gradient-text">Admissions &amp; Diagnostic Qualification</span>
+            <span>Admissions &amp; Diagnostic Qualification</span>
           </h1>
           <p className="text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Every application is evaluated by our admissions engineering desk. Upon submission, you will receive our full 60-page PDF syllabus via WhatsApp and instructions for your 1:1 Diagnostic Review.
@@ -58,21 +58,21 @@ export default function AcademyApplyPage() {
         {/* ─── TRUST & INTEGRITY BADGES ─── */}
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-center">
           <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200">
-            <span className="w-8 h-8 rounded-full bg-[#162774] text-[#D9F83B] font-extrabold text-xs inline-flex items-center justify-center mb-2.5">
+            <span className="w-8 h-8 rounded-full bg-[#162774] text-white font-extrabold text-xs inline-flex items-center justify-center mb-2.5">
               01
             </span>
             <p className="font-extrabold text-sm text-[#162774]">Direct 1:1 Defense</p>
             <p className="text-xs text-slate-600 mt-1">Defend your final capstone live with Soham Sharma</p>
           </div>
           <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200">
-            <span className="w-8 h-8 rounded-full bg-[#162774] text-[#D9F83B] font-extrabold text-xs inline-flex items-center justify-center mb-2.5">
+            <span className="w-8 h-8 rounded-full bg-[#162774] text-white font-extrabold text-xs inline-flex items-center justify-center mb-2.5">
               02
             </span>
             <p className="font-extrabold text-sm text-[#162774]">0% Interest No-Cost EMI</p>
             <p className="text-xs text-slate-600 mt-1">Starting from ₹5,000/month (Early Bird) via IDFC FIRST Bank</p>
           </div>
           <div className="p-5 rounded-2xl bg-[#F4F6FB] border border-slate-200">
-            <span className="w-8 h-8 rounded-full bg-[#162774] text-[#D9F83B] font-extrabold text-xs inline-flex items-center justify-center mb-2.5">
+            <span className="w-8 h-8 rounded-full bg-[#162774] text-white font-extrabold text-xs inline-flex items-center justify-center mb-2.5">
               03
             </span>
             <p className="font-extrabold text-sm text-[#162774]">Production Appliance IP</p>

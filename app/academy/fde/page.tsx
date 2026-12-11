@@ -408,26 +408,17 @@ export default async function FdeFlagshipPage() {
       <section className="relative pt-28 pb-16 overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white to-[#F4F6FB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-wrap items-center gap-2.5 mb-6">
-            <span className="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#162774] text-[#D9F83B]">
-              March 2027 Founding Online Cohort · Strictly 20 Seats
+            <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#162774] text-white">
+              March 2027 Founding Cohort · Strictly 20 Seats
             </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#D9F83B] text-[#162774]">
-              Early Bird: ₹60,000 INR / $1,000 USD (First 10 Seats)
-            </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-[#162774] border border-slate-200">
-              100% Python-Native Core
-            </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
-              UI Templates &bull; Docker Deployed
-            </span>
-            <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-[#162774] border border-blue-200">
-              0% No-Cost EMI: ₹5,000/mo
+            <span className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#162774] border border-slate-200">
+              Early Bird: ₹60,000 INR / $1,000 USD · 0% No-Cost EMI (₹5,000/mo)
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#162774] leading-[1.08] mb-6 max-w-5xl">
             From Silicon Valley to Enterprise Production: <br />
-            <span className="royal-gradient-text">Forward Deployed AI Engineer (FDE) Foundry.</span>
+            <span>Forward Deployed AI Engineer (FDE) Foundry.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed mb-8">
@@ -435,43 +426,41 @@ export default async function FdeFlagshipPage() {
           </p>
 
           {/* Global Golden Hour Callout */}
-          <div className="mb-8 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs max-w-3xl flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#162774] flex items-center justify-center text-[#D9F83B] shadow-xs">
-                <Globe2 className="w-5 h-5" />
+          <div className="mb-8 p-5 rounded-2xl bg-white border border-slate-200 shadow-xs max-w-4xl flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-[#162774] flex items-center justify-center text-white text-xs font-extrabold shrink-0">
+                IST
               </div>
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wider text-[#162774]">
                   Global Weekend Golden Hour
                 </p>
-                <p className="text-xs font-bold text-[#162774] mt-0.5">
-                  Saturdays & Sundays: 07:30 PM – 10:30 PM IST · 02:00 PM – 05:00 PM London · 09:00 AM – 12:00 PM New York
+                <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-0.5">
+                  Saturdays &amp; Sundays: 07:30 PM – 10:30 PM IST · 02:00 PM – 05:00 PM London · 09:00 AM – 12:00 PM New York
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-sans font-semibold px-2.5 py-1 rounded-md bg-white text-[#162774] border border-slate-200">
+            <span className="text-xs font-sans font-bold px-3 py-1 rounded-full bg-[#F4F6FB] text-[#162774] border border-slate-200">
               Zero Work Disruption
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3.5">
             <Link
               href="#apply"
-              className="btn-royal-primary text-white font-bold px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 shadow-lg hover:shadow-xl transition-all"
+              className="bg-[#162774] hover:bg-[#1D3189] text-white font-bold px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 shadow-sm transition-all"
             >
               Apply for Founding Cohort (March 2027)
-              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/academy/workshops"
-              className="px-6 py-3.5 rounded-xl text-sm font-bold text-[#162774] bg-[#F4F6FB] hover:bg-[#D4EEF9] border border-slate-200 transition-all inline-flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl text-sm font-bold text-[#162774] bg-white hover:bg-[#F4F6FB] border border-slate-300 transition-all inline-flex items-center gap-2"
             >
-              <CalendarCheck className="w-4 h-4" />
-              Attend Weekly ₹999 Masterclass →
+              Attend Weekly ₹999 Masterclass &rarr;
             </Link>
             <Link
               href="#architecture"
-              className="btn-royal-navy text-white font-bold px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl text-sm font-bold text-[#162774] bg-[#F4F6FB] hover:bg-slate-200/70 border border-slate-200 transition-all inline-flex items-center gap-2"
             >
               Inspect 6-Layer Architecture
             </Link>
